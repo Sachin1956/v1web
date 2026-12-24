@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeCrown: Battle for the Crown 2026 — an individual coding competition by Club RUDRA, RV University.">
+  <meta name="theme-color" content="#0b1030">
+  <title>CodeCrown: Battle for the Crown 2026 | Club RUDRA · RV University</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath d='M4 21 L2 8 L11 14 L18 3 L25 14 L34 8 L32 21 Z' fill='%23e8b949'/%3E%3Crect x='4' y='21' width='28' height='4' rx='1.5' fill='%23c79424'/%3E%3Ccircle cx='18' cy='15.5' r='2.2' fill='%2317b4e3'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="CodeCrown home">
+        <svg class="brand-crown" viewBox="0 0 36 28" width="28" height="22" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="brandGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8dfa0"/>
+              <stop offset="50%" stop-color="#e8b949"/>
+              <stop offset="100%" stop-color="#a87920"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 21 L2 8 L11 14 L18 3 L25 14 L34 8 L32 21 Z" fill="url(#brandGold)" stroke="#f8dfa0" stroke-width="1" stroke-linejoin="round"/>
+          <rect x="4" y="21" width="28" height="4" rx="1.5" fill="url(#brandGold)" stroke="#7a5612" stroke-width="0.8"/>
+          <circle cx="18" cy="15.5" r="2" fill="#17b4e3"/>
+          <circle cx="10.5" cy="17.5" r="1.3" fill="#c92a3e"/>
+          <circle cx="25.5" cy="17.5" r="1.3" fill="#1fa87d"/>
+        </svg>
+        <span class="brand-name">CodeCrown</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#armies">Armies</a></li>
+          <li><a class="nav-link" href="#thrones">Thrones</a></li>
+          <li><a class="nav-link" href="#quest">Quest</a></li>
+          <li><a class="nav-link" href="#decree">Decree</a></li>
+          <li><a class="nav-link" href="#hall-of-honour">Hall of Honour</a></li>
+          <li><a class="nav-link nav-link-cta" href="#join">Join</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =================================================================
+         HERO — Castle Gates opening onto the royal hall
+         ================================================================= -->
+    <section class="hero" id="home" aria-label="Welcome to CodeCrown">
+      <!-- Architectural castle backdrop & warm hall glow -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-sky-glow"></div>
+        <div class="hero-hall-arch"></div>
+        <svg class="hero-castle-silhouette" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" focusable="false">
+          <defs>
+            <linearGradient id="castleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#17225c" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#070b22" stop-opacity="0.98"/>
+            </linearGradient>
+            <linearGradient id="castleRim" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#17b4e3" stop-opacity="0.28"/>
+              <stop offset="50%" stop-color="#e8b949" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#17b4e3" stop-opacity="0.28"/>
+            </linearGradient>
+          </defs>
+          <!-- Distant spires & curtain walls -->
+          <path d="M0 420 L0 260 L40 260 L40 230 L70 230 L70 260 L110 260 L110 155 L138 92 L166 155 L166 240 L235 240 L235 205 L265 205 L265 240 L315 240 L315 170 L345 120 L375 170 L375 260 L540 260 L540 225 L900 225 L900 260 L1065 260 L1065 170 L1095 120 L1125 170 L1125 240 L1175 240 L1175 205 L1205 205 L1205 240 L1274 240 L1274 155 L1302 92 L1330 155 L1330 260 L1370 260 L1370 230 L1400 230 L1400 260 L1440 260 L1440 420 Z" fill="url(#castleGrad)" stroke="url(#castleRim)" stroke-width="1.5"/>
+          <!-- Subtle lit arched castle windows -->
+          <g fill="#e8b949" opacity="0.26">
+            <path d="M133 195 a5 5 0 0 1 10 0 v18 h-10 z"/>
+            <path d="M340 212 a5 5 0 0 1 10 0 v16 h-10 z"/>
+            <path d="M1090 212 a5 5 0 0 1 10 0 v16 h-10 z"/>
+            <path d="M1297 195 a5 5 0 0 1 10 0 v18 h-10 z"/>
+          </g>
+          <!-- Pennants on tall towers -->
+          <g stroke="#e8b949" stroke-width="1.2" opacity="0.5">
+            <line x1="138" y1="92" x2="138" y2="62"/>
+            <path d="M138 64 L162 71 L138 78 Z" fill="#9e1f2d" opacity="0.8"/>
+            <line x1="1302" y1="92" x2="1302" y2="62"/>
+            <path d="M1302 64 L1326 71 L1302 78 Z" fill="#127356" opacity="0.8"/>
+          </g>
+        </svg>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <!-- Slow drifting embers layer -->
+      <div class="embers-layer" id="embers-layer" aria-hidden="true"></div>
+
+      <!-- Revealed Royal Hero Content -->
+      <div class="hero-content">
+        <div class="hero-logos" aria-label="Presented by Club RUDRA and RV University">
+          <div class="logo-rudra-wrap" title="Club RUDRA — Resourceful Unit for Data Research and Analytics">
+            <img src="assets/rudra-logo.png" alt="Club RUDRA logo" class="logo-rudra" width="84" height="84">
+          </div>
+          <span class="logo-divider" aria-hidden="true"></span>
+          <div class="logo-rvu-plate" title="RV University">
+            <img src="assets/rvu-logo.png" alt="RV University logo" class="logo-rvu" width="168" height="84">
+          </div>
+        </div>
+
+        <p class="hero-eyebrow" id="hero-eyebrow">Club RUDRA · RV University</p>
+
+        <h1 class="hero-title" id="hero-title">CodeCrown</h1>
+        <p class="hero-subtitle" id="hero-subtitle">Battle for the Crown 2026</p>
+
+        <div class="royal-ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <svg viewBox="0 0 28 16" width="28" height="16" focusable="false">
+            <path d="M14 1 L19 8 L14 15 L9 8 Z" fill="#e8b949"/>
+            <path d="M3 8 L8 5.5 L6 8 L8 10.5 Z" fill="#17b4e3"/>
+            <path d="M25 8 L20 5.5 L22 8 L20 10.5 Z" fill="#17b4e3"/>
+          </svg>
+          <span class="ornament-line"></span>
+        </div>
+
+        <div class="hero-date-pill">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+            <rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="2.5" y1="8.2" x2="17.5" y2="8.2" stroke="currentColor" stroke-width="1.6"/>
+            <line x1="6.5" y1="2.2" x2="6.5" y2="5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="13.5" y1="2.2" x2="13.5" y2="5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>Date: <strong id="hero-date">To be announced</strong></span>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-gold" href="#join">
+            <span>Join the Battle</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <path d="M4 10 H15 M11 5.5 L15.5 10 L11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <button class="replay-gates-btn" id="replay-gates-btn" type="button" aria-label="Replay castle gate opening animation">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d="M4 10 a6 6 0 1 1 1.8 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M4 6 v4 h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Replay Gates</span>
+        </button>
+      </div>
+
+      <!-- Animated Castle Gates (swing open on load) -->
+      <div class="castle-gates" id="castle-gates" aria-hidden="true">
+        <div class="gate-frame-top"></div>
+        <div class="gate-leaf gate-left">
+          <div class="gate-wood"></div>
+          <div class="gate-straps">
+            <span class="gate-strap"></span>
+            <span class="gate-strap"></span>
+            <span class="gate-strap"></span>
+          </div>
+          <div class="gate-studs"></div>
+          <svg class="gate-crest-half gate-crest-left" viewBox="0 0 80 160" focusable="false">
+            <path d="M80 16 C40 16 14 38 14 78 C14 118 46 142 80 150 Z" fill="#101844" stroke="#e8b949" stroke-width="3"/>
+            <path d="M80 34 C50 34 30 50 30 78 C30 105 52 124 80 132" fill="none" stroke="#c92a3e" stroke-width="3" opacity="0.85"/>
+            <circle cx="52" cy="80" r="10" fill="none" stroke="#e8b949" stroke-width="3"/>
+            <path d="M52 50 L62 62 L52 70 L42 62 Z" fill="#e8b949" opacity="0.9"/>
+            <circle cx="62" cy="108" r="3.5" fill="#17b4e3"/>
+          </svg>
+        </div>
+
+        <div class="gate-leaf gate-right">
+          <div class="gate-wood"></div>
+          <div class="gate-straps">
+            <span class="gate-strap"></span>
+            <span class="gate-strap"></span>
+            <span class="gate-strap"></span>
+          </div>
+          <div class="gate-studs"></div>
+          <svg class="gate-crest-half gate-crest-right" viewBox="0 0 80 160" focusable="false">
+            <path d="M0 16 C40 16 66 38 66 78 C66 118 34 142 0 150 Z" fill="#101844" stroke="#e8b949" stroke-width="3"/>
+            <path d="M0 34 C30 34 50 50 50 78 C50 105 28 124 0 132" fill="none" stroke="#1fa87d" stroke-width="3" opacity="0.85"/>
+            <circle cx="28" cy="80" r="10" fill="none" stroke="#e8b949" stroke-width="3"/>
+            <path d="M28 50 L38 62 L28 70 L18 62 Z" fill="#e8b949" opacity="0.9"/>
+            <circle cx="18" cy="108" r="3.5" fill="#17b4e3"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ARMIES — Split Screen: The Elders vs The Heirs
+         ================================================================= -->
+    <section class="section armies-section" id="armies" aria-labelledby="armies-heading">
+      <div class="section-header">
+        <p class="section-kicker">House Spirit</p>
+        <h2 class="section-title" id="armies-heading">The Rival Armies</h2>
+        <p class="section-desc">Teams are for spirit and pride only — every competitor fights individually for one of the four crowns.</p>
+      </div>
+
+      <div class="armies-arena" id="armies-arena">
+        <!-- ELDERS (Left) -->
+        <button type="button" class="army-panel army-elders" data-army="elders" aria-pressed="false">
+          <span class="army-glow" aria-hidden="true"></span>
+          <div class="army-inner">
+            <div class="banner-wrap" aria-hidden="true">
+              <svg class="army-banner" viewBox="0 0 220 300" focusable="false">
+                <defs>
+                  <linearGradient id="eldersCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#a81d2f"/>
+                    <stop offset="50%" stop-color="#7c1322"/>
+                    <stop offset="100%" stop-color="#4e0b15"/>
+                  </linearGradient>
+                  <linearGradient id="eldersFold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#000" stop-opacity="0.24"/>
+                    <stop offset="28%" stop-color="#fff" stop-opacity="0.08"/>
+                    <stop offset="55%" stop-color="#000" stop-opacity="0.18"/>
+                    <stop offset="80%" stop-color="#fff" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+                  </linearGradient>
+                  <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fae4a6"/>
+                    <stop offset="50%" stop-color="#e8b949"/>
+                    <stop offset="100%" stop-color="#a6771c"/>
+                  </linearGradient>
+                </defs>
+                <!-- Crossbar & spear finials -->
+                <rect x="14" y="18" width="192" height="9" rx="4.5" fill="url(#goldTrim)"/>
+                <path d="M14 22.5 L2 14 L8 22.5 L2 31 Z" fill="url(#goldTrim)"/>
+                <path d="M206 22.5 L218 14 L212 22.5 L218 31 Z" fill="url(#goldTrim)"/>
+                <!-- Hanging cord -->
+                <path d="M40 18 L110 4 L180 18" fill="none" stroke="url(#goldTrim)" stroke-width="2.5"/>
+                <circle cx="110" cy="5" r="4" fill="#e8b949"/>
+                <!-- Swallowtail banner body -->
+                <path d="M30 27 H190 V222 L110 278 L30 222 Z" fill="url(#eldersCloth)"/>
+                <path d="M30 27 H190 V222 L110 278 L30 222 Z" fill="url(#eldersFold)"/>
+                <path d="M30 27 H190 V222 L110 278 L30 222 Z" fill="none" stroke="url(#goldTrim)" stroke-width="5"/>
+                <path d="M40 37 H180 V216 L110 264 L40 216 Z" fill="none" stroke="#e8b949" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.75"/>
+                <!-- Gold fringe tabs -->
+                <g fill="url(#goldTrim)">
+                  <rect x="34" y="226" width="5" height="12" rx="1" transform="rotate(35 36.5 226)"/>
+                  <rect x="52" y="239" width="5" height="12" rx="1" transform="rotate(35 54.5 239)"/>
+                  <rect x="70" y="252" width="5" height="12" rx="1" transform="rotate(35 72.5 252)"/>
+                  <rect x="88" y="265" width="5" height="12" rx="1" transform="rotate(35 90.5 265)"/>
+                  <rect x="107.5" y="278" width="5" height="16" rx="2"/>
+                  <rect x="128" y="264" width="5" height="12" rx="1" transform="rotate(-35 130.5 264)"/>
+                  <rect x="146" y="251" width="5" height="12" rx="1" transform="rotate(-35 148.5 251)"/>
+                  <rect x="164" y="238" width="5" height="12" rx="1" transform="rotate(-35 166.5 238)"/>
+                  <rect x="182" y="225" width="5" height="12" rx="1" transform="rotate(-35 184.5 225)"/>
+                </g>
+                <!-- Original Elders Heraldry: Sunburst Citadel Tower & Crossed Quills/Blades -->
+                <g transform="translate(110 132)">
+                  <!-- Radiant halo rays -->
+                  <g stroke="#e8b949" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                    <line x1="0" y1="-62" x2="0" y2="-48"/>
+                    <line x1="-28" y1="-54" x2="-21" y2="-42"/>
+                    <line x1="28" y1="-54" x2="21" y2="-42"/>
+                    <line x1="-48" y1="-34" x2="-37" y2="-26"/>
+                    <line x1="48" y1="-34" x2="37" y2="-26"/>
+                    <line x1="-56" y1="-6" x2="-44" y2="-4"/>
+                    <line x1="56" y1="-6" x2="44" y2="-4"/>
+                  </g>
+                  <!-- Heraldic inner diamond frame -->
+                  <path d="M0 -42 L38 0 L0 56 L-38 0 Z" fill="#5e0d19" stroke="url(#goldTrim)" stroke-width="2.5"/>
+                  <!-- Stylized castle tower with crenellations -->
+                  <path d="M-18 32 V-4 H-22 V-16 H-14 V-10 H-8 V-16 H-2 V-10 H2 V-16 H8 V-10 H14 V-16 H22 V-4 H18 V32 Z" fill="url(#goldTrim)"/>
+                  <path d="M-6 32 V14 A6 6 0 0 1 6 14 V32 Z" fill="#5e0d19"/>
+                  <rect x="-24" y="32" width="48" height="6" rx="2" fill="url(#goldTrim)"/>
+                  <!-- Code brackets flanking the tower -->
+                  <path d="M-26 -8 L-32 4 L-26 16" fill="none" stroke="#fae4a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M26 -8 L32 4 L26 16" fill="none" stroke="#fae4a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Small laurel leaves below -->
+                  <path d="M-30 46 Q-14 66 0 68 Q14 66 30 46" fill="none" stroke="url(#goldTrim)" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="0" cy="-26" r="4.5" fill="#fae4a6"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="army-copy">
+              <span class="army-badge">3rd &amp; 4th Years</span>
+              <h3 class="army-name">The Elders</h3>
+              <p class="army-colors">Crimson &amp; Gold</p>
+              <p class="army-rally">&ldquo;Tempered by seasons of code. Hold the high ramparts and guard the ancient crown.&rdquo;</p>
+              <span class="army-hint">Tap or hover to rally</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- FLOATING CROWN BRIDGE -->
+        <div class="armies-crown-bridge" aria-hidden="true">
+          <div class="floating-crown-wrap" id="floating-crown-wrap">
+            <div class="crown-aura"></div>
+            <svg class="floating-crown" viewBox="0 0 140 100" focusable="false">
+              <defs>
+                <linearGradient id="centerCrownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0c0"/>
+                  <stop offset="35%" stop-color="#e8b949"/>
+                  <stop offset="75%" stop-color="#c99324"/>
+                  <stop offset="100%" stop-color="#8b6211"/>
+                </linearGradient>
+                <radialGradient id="crownVelvet" cx="50%" cy="60%" r="55%">
+                  <stop offset="0%" stop-color="#1d2b6f"/>
+                  <stop offset="100%" stop-color="#0b1030"/>
+                </radialGradient>
+              </defs>
+              <!-- Inner royal cap -->
+              <path d="M26 70 Q28 32 70 28 Q112 32 114 70 Z" fill="url(#crownVelvet)" stroke="#e8b949" stroke-width="1.5"/>
+              <!-- Arch ribs -->
+              <path d="M70 16 V70 M32 68 Q40 34 70 18 M108 68 Q100 34 70 18" fill="none" stroke="url(#centerCrownGold)" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Crown points -->
+              <path d="M18 72 L12 30 L40 50 L54 24 L70 46 L86 24 L100 50 L128 30 L122 72 Z" fill="url(#centerCrownGold)" stroke="#fff0c0" stroke-width="1.2" stroke-linejoin="round"/>
+              <!-- Finial pearls -->
+              <circle cx="12" cy="27" r="4.5" fill="#fff0c0"/>
+              <circle cx="54" cy="21" r="4.5" fill="#fff0c0"/>
+              <circle cx="86" cy="21" r="4.5" fill="#fff0c0"/>
+              <circle cx="128" cy="27" r="4.5" fill="#fff0c0"/>
+              <!-- Center spire diamond -->
+              <path d="M70 4 L77 14 L70 24 L63 14 Z" fill="#17b4e3" stroke="#fff0c0" stroke-width="1.2"/>
+              <!-- Base band -->
+              <rect x="18" y="68" width="104" height="16" rx="4" fill="url(#centerCrownGold)" stroke="#6c4b0e" stroke-width="1.5"/>
+              <line x1="22" y1="71.5" x2="118" y2="71.5" stroke="#fff0c0" stroke-width="1" opacity="0.7"/>
+              <!-- Jewels representing Elders, RUDRA, Heirs -->
+              <circle cx="38" cy="76" r="4.2" fill="#c92a3e" stroke="#fae4a6" stroke-width="1.2"/>
+              <path d="M70 70.5 L75.5 76 L70 81.5 L64.5 76 Z" fill="#17b4e3" stroke="#fff0c0" stroke-width="1.1"/>
+              <circle cx="102" cy="76" r="4.2" fill="#1fa87d" stroke="#e2e8f0" stroke-width="1.2"/>
+            </svg>
+            <span class="crown-vs">VS</span>
+          </div>
+        </div>
+
+        <!-- HEIRS (Right) -->
+        <button type="button" class="army-panel army-heirs" data-army="heirs" aria-pressed="false">
+          <span class="army-glow" aria-hidden="true"></span>
+          <div class="army-inner">
+            <div class="banner-wrap" aria-hidden="true">
+              <svg class="army-banner" viewBox="0 0 220 300" focusable="false">
+                <defs>
+                  <linearGradient id="heirsCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#178a68"/>
+                    <stop offset="50%" stop-color="#0e5b44"/>
+                    <stop offset="100%" stop-color="#073527"/>
+                  </linearGradient>
+                  <linearGradient id="heirsFold" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#000" stop-opacity="0.24"/>
+                    <stop offset="28%" stop-color="#fff" stop-opacity="0.09"/>
+                    <stop offset="55%" stop-color="#000" stop-opacity="0.18"/>
+                    <stop offset="80%" stop-color="#fff" stop-opacity="0.07"/>
+                    <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+                  </linearGradient>
+                  <linearGradient id="silverTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="48%" stop-color="#cbd5e1"/>
+                    <stop offset="100%" stop-color="#7c8b9e"/>
+                  </linearGradient>
+                </defs>
+                <!-- Crossbar & finials -->
+                <rect x="14" y="18" width="192" height="9" rx="4.5" fill="url(#silverTrim)"/>
+                <path d="M14 22.5 L2 14 L8 22.5 L2 31 Z" fill="url(#silverTrim)"/>
+                <path d="M206 22.5 L218 14 L212 22.5 L218 31 Z" fill="url(#silverTrim)"/>
+                <!-- Hanging cord -->
+                <path d="M40 18 L110 4 L180 18" fill="none" stroke="url(#silverTrim)" stroke-width="2.5"/>
+                <circle cx="110" cy="5" r="4" fill="#e2e8f0"/>
+                <!-- Swallowtail banner body -->
+                <path d="M30 27 H190 V222 L110 278 L30 222 Z" fill="url(#heirsCloth)"/>
+                <path d="M30 27 H190 V222 L110 278 L30 222 Z" fill="url(#heirsFold)"/>
+                <path d="M30 27 H190 V222 L110 278 L30 222 Z" fill="none" stroke="url(#silverTrim)" stroke-width="5"/>
+                <path d="M40 37 H180 V216 L110 264 L40 216 Z" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.72"/>
+                <!-- Silver fringe tabs -->
+                <g fill="url(#silverTrim)">
+                  <rect x="34" y="226" width="5" height="12" rx="1" transform="rotate(35 36.5 226)"/>
+                  <rect x="52" y="239" width="5" height="12" rx="1" transform="rotate(35 54.5 239)"/>
+                  <rect x="70" y="252" width="5" height="12" rx="1" transform="rotate(35 72.5 252)"/>
+                  <rect x="88" y="265" width="5" height="12" rx="1" transform="rotate(35 90.5 265)"/>
+                  <rect x="107.5" y="278" width="5" height="16" rx="2"/>
+                  <rect x="128" y="264" width="5" height="12" rx="1" transform="rotate(-35 130.5 264)"/>
+                  <rect x="146" y="251" width="5" height="12" rx="1" transform="rotate(-35 148.5 251)"/>
+                  <rect x="164" y="238" width="5" height="12" rx="1" transform="rotate(-35 166.5 238)"/>
+                  <rect x="182" y="225" width="5" height="12" rx="1" transform="rotate(-35 184.5 225)"/>
+                </g>
+                <!-- Original Heirs Heraldry: Rising Compass-Star & Crescent Shield -->
+                <g transform="translate(110 132)">
+                  <!-- Outer compass ring -->
+                  <circle cx="0" cy="4" r="46" fill="none" stroke="url(#silverTrim)" stroke-width="1.8" opacity="0.75"/>
+                  <circle cx="0" cy="4" r="39" fill="#084231" stroke="url(#silverTrim)" stroke-width="2.5"/>
+                  <!-- 8-point rising north star -->
+                  <path d="M0 -48 L8 -8 L46 4 L8 16 L0 56 L-8 16 L-46 4 L-8 -8 Z" fill="url(#silverTrim)"/>
+                  <path d="M-24 -20 L0 -4 L24 -20 L8 4 L24 28 L0 12 L-24 28 L-8 4 Z" fill="#94a3b8" opacity="0.85"/>
+                  <!-- Center diamond core -->
+                  <path d="M0 -10 L12 4 L0 18 L-12 4 Z" fill="#084231" stroke="#ffffff" stroke-width="2"/>
+                  <path d="M0 -4 L5 4 L0 12 L-5 4 Z" fill="#34d399"/>
+                  <!-- Code brackets around core -->
+                  <path d="M-22 44 Q0 62 22 44" fill="none" stroke="url(#silverTrim)" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="0" cy="64" r="3.5" fill="#e2e8f0"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="army-copy">
+              <span class="army-badge">1st &amp; 2nd Years</span>
+              <h3 class="army-name">The Heirs</h3>
+              <p class="army-colors">Emerald &amp; Silver</p>
+              <p class="army-rally">&ldquo;Rising sparks and fearless logic. Step past the gates and forge a brand-new reign.&rdquo;</p>
+              <span class="army-hint">Tap or hover to rally</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         THRONES — Four Winners / Mystery Silhouettes
+         ================================================================= -->
+    <section class="section thrones-section" id="thrones" aria-labelledby="thrones-heading">
+      <div class="section-header">
+        <p class="section-kicker">The Royal Dais</p>
+        <h2 class="section-title" id="thrones-heading">The Four Thrones</h2>
+        <p class="section-desc">Four individual champions — Senior King, Senior Queen, Junior King, and Junior Queen — will claim their seats when the tournament concludes.</p>
+      </div>
+
+      <div class="thrones-grid" id="thrones-grid" role="list">
+        <!-- Populated securely from config.js by app.js -->
+      </div>
+    </section>
+
+    <!-- =================================================================
+         QUEST — Winding map path to the castle, checkpoint loop, games & Oracle
+         ================================================================= -->
+    <section class="section quest-section" id="quest" aria-labelledby="quest-heading">
+      <div class="section-header">
+        <p class="section-kicker">The Trials</p>
+        <h2 class="section-title" id="quest-heading">Quest</h2>
+        <p class="section-desc">Follow the winding path to the castle across four rounds. Tap any stop to inspect its challenge.</p>
+        <p class="quest-total-pill">Total: <strong>100 Points</strong></p>
+      </div>
+
+      <!-- Winding Map Path -->
+      <div class="quest-map" id="quest-map">
+        <!-- Decorative winding SVG trail behind desktop stops -->
+        <svg class="quest-trail-svg" viewBox="0 0 600 920" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="questPathGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e8b949" stop-opacity="0.4"/>
+              <stop offset="50%" stop-color="#17b4e3" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#e8b949" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <path d="M165 65 C165 180, 435 150, 435 280 C435 410, 165 390, 165 520 C165 650, 435 630, 435 760 C435 840, 300 840, 300 910"
+                fill="none" stroke="rgba(232,185,73,0.18)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M165 65 C165 180, 435 150, 435 280 C435 410, 165 390, 165 520 C165 650, 435 630, 435 760 C435 840, 300 840, 300 910"
+                fill="none" stroke="url(#questPathGrad)" stroke-width="3.5" stroke-dasharray="10 10" stroke-linecap="round"/>
+        </svg>
+
+        <ol class="quest-stops">
+          <!-- Stop 1 -->
+          <li class="quest-stop quest-stop--left" data-stop="1">
+            <div class="quest-node" aria-hidden="true"><span>I</span></div>
+            <div class="quest-card">
+              <button type="button" class="quest-stop-btn" aria-expanded="false" aria-controls="quest-detail-1" id="quest-trigger-1">
+                <span class="quest-stop-meta">
+                  <span class="quest-stop-num">Stop 1</span>
+                  <span class="quest-stop-pts">10 Points</span>
+                </span>
+                <span class="quest-stop-title">Code Crunch</span>
+                <span class="quest-stop-time">About 15 minutes</span>
+                <span class="quest-stop-toggle">
+                  <span class="toggle-label">Tap to reveal</span>
+                  <svg class="toggle-chevron" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="quest-stop-detail" id="quest-detail-1" role="region" aria-labelledby="quest-trigger-1" hidden>
+                <p><strong>10 MCQs, 10 points, about 15 minutes.</strong></p>
+                <p>Output prediction, loops, Big-O, stacks and queues.</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Loop connector 1 -> 2 -->
+          <li class="quest-loop-connector" aria-hidden="true">
+            <span class="loop-pill">Finish round &rarr; Win 1 game &rarr; Shape punch &rarr; Next password</span>
+          </li>
+
+          <!-- Stop 2 -->
+          <li class="quest-stop quest-stop--right" data-stop="2">
+            <div class="quest-node" aria-hidden="true"><span>II</span></div>
+            <div class="quest-card">
+              <button type="button" class="quest-stop-btn" aria-expanded="false" aria-controls="quest-detail-2" id="quest-trigger-2">
+                <span class="quest-stop-meta">
+                  <span class="quest-stop-num">Stop 2</span>
+                  <span class="quest-stop-pts">15 Points</span>
+                </span>
+                <span class="quest-stop-title">Warm-Up Sprint</span>
+                <span class="quest-stop-time">About 15 minutes</span>
+                <span class="quest-stop-toggle">
+                  <span class="toggle-label">Tap to reveal</span>
+                  <svg class="toggle-chevron" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="quest-stop-detail" id="quest-detail-2" role="region" aria-labelledby="quest-trigger-2" hidden>
+                <p><strong>1 easy problem, 15 points, about 15 minutes.</strong></p>
+                <p>Arrays and strings.</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Loop connector 2 -> 3 -->
+          <li class="quest-loop-connector" aria-hidden="true">
+            <span class="loop-pill">Finish round &rarr; Win 1 game &rarr; Shape punch &rarr; Next password</span>
+          </li>
+
+          <!-- Stop 3 -->
+          <li class="quest-stop quest-stop--left" data-stop="3">
+            <div class="quest-node" aria-hidden="true"><span>III</span></div>
+            <div class="quest-card">
+              <button type="button" class="quest-stop-btn" aria-expanded="false" aria-controls="quest-detail-3" id="quest-trigger-3">
+                <span class="quest-stop-meta">
+                  <span class="quest-stop-num">Stop 3</span>
+                  <span class="quest-stop-pts">20 Points</span>
+                </span>
+                <span class="quest-stop-title">Bug Hunt</span>
+                <span class="quest-stop-time">About 20 minutes</span>
+                <span class="quest-stop-toggle">
+                  <span class="toggle-label">Tap to reveal</span>
+                  <svg class="toggle-chevron" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="quest-stop-detail" id="quest-detail-3" role="region" aria-labelledby="quest-trigger-3" hidden>
+                <p><strong>1 debugging problem, 20 points, about 20 minutes.</strong></p>
+                <p>Fix the defects in given code.</p>
+              </div>
+            </div>
+          </li>
+
+          <!-- Loop connector 3 -> 4 -->
+          <li class="quest-loop-connector" aria-hidden="true">
+            <span class="loop-pill">Finish round &rarr; Win 1 game &rarr; Shape punch &rarr; Next password</span>
+          </li>
+
+          <!-- Stop 4 -->
+          <li class="quest-stop quest-stop--right" data-stop="4">
+            <div class="quest-node" aria-hidden="true"><span>IV</span></div>
+            <div class="quest-card">
+              <button type="button" class="quest-stop-btn" aria-expanded="false" aria-controls="quest-detail-4" id="quest-trigger-4">
+                <span class="quest-stop-meta">
+                  <span class="quest-stop-num">Stop 4</span>
+                  <span class="quest-stop-pts">55 Points</span>
+                </span>
+                <span class="quest-stop-title">The Grand Decider</span>
+                <span class="quest-stop-time">About 50 minutes</span>
+                <span class="quest-stop-toggle">
+                  <span class="toggle-label">Tap to reveal</span>
+                  <svg class="toggle-chevron" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+                    <path d="M5 7.5 L10 12.5 L15 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="quest-stop-detail" id="quest-detail-4" role="region" aria-labelledby="quest-trigger-4" hidden>
+                <p><strong>2 problems, 55 points (25 + 30), about 50 minutes.</strong></p>
+                <p>Data structures and algorithms.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Castle Keep Destination -->
+        <div class="quest-castle-goal">
+          <svg class="quest-castle-svg" viewBox="0 0 180 120" width="160" height="106" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="keepGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0c0"/>
+                <stop offset="50%" stop-color="#e8b949"/>
+                <stop offset="100%" stop-color="#9c7019"/>
+              </linearGradient>
+            </defs>
+            <!-- Ground glow -->
+            <ellipse cx="90" cy="108" rx="74" ry="8" fill="rgba(232,185,73,0.22)"/>
+            <!-- Side towers -->
+            <rect x="26" y="48" width="28" height="58" fill="#182254" stroke="url(#keepGold)" stroke-width="2"/>
+            <path d="M22 48 L40 24 L58 48 Z" fill="url(#keepGold)"/>
+            <rect x="126" y="48" width="28" height="58" fill="#182254" stroke="url(#keepGold)" stroke-width="2"/>
+            <path d="M122 48 L140 24 L158 48 Z" fill="url(#keepGold)"/>
+            <!-- Main keep -->
+            <rect x="54" y="38" width="72" height="68" fill="#111842" stroke="url(#keepGold)" stroke-width="2.2"/>
+            <!-- Battlements -->
+            <path d="M52 38 V28 H64 V34 H74 V28 H84 V34 H96 V28 H106 V34 H116 V28 H128 V38 Z" fill="url(#keepGold)"/>
+            <!-- Center spire -->
+            <path d="M78 28 L90 6 L102 28 Z" fill="url(#keepGold)"/>
+            <circle cx="90" cy="5" r="3" fill="#17b4e3"/>
+            <!-- Arched gate -->
+            <path d="M76 106 V78 A14 14 0 0 1 104 78 V106 Z" fill="#070b22" stroke="url(#keepGold)" stroke-width="2"/>
+            <!-- Lit windows -->
+            <rect x="37" y="64" width="6" height="12" rx="3" fill="#fae4a6"/>
+            <rect x="137" y="64" width="6" height="12" rx="3" fill="#fae4a6"/>
+            <rect x="70" y="50" width="6" height="10" rx="3" fill="#17b4e3" opacity="0.85"/>
+            <rect x="104" y="50" width="6" height="10" rx="3" fill="#17b4e3" opacity="0.85"/>
+          </svg>
+          <p class="quest-castle-title">The Crown&rsquo;s Keep</p>
+          <p class="quest-castle-sub">Total: 100 points (10 + 15 + 20 + 55)</p>
+        </div>
+      </div>
+
+      <!-- The Loop Summary -->
+      <div class="quest-loop-box" aria-labelledby="loop-heading">
+        <h3 class="quest-sub-heading" id="loop-heading">Between Every Round</h3>
+        <ol class="loop-steps">
+          <li class="loop-step">
+            <span class="loop-step-num">1</span>
+            <span>Finish a round</span>
+          </li>
+          <li class="loop-step">
+            <span class="loop-step-num">2</span>
+            <span>Win one game</span>
+          </li>
+          <li class="loop-step">
+            <span class="loop-step-num">3</span>
+            <span>Get a shape punched</span>
+          </li>
+          <li class="loop-step">
+            <span class="loop-step-num">4</span>
+            <span>Collect the next password</span>
+          </li>
+        </ol>
+      </div>
+
+      <!-- The Four Games (Punch Shapes) -->
+      <div class="quest-games-block" aria-labelledby="games-heading">
+        <h3 class="quest-sub-heading" id="games-heading">The Four Game Stations</h3>
+        <div class="games-grid">
+          <!-- Jester's Riddle — Star -->
+          <article class="game-card">
+            <div class="game-punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" focusable="false">
+                <path d="M24 5 L29.6 16.9 L42.8 18.6 L33.1 27.6 L35.6 40.6 L24 34.2 L12.4 40.6 L14.9 27.6 L5.2 18.6 L18.4 16.9 Z"
+                      fill="rgba(232,185,73,0.18)" stroke="#e8b949" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <span class="game-shape-tag">Punch: Star</span>
+            <h4 class="game-title">The Jester&rsquo;s Riddle</h4>
+            <p class="game-desc">Say the colour, not the word.</p>
+          </article>
+
+          <!-- Knight's Path — Shield -->
+          <article class="game-card">
+            <div class="game-punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" focusable="false">
+                <path d="M24 5 L40 11 V23 C40 33.5 33 40.5 24 44 C15 40.5 8 33.5 8 23 V11 Z"
+                      fill="rgba(23,180,227,0.16)" stroke="#17b4e3" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M24 14 V34 M16 23 H32" stroke="#f3e6c4" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+              </svg>
+            </div>
+            <span class="game-shape-tag">Punch: Shield</span>
+            <h4 class="game-title">The Knight&rsquo;s Path</h4>
+            <p class="game-desc">Hop the course without touching a line.</p>
+          </article>
+
+          <!-- Royal Roar — Lion -->
+          <article class="game-card">
+            <div class="game-punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" focusable="false">
+                <!-- Stylized original heraldic lion crest -->
+                <path d="M24 6 L30 9 L36 8 L38 14 L42 19 L39 25 L40 31 L34 35 L30 41 L24 39 L18 41 L14 35 L8 31 L9 25 L6 19 L10 14 L12 8 L18 9 Z"
+                      fill="rgba(168,29,47,0.28)" stroke="#e8b949" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="24" cy="24" r="9.5" fill="#111842" stroke="#fae4a6" stroke-width="1.6"/>
+                <circle cx="20.5" cy="21.5" r="1.5" fill="#fae4a6"/>
+                <circle cx="27.5" cy="21.5" r="1.5" fill="#fae4a6"/>
+                <path d="M22 26 L24 28 L26 26 Z" fill="#e8b949"/>
+                <path d="M20 30 Q24 32.5 28 30" fill="none" stroke="#fae4a6" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="game-shape-tag">Punch: Lion</span>
+            <h4 class="game-title">The Royal Roar</h4>
+            <p class="game-desc">A senior and a junior face off with their best royal roar.</p>
+          </article>
+
+          <!-- Crown the King — Crown -->
+          <article class="game-card">
+            <div class="game-punch-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" focusable="false">
+                <path d="M7 33 L5 14 L16 23 L24 9 L32 23 L43 14 L41 33 Z"
+                      fill="rgba(232,185,73,0.22)" stroke="#e8b949" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="7" y="33" width="34" height="6" rx="2" fill="#e8b949"/>
+                <circle cx="24" cy="26" r="2.2" fill="#17b4e3"/>
+              </svg>
+            </div>
+            <span class="game-shape-tag">Punch: Crown</span>
+            <h4 class="game-title">Crown the King</h4>
+            <p class="game-desc">Land 1 ring in 3 tries.</p>
+          </article>
+        </div>
+
+        <!-- The Oracle Callout (explicitly NOT a game punch) -->
+        <aside class="oracle-card" aria-labelledby="oracle-heading">
+          <div class="oracle-icon" aria-hidden="true">
+            <svg viewBox="0 0 56 56" width="46" height="46" focusable="false">
+              <circle cx="28" cy="26" r="16" fill="rgba(23,180,227,0.16)" stroke="#17b4e3" stroke-width="2.2"/>
+              <path d="M16 26 Q28 16 40 26 Q28 36 16 26 Z" fill="none" stroke="#6ad7f7" stroke-width="1.8"/>
+              <circle cx="28" cy="26" r="4.2" fill="#e8b949"/>
+              <path d="M18 45 H38 L34 40 H22 Z" fill="#e8b949"/>
+              <path d="M28 5 V9 M10 10 L13 13 M46 10 L43 13" stroke="#6ad7f7" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="oracle-copy">
+            <div class="oracle-head">
+              <h4 class="oracle-title" id="oracle-heading">The Oracle</h4>
+              <span class="oracle-badge">Not a game punch</span>
+            </div>
+            <p class="oracle-text">2 minutes of AI help, once per participant, any time. It is not a game punch.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DECREE — Unrolling Parchment Scroll of Official Rules
+         ================================================================= -->
+    <section class="section decree-section" id="decree" aria-labelledby="decree-heading">
+      <div class="section-header">
+        <p class="section-kicker">Royal Proclamations</p>
+        <h2 class="section-title" id="decree-heading">Decree</h2>
+        <p class="section-desc">Read the laws of the tournament before stepping through the castle gates.</p>
+      </div>
+
+      <div class="parchment-scroll" id="decree-scroll">
+        <!-- Top roller bar -->
+        <div class="scroll-roller scroll-roller--top" aria-hidden="true">
+          <span class="scroll-finial scroll-finial--left"></span>
+          <span class="scroll-rod"></span>
+          <span class="scroll-finial scroll-finial--right"></span>
+        </div>
+
+        <!-- Unrolling scroll body -->
+        <div class="scroll-viewport" id="scroll-viewport">
+          <div class="scroll-paper">
+            <div class="scroll-seal-header">
+              <svg class="scroll-seal-svg" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true" focusable="false">
+                <circle cx="32" cy="30" r="19" fill="#8d1626" stroke="#c99324" stroke-width="2.5"/>
+                <circle cx="32" cy="30" r="13" fill="none" stroke="#f3e6c4" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+                <path d="M24 35 L22 23 L28 28 L32 20 L36 28 L42 23 L40 35 Z" fill="#e8b949"/>
+                <path d="M24 46 L19 59 L28 54 M40 46 L45 59 L36 54" fill="none" stroke="#8d1626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class="scroll-title">By Royal Decree</h3>
+              <p class="scroll-subtitle">Official Rules of CodeCrown 2026</p>
+            </div>
+
+            <ul class="decree-rules">
+              <li>One new game punch per round. All four games must be different.</li>
+              <li>Lose a game and you rejoin the same game&rsquo;s waiting line.</li>
+              <li>No password without a new, verified punch.</li>
+              <li>The Oracle may be used only once. It may explain errors, syntax or logic, never write the solution.</li>
+              <li>Sharing passwords disqualifies both sides.</li>
+              <li>A lost task sheet goes straight to the password table. Volunteer decisions are final.</li>
+              <li>Bring your own laptop. Keep it plugged in, or set sleep and screen-off to Never.</li>
+              <li>Before opening Safe Exam Browser, make sure your HackerRank account uses email and password, not Google or other single sign-on.</li>
+              <li>Contest timers keep running while you queue and play.</li>
+              <li>Leave Safe Exam Browser open and your laptop at its seat while at game stations.</li>
+              <li>No other tabs, chat apps or AI tools except the Oracle. Breaking this, or trying to quit Safe Exam Browser, means disqualification.</li>
+              <li>Copy and paste is disabled.</li>
+              <li>Partial marks are awarded per passed test case. No negative marking.</li>
+              <li>Ties: lowest total submission time, then fewest penalties, then task sheet check.</li>
+            </ul>
+
+            <p class="scroll-signoff">&mdash; Sealed by Club RUDRA &middot; RV University</p>
+          </div>
+        </div>
+
+        <!-- Bottom roller bar -->
+        <div class="scroll-roller scroll-roller--bottom" aria-hidden="true">
+          <span class="scroll-finial scroll-finial--left"></span>
+          <span class="scroll-rod"></span>
+          <span class="scroll-finial scroll-finial--right"></span>
+        </div>
+      </div>
+
+      <!-- Optional organiser announcements from config.js render here when added -->
+      <div id="decree-container" class="decree-announcements-slot" hidden></div>
+    </section>
+
+    <!-- =================================================================
+         HALL OF HONOUR — Battle Meter & Live Category Leaderboard
+         ================================================================= -->
+    <section class="section hall-section" id="hall-of-honour" aria-labelledby="hall-heading">
+      <div class="section-header">
+        <p class="section-kicker">Chronicles of Valor</p>
+        <h2 class="section-title" id="hall-heading">Hall of Honour</h2>
+        <p class="section-desc">Live standings across the four royal crowns and the tug of war between The Elders and The Heirs.</p>
+      </div>
+
+      <div class="hall-shell">
+        <div class="hall-toolbar">
+          <p class="hall-updated" id="hall-updated" aria-live="polite">Awaiting chronicle&hellip;</p>
+          <button type="button" class="hall-refresh-btn" id="hall-refresh-btn">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false">
+              <path d="M16 10 a6 6 0 1 1 -1.8 -4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M16 4 v4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="hall-refresh-label">Refresh</span>
+          </button>
+        </div>
+
+        <!-- Status state: Sealed / Loading / Error -->
+        <div class="hall-state-card" id="hall-state-card" aria-live="polite">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="52" height="52" focusable="false">
+              <circle cx="32" cy="30" r="17" fill="#7c1322" stroke="#e8b949" stroke-width="2.2"/>
+              <circle cx="32" cy="30" r="11.5" fill="none" stroke="#e8b949" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+              <path d="M24 35 L22 24 L28 29 L32 21 L36 29 L42 24 L40 35 Z" fill="#e8b949"/>
+              <path d="M24 45 L19 57 L28 52 M40 45 L45 57 L36 52" fill="none" stroke="#c92a3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="status-tag" id="hall-state-tag">Sealed</span>
+          <h3 class="empty-title" id="hall-state-title">The scrolls are sealed</h3>
+          <p class="empty-text" id="hall-state-text">Standings will be revealed here once the organisers unseal the leaderboard.</p>
+        </div>
+
+        <!-- Live Battle Meter + Tabs + Table (shown only when visible === true) -->
+        <div id="hall-live-content" hidden>
+          <!-- Battle Meter: Tug of war -->
+          <div class="battle-meter" id="battle-meter" aria-labelledby="battle-meter-heading">
+            <div class="battle-meter-head">
+              <h3 class="battle-meter-title" id="battle-meter-heading">Army Battle Meter</h3>
+              <p class="battle-meter-sub" id="battle-meter-sub">Comparing average total of top N players from each army</p>
+            </div>
+
+            <div class="battle-meter-scores">
+              <div class="battle-side battle-side--elders">
+                <span class="battle-side-name">The Elders</span>
+                <span class="battle-side-avg" id="elders-avg">0.0 avg</span>
+              </div>
+              <div class="battle-side battle-side--heirs">
+                <span class="battle-side-name">The Heirs</span>
+                <span class="battle-side-avg" id="heirs-avg">0.0 avg</span>
+              </div>
+            </div>
+
+            <div class="tug-track" role="img" aria-label="Tug of war bar comparing The Elders and The Heirs" id="tug-track">
+              <div class="tug-fill tug-fill--elders" id="tug-elders" style="width: 50%"></div>
+              <div class="tug-fill tug-fill--heirs" id="tug-heirs" style="width: 50%"></div>
+              <div class="tug-marker" id="tug-marker" style="left: 50%" aria-hidden="true">
+                <span class="tug-knot"></span>
+              </div>
+            </div>
+
+            <p class="battle-meter-note" id="battle-meter-note">Awaiting players from both armies.</p>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="honour-tabs" role="tablist" aria-label="Leaderboard categories">
+            <button type="button" class="honour-tab is-active" role="tab" id="tab-senior-king" aria-selected="true" aria-controls="honour-panel" data-division="Senior" data-category="King">Senior King</button>
+            <button type="button" class="honour-tab" role="tab" id="tab-senior-queen" aria-selected="false" aria-controls="honour-panel" tabindex="-1" data-division="Senior" data-category="Queen">Senior Queen</button>
+            <button type="button" class="honour-tab" role="tab" id="tab-junior-king" aria-selected="false" aria-controls="honour-panel" tabindex="-1" data-division="Junior" data-category="King">Junior King</button>
+            <button type="button" class="honour-tab" role="tab" id="tab-junior-queen" aria-selected="false" aria-controls="honour-panel" tabindex="-1" data-division="Junior" data-category="Queen">Junior Queen</button>
+          </div>
+
+          <!-- Active Category Panel -->
+          <div class="honour-panel" id="honour-panel" role="tabpanel" aria-labelledby="tab-senior-king" tabindex="0">
+            <p class="hall-warning" id="hall-warning" hidden aria-live="polite"></p>
+            <div class="honour-table-wrap" id="honour-table-wrap">
+              <table class="honour-table">
+                <caption class="sr-only" id="honour-caption">Senior King leaderboard</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-rank">Rank</th>
+                    <th scope="col" class="col-name">Name</th>
+                    <th scope="col">R1</th>
+                    <th scope="col">R2</th>
+                    <th scope="col">R3</th>
+                    <th scope="col">R4</th>
+                    <th scope="col" class="col-total">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="honour-tbody">
+                  <!-- Populated strictly with textContent by app.js -->
+                </tbody>
+              </table>
+            </div>
+            <p class="honour-empty-tab" id="honour-empty-tab" hidden>No champions recorded in this category yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         JOIN — Enlistment Scroll Form
+         ================================================================= -->
+    <section class="section join-section" id="join" aria-labelledby="join-heading">
+      <div class="section-header">
+        <p class="section-kicker">Enlistment</p>
+        <h2 class="section-title" id="join-heading">Join the Battle</h2>
+        <p class="section-desc">Inscribe your name upon the enlistment scroll to claim your place in the tournament.</p>
+      </div>
+
+      <div class="parchment-scroll is-unrolled join-scroll">
+        <div class="scroll-roller scroll-roller--top" aria-hidden="true">
+          <span class="scroll-finial scroll-finial--left"></span>
+          <span class="scroll-rod"></span>
+          <span class="scroll-finial scroll-finial--right"></span>
+        </div>
+
+        <div class="scroll-paper join-scroll-paper">
+          <div class="scroll-seal-header">
+            <span class="join-status-pill" id="join-status-tag">Checking Status</span>
+            <h3 class="scroll-title" id="join-status-title">Enlistment Scroll</h3>
+            <p class="scroll-subtitle">CodeCrown: Battle for the Crown 2026</p>
+          </div>
+
+          <dl class="join-scroll-meta">
+            <div class="join-meta-chip">
+              <dt>Event Date</dt>
+              <dd id="join-date">To be announced</dd>
+            </div>
+            <div class="join-meta-chip">
+              <dt>Registration Deadline</dt>
+              <dd id="join-deadline">To be announced</dd>
+            </div>
+          </dl>
+
+          <!-- Notice shown when API URL is empty or registration is closed -->
+          <div class="join-unavailable-notice" id="join-unavailable-notice" hidden role="status">
+            <p id="join-status-text">Registration is currently closed.</p>
+          </div>
+
+          <form class="enlist-form" id="enlist-form" novalidate>
+            <div class="form-field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-field">
+                <label for="reg-usn">USN</label>
+                <input id="reg-usn" name="usn" type="text" required minlength="5" maxlength="20" autocomplete="off" placeholder="e.g. 1RVU24CSE001">
+              </div>
+
+              <div class="form-field">
+                <label for="reg-year">Year</label>
+                <select id="reg-year" name="year" required>
+                  <option value="">Select year</option>
+                  <option value="1">1st Year</option>
+                  <option value="2">2nd Year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Live Army Indicator -->
+            <div class="army-preview" id="army-preview" hidden aria-live="polite">
+              <span class="army-preview-label">Your Army:</span>
+              <span class="army-preview-badge" id="army-preview-badge"></span>
+              <span class="army-preview-note" id="army-preview-note"></span>
+            </div>
+
+            <fieldset class="form-field category-fieldset">
+              <legend>Crown you fight for</legend>
+              <div class="crown-choice-grid">
+                <label class="crown-choice">
+                  <input type="radio" name="category" value="King" required>
+                  <span class="crown-choice-card">King</span>
+                </label>
+                <label class="crown-choice">
+                  <input type="radio" name="category" value="Queen" required>
+                  <span class="crown-choice-card">Queen</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-field">
+              <label for="reg-hr">HackerRank ID</label>
+              <input id="reg-hr" name="hackerrank_id" type="text" required minlength="1" maxlength="50" autocomplete="off" placeholder="Your HackerRank username">
+            </div>
+
+            <p class="enlist-privacy-note">Your name, division and scores may appear on the public leaderboard.</p>
+
+            <div class="enlist-feedback" id="enlist-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="btn-gold enlist-submit" id="enlist-submit">
+              <span id="enlist-submit-label">Seal My Enlistment</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="scroll-roller scroll-roller--bottom" aria-hidden="true">
+          <span class="scroll-finial scroll-finial--left"></span>
+          <span class="scroll-rod"></span>
+          <span class="scroll-finial scroll-finial--right"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div class="footer-logos">
+        <div class="logo-rudra-wrap logo-rudra-sm">
+          <img src="assets/rudra-logo.png" alt="Club RUDRA logo" class="logo-rudra" width="52" height="52">
+        </div>
+        <div class="logo-rvu-plate logo-rvu-sm">
+          <img src="assets/rvu-logo.png" alt="RV University logo" class="logo-rvu" width="112" height="56">
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p class="footer-title">CodeCrown: Battle for the Crown 2026</p>
+        <p class="footer-sub">Organised by Club RUDRA (Resourceful Unit for Data Research and Analytics), RV University.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#armies">Armies</a>
+        <a href="#thrones">Thrones</a>
+        <a href="#quest">Quest</a>
+        <a href="#decree">Decree</a>
+        <a href="#hall-of-honour">Hall of Honour</a>
+        <a href="#join">Join</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- =================================================================
+       TEMPLATES for Thrones (cloned cleanly in app.js — no innerHTML!)
+       ================================================================= -->
+  <template id="throne-empty-template">
+    <article class="throne-card throne-empty" role="listitem">
+      <div class="throne-stage">
+        <div class="throne-arch-glow" aria-hidden="true"></div>
+        <svg class="throne-svg" viewBox="0 0 220 260" aria-hidden="true" focusable="false">
+          <!-- Royal carved stone/gold dais base -->
+          <rect x="20" y="232" width="180" height="14" rx="3" class="throne-step"/>
+          <rect x="34" y="218" width="152" height="14" rx="2" class="throne-step-top"/>
+          <!-- High pointed throne backrest -->
+          <path d="M56 218 V92 L78 46 L110 18 L142 46 L164 92 V218 Z" class="throne-frame"/>
+          <path d="M68 214 V96 L86 56 L110 34 L134 56 L152 96 V214 Z" class="throne-velvet"/>
+          <!-- Finial spires -->
+          <path d="M110 6 L117 20 L103 20 Z" class="throne-accent-fill"/>
+          <path d="M56 80 L63 94 L49 94 Z" class="throne-accent-fill"/>
+          <path d="M164 80 L171 94 L157 94 Z" class="throne-accent-fill"/>
+          <!-- Carved gothic filigree arch lines -->
+          <path d="M74 114 Q110 74 146 114" fill="none" class="throne-accent-stroke" stroke-width="1.6" opacity="0.65"/>
+          <!-- Throne armrests -->
+          <path d="M44 152 H72 V218 H44 Z" class="throne-frame"/>
+          <path d="M148 152 H176 V218 H148 Z" class="throne-frame"/>
+          <rect x="40" y="148" width="36" height="8" rx="3" class="throne-accent-fill"/>
+          <rect x="144" y="148" width="36" height="8" rx="3" class="throne-accent-fill"/>
+          <!-- Seat cushion -->
+          <rect x="64" y="176" width="92" height="22" rx="4" class="throne-velvet"/>
+          <rect x="64" y="198" width="92" height="20" rx="2" class="throne-frame"/>
+          <!-- Mystery Hooded/Crowned Silhouette -->
+          <g class="mystery-silhouette">
+            <!-- Small floating mystery crown -->
+            <path d="M92 84 L90 70 L101 76 L110 63 L119 76 L130 70 L128 84 Z" class="throne-accent-fill" opacity="0.82"/>
+            <!-- Head / Hood -->
+            <ellipse cx="110" cy="106" rx="20" ry="23" fill="#070a20"/>
+            <path d="M84 114 Q86 84 110 83 Q134 84 136 114 Q128 122 110 124 Q92 122 84 114 Z" fill="#050817"/>
+            <!-- Cloaked shoulders & torso -->
+            <path d="M68 202 C68 156 80 132 98 126 H122 C140 132 152 156 152 202 Z" fill="#06091b"/>
+            <path d="M74 198 C78 162 88 138 110 136 C132 138 142 162 146 198" fill="none" class="throne-accent-stroke" stroke-width="1.2" opacity="0.45"/>
+            <!-- Subtle mystery glyph -->
+            <text x="110" y="171" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="700" class="throne-question">?</text>
+          </g>
+        </svg>
+      </div>
+      <div class="throne-plaque">
+        <span class="throne-status">Throne Awaits</span>
+        <h3 class="throne-title"></h3>
+        <p class="throne-division"></p>
+      </div>
+    </article>
+  </template>
+
+  <template id="throne-crowned-template">
+    <article class="throne-card throne-crowned" role="listitem">
+      <div class="throne-stage crowned-stage">
+        <div class="coronation-halo" aria-hidden="true"></div>
+        <div class="coronation-sparkles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <svg class="coronation-crown" viewBox="0 0 88 52" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="winnerCrownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff0c0"/>
+              <stop offset="50%" stop-color="#e8b949"/>
+              <stop offset="100%" stop-color="#9e7118"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 40 L4 14 L25 27 L44 6 L63 27 L84 14 L78 40 Z" fill="url(#winnerCrownGold)" stroke="#fff0c0" stroke-width="1.4" stroke-linejoin="round"/>
+          <rect x="10" y="38" width="68" height="9" rx="2.5" fill="url(#winnerCrownGold)" stroke="#6c4b0e" stroke-width="1"/>
+          <circle cx="44" cy="30" r="3.2" fill="#17b4e3"/>
+        </svg>
+        <div class="winner-portrait-arch">
+          <img class="winner-photo" alt="" loading="lazy">
+          <div class="winner-fallback" aria-hidden="true" hidden>
+            <span class="winner-monogram"></span>
+          </div>
+        </div>
+      </div>
+      <div class="throne-plaque">
+        <span class="throne-status throne-status-crowned">Crowned Champion</span>
+        <h3 class="throne-title"></h3>
+        <p class="throne-winner-name"></p>
+        <p class="throne-division"></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
