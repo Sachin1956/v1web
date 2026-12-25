@@ -58,44 +58,35 @@
   }
 
   /* -------------------------------------------------------------------------
-     2. Castle Gates Opening Animation & Replay
+     2. Subtle Hero Scroll Parallax (disabled for prefers-reduced-motion)
      ------------------------------------------------------------------------- */
-  function initCastleGates() {
+  function initHeroParallax() {
     const hero = document.getElementById("home");
-    const gates = document.getElementById("castle-gates");
-    const replayBtn = document.getElementById("replay-gates-btn");
-    if (!hero || !gates) return;
+    const media = document.getElementById("hero-media");
+    if (!hero || !media || reducedMotionQuery.matches) return;
 
-    if (reducedMotionQuery.matches) {
-      gates.classList.add("is-open");
-      hero.classList.add("is-revealed");
-      if (replayBtn) replayBtn.hidden = true;
-      return;
+    let ticking = false;
+
+    function updateParallax() {
+      ticking = false;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const heroH = hero.offsetHeight || 700;
+      if (scrollY > heroH * 1.2) return;
+      const offset = Math.min(Math.max(scrollY * 0.16, 0), 90);
+      media.style.setProperty("--hero-parallax", offset.toFixed(1) + "px");
     }
 
-    let openTimer = null;
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+      },
+      { passive: true }
+    );
 
-    function openGates(delayMs) {
-      window.clearTimeout(openTimer);
-      openTimer = window.setTimeout(function () {
-        gates.classList.add("is-open");
-        hero.classList.add("is-revealed");
-      }, delayMs);
-    }
-
-    // Brief beat so the closed castle gates are visible, then swing open.
-    openGates(260);
-
-    if (replayBtn) {
-      replayBtn.addEventListener("click", function () {
-        window.clearTimeout(openTimer);
-        gates.classList.remove("is-open");
-        hero.classList.remove("is-revealed");
-        // Force reflow before swinging open again.
-        void gates.offsetWidth;
-        openGates(380);
-      });
-    }
+    updateParallax();
   }
 
   /* -------------------------------------------------------------------------
@@ -105,7 +96,7 @@
     const layer = document.getElementById("embers-layer");
     if (!layer || reducedMotionQuery.matches) return;
 
-    const count = 26;
+    const count = 14;
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < count; i += 1) {
@@ -139,6 +130,23 @@
   function initArmies() {
     const arena = document.getElementById("armies-arena");
     if (!arena) return;
+
+    // Slide each army in from left/right when scrolled into view
+    if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
+      arena.classList.add("is-visible");
+    } else {
+      const revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            arena.classList.add("is-visible");
+            revealObserver.unobserve(arena);
+          });
+        },
+        { threshold: 0.16 }
+      );
+      revealObserver.observe(arena);
+    }
 
     const panels = Array.from(arena.querySelectorAll(".army-panel"));
     let selectedArmy = "";
@@ -313,59 +321,130 @@
   }
 
   /* -------------------------------------------------------------------------
-     6b. Quest Map Stops — Tap / Keyboard to Reveal Details
+     6b. Trophy Road — Vertical Scroll-Lit Arenas
      ------------------------------------------------------------------------- */
-  function initQuestStops() {
-    const stops = Array.from(document.querySelectorAll(".quest-stop"));
-    if (!stops.length) return;
+  function initTrophyRoad() {
+    const road = document.getElementById("trophy-road");
+    const fill = document.getElementById("road-track-fill");
+    const arenas = road ? Array.from(road.querySelectorAll(".road-arena")) : [];
+    if (!road || !fill || !arenas.length) return;
 
-    stops.forEach(function (stop) {
-      const btn = stop.querySelector(".quest-stop-btn");
+    if (reducedMotionQuery.matches) {
+      fill.style.setProperty("--road-progress", "1");
+      arenas.forEach(function (arena) {
+        arena.classList.add("is-lit");
+      });
+      return;
+    }
+
+    let ticking = false;
+
+    function updateRoad() {
+      ticking = false;
+      const rect = road.getBoundingClientRect();
+      const triggerY = window.innerHeight * 0.72;
+      const progressRaw = (triggerY - rect.top) / Math.max(rect.height - 90, 1);
+      const scale = Math.max(0, Math.min(1, progressRaw));
+      fill.style.setProperty("--road-progress", scale.toFixed(3));
+
+      arenas.forEach(function (arena) {
+        const node = arena.querySelector(".road-node") || arena;
+        const nodeRect = node.getBoundingClientRect();
+        const nodeMid = nodeRect.top + nodeRect.height * 0.5;
+        if (nodeMid <= triggerY) {
+          arena.classList.add("is-lit");
+        } else {
+          arena.classList.remove("is-lit");
+        }
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(updateRoad);
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", updateRoad, { passive: true });
+    updateRoad();
+  }
+
+  /* -------------------------------------------------------------------------
+     6b2. Chests — Tap / Keyboard to Open Treasure Chests
+     ------------------------------------------------------------------------- */
+  function initChests() {
+    const chests = Array.from(document.querySelectorAll(".chest-item"));
+    if (!chests.length) return;
+
+    chests.forEach(function (chest) {
+      const btn = chest.querySelector(".chest-trigger");
       if (!btn) return;
-      const detailId = btn.getAttribute("aria-controls");
-      const detail = detailId ? document.getElementById(detailId) : null;
-      const label = btn.querySelector(".toggle-label");
-      if (!detail) return;
+      const revealId = btn.getAttribute("aria-controls");
+      const reveal = revealId ? document.getElementById(revealId) : null;
+      const cue = btn.querySelector(".chest-cue");
+      if (!reveal) return;
 
       btn.addEventListener("click", function () {
         const isOpen = btn.getAttribute("aria-expanded") === "true";
         const nextOpen = !isOpen;
         btn.setAttribute("aria-expanded", nextOpen ? "true" : "false");
-        stop.classList.toggle("is-open", nextOpen);
-        detail.hidden = !nextOpen;
-        if (label) {
-          label.textContent = nextOpen ? "Tap to hide" : "Tap to reveal";
+        chest.classList.toggle("is-open", nextOpen);
+        reveal.hidden = !nextOpen;
+        if (cue) {
+          cue.textContent = nextOpen ? "Tap to close" : "Tap to open";
         }
       });
     });
   }
 
   /* -------------------------------------------------------------------------
-     6c. Decree Parchment Scroll — Unrolls When Scrolled Into View
+     6c. Laws — Keyboard-Accessible Tabbed Stone Tablets
      ------------------------------------------------------------------------- */
-  function initDecreeScroll() {
-    const scrollEl = document.getElementById("decree-scroll");
-    if (!scrollEl) return;
+  function initLawTablets() {
+    const shell = document.getElementById("law-tablets");
+    if (!shell) return;
 
-    if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
-      scrollEl.classList.add("is-unrolled");
-      return;
+    const tabs = Array.from(shell.querySelectorAll(".tablet-tab"));
+    const panels = Array.from(shell.querySelectorAll(".stone-tablet"));
+    if (!tabs.length || !panels.length) return;
+
+    function activateTab(activeTab) {
+      const targetId = activeTab.getAttribute("aria-controls");
+
+      tabs.forEach(function (tab) {
+        const isSelected = tab === activeTab;
+        tab.classList.toggle("is-active", isSelected);
+        tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+        tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+      });
+
+      panels.forEach(function (panel) {
+        panel.hidden = panel.id !== targetId;
+      });
     }
 
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          scrollEl.classList.add("is-unrolled");
-          observer.unobserve(scrollEl);
-        });
-      },
-      {
-        threshold: 0.12
-      }
-    );
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () {
+        activateTab(tab);
+      });
 
-    observer.observe(scrollEl);
+      tab.addEventListener("keydown", function (event) {
+        let nextIndex = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+
+        if (nextIndex !== null) {
+          event.preventDefault();
+          tabs[nextIndex].focus();
+          activateTab(tabs[nextIndex]);
+        }
+      });
+    });
   }
 
   /* -------------------------------------------------------------------------
@@ -544,6 +623,10 @@
         caption.textContent = activeDivision + " " + activeCategory + " leaderboard";
       }
 
+      if (panel) {
+        panel.setAttribute("data-faction", activeDivision === "Junior" ? "heirs" : "elders");
+      }
+
       tbody.textContent = "";
 
       if (!filtered.length) {
@@ -560,18 +643,27 @@
       filtered.forEach(function (player, idx) {
         const rank = idx + 1;
         const tr = document.createElement("tr");
-        if (rank <= 3) {
-          tr.className = "rank-row--" + rank;
-        }
+        tr.className = "banner-row" + (rank <= 3 ? " rank-row--" + rank : "");
 
-        // Rank cell with gold / silver / bronze crown for top 3
+        // Rank cell: Top 3 get 3 gold, 2 silver, and 1 bronze crown!
         const tdRank = document.createElement("td");
+        tdRank.className = "col-rank";
         const rankWrap = document.createElement("span");
         rankWrap.className = "rank-cell";
-        const crown = createRankCrownSvg(rank);
-        if (crown) rankWrap.appendChild(crown);
+        const crownCount = rank === 1 ? 3 : rank === 2 ? 2 : rank === 3 ? 1 : 0;
+        if (crownCount > 0) {
+          const crownsWrap = document.createElement("span");
+          crownsWrap.className = "rank-crowns";
+          crownsWrap.setAttribute("aria-label", crownCount + " crown" + (crownCount === 1 ? "" : "s"));
+          for (let c = 0; c < crownCount; c += 1) {
+            const crown = createRankCrownSvg(rank);
+            if (crown) crownsWrap.appendChild(crown);
+          }
+          rankWrap.appendChild(crownsWrap);
+        }
         const rankNum = document.createElement("span");
-        rankNum.textContent = String(rank);
+        rankNum.className = "rank-num";
+        rankNum.textContent = "#" + String(rank);
         rankWrap.appendChild(rankNum);
         tdRank.appendChild(rankWrap);
         tr.appendChild(tdRank);
@@ -749,6 +841,12 @@
      ------------------------------------------------------------------------- */
   function initJoinForm() {
     const form = document.getElementById("enlist-form");
+    const banner = document.getElementById("recruit-banner");
+    const recruitSub = document.getElementById("recruit-sub");
+    const victoryCard = document.getElementById("enlist-victory");
+    const victoryHeading = document.getElementById("victory-heading");
+    const victoryMessage = document.getElementById("victory-message");
+    const victoryResetBtn = document.getElementById("victory-reset-btn");
     const statusPill = document.getElementById("join-status-tag");
     const noticeBox = document.getElementById("join-unavailable-notice");
     const statusText = document.getElementById("join-status-text");
@@ -786,16 +884,32 @@
       if (year === 1 || year === 2) {
         armyPreview.className = "army-preview army-preview--heirs";
         armyBadge.textContent = "The Heirs";
-        armyNote.textContent = "1st & 2nd Years · Emerald & Silver";
+        armyNote.textContent = "1st & 2nd Years · Sapphire & Silver";
         armyPreview.hidden = false;
+        if (banner) banner.setAttribute("data-army", "heirs");
+        if (recruitSub) recruitSub.textContent = "The Heirs · Sapphire & Silver";
       } else if (year === 3 || year === 4) {
         armyPreview.className = "army-preview army-preview--elders";
         armyBadge.textContent = "The Elders";
         armyNote.textContent = "3rd & 4th Years · Crimson & Gold";
         armyPreview.hidden = false;
+        if (banner) banner.setAttribute("data-army", "elders");
+        if (recruitSub) recruitSub.textContent = "The Elders · Crimson & Gold";
       } else {
         armyPreview.hidden = true;
+        if (banner) banner.setAttribute("data-army", "neutral");
+        if (recruitSub) recruitSub.textContent = "Select your year to reveal your army colours";
       }
+    }
+
+    if (victoryResetBtn) {
+      victoryResetBtn.addEventListener("click", function () {
+        if (victoryCard) victoryCard.hidden = true;
+        form.hidden = false;
+        form.reset();
+        updateArmyPreview();
+        clearFeedback();
+      });
     }
 
     if (yearSelect) {
@@ -895,14 +1009,22 @@
         })
         .then(function (data) {
           if (data && data.ok === true) {
-            setFeedback(
-              "success",
-              typeof data.message === "string" && data.message.trim()
-                ? data.message.trim()
-                : "Registration confirmed!"
-            );
+            const armyName = payload.year === 3 || payload.year === 4 ? "Elders" : "Heirs";
+            const armyKey = armyName === "Elders" ? "elders" : "heirs";
+            const serverMsg = typeof data.message === "string" && data.message.trim()
+              ? data.message.trim()
+              : "Registration confirmed!";
+
+            if (banner) banner.setAttribute("data-army", armyKey);
+            if (victoryHeading) victoryHeading.textContent = "You have joined the " + armyName;
+            if (victoryMessage) victoryMessage.textContent = serverMsg;
+            if (victoryCard) {
+              form.hidden = true;
+              victoryCard.hidden = false;
+            } else {
+              setFeedback("success", serverMsg);
+            }
             form.reset();
-            updateArmyPreview();
           } else {
             const msg = data && typeof data.message === "string" && data.message.trim()
               ? data.message.trim()
@@ -938,6 +1060,15 @@
       toggle.setAttribute("aria-expanded", "false");
       nav.classList.remove("is-open");
     }
+
+    function updateHeaderSurface() {
+      if (!header) return;
+      const scrolled = (window.scrollY || window.pageYOffset || 0) > 40;
+      header.classList.toggle("is-scrolled", scrolled);
+    }
+
+    updateHeaderSurface();
+    window.addEventListener("scroll", updateHeaderSurface, { passive: true });
 
     if (toggle && nav) {
       toggle.addEventListener("click", function () {
@@ -1002,12 +1133,13 @@
   hydrateConfigContent();
   renderThrones();
   renderDecree();
-  initQuestStops();
-  initDecreeScroll();
+  initTrophyRoad();
+  initChests();
+  initLawTablets();
   initHallOfHonour();
   initJoinForm();
   initNavigation();
   initEmbers();
   initArmies();
-  initCastleGates();
+  initHeroParallax();
 })();
