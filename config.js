@@ -1,5 +1,5 @@
 /**
- * CodeCrown: Battle for the Crown 2026 — Organiser Configuration
+ * CodeCrown: Battle for the Crown — Organiser Configuration
  * ---------------------------------------------------------------------------
  * Everything organisers need to edit lives in this file.
  * Edit values carefully (keep quotes around text and commas between items).
@@ -14,12 +14,15 @@
 window.CODECROWN_CONFIG = {
   // Event identity
   eventName: "CodeCrown",
-  eventSubtitle: "Battle for the Crown 2026",
+  eventSubtitle: "Battle for the Crown",
+  eventYear: "2026", // Leave blank to omit the year.
   organiser: "Club RUDRA",
   organiserFull: "Resourceful Unit for Data Research and Analytics",
   institution: "RV University",
 
   // Official schedule details — edit when confirmed
+  // Countdown accepts YYYY-MM-DD or an ISO timestamp with T and HH:mm.
+  // Dates start at midnight. Times default to India time unless Z or an offset is supplied.
   date: "To be announced",
   registrationDeadline: "To be announced",
   venue: "To be announced",
@@ -79,7 +82,7 @@ window.CODECROWN_CONFIG = {
    * ----------------------------
    * Future announcements will appear in the Decree section.
    * Example entry:
-   *   { date: "10 Mar 2026", title: "Sample Title", body: "Message text." }
+   *   { date: "Date", title: "Sample Title", body: "Message text." }
    */
   announcements: []
 };

@@ -1,5 +1,5 @@
 /**
- * CodeCrown: Battle for the Crown 2026 — Client Script
+ * CodeCrown: Battle for the Crown — Client Script
  * Strict safety rule: all config or user-supplied text is rendered with
  * textContent, never innerHTML.
  */
@@ -42,15 +42,37 @@
   /* -------------------------------------------------------------------------
      1. Populate Event Copy & Metadata from config.js
      ------------------------------------------------------------------------- */
+  function parseEventDate(value) {
+    const parts = /^(\d{4}-\d{2}-\d{2})(?:T([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(\.\d+)?)?(Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?$/.exec(value);
+    if (!parts) return null;
+    const [, day, hour = "00", minute = "00", second = "00", fraction = "", zone = "+05:30"] = parts;
+    const calendar = new Date(day);
+    if (!Number.isFinite(+calendar) || calendar.toISOString().slice(0, 10) !== day) return null;
+    return new Date(day + "T" + hour + ":" + minute + ":" + second + fraction + zone);
+  }
+
+  const eventStart = parseEventDate(config.date);
+
   function hydrateConfigContent() {
     setText("hero-title", config.eventName, "CodeCrown");
-    setText("hero-subtitle", config.eventSubtitle, "Battle for the Crown 2026");
+    document.querySelector(".title-glint span").textContent = document.getElementById("hero-title").textContent;
+    const subtitle = [config.eventSubtitle || "Battle for the Crown", config.eventYear].filter(Boolean).join(" ");
+    const title = (config.eventName || "CodeCrown") + ": " + subtitle;
+    setText("hero-subtitle", subtitle);
+    setText("footer-title", title);
 
     const organiser = config.organiser || "Club RUDRA";
     const institution = config.institution || "RV University";
     setText("hero-eyebrow", organiser + " · " + institution, "Club RUDRA · RV University");
 
-    const eventDate = config.date || "To be announced";
+    document.title = title + " | " + organiser + " · " + institution;
+    document.querySelector('meta[name="description"]').content =
+      title + " - an individual coding competition by " + organiser + ", " + institution;
+
+    const eventDate = eventStart ? eventStart.toLocaleString("en-IN", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata",
+      ...(config.date.includes("T") && { hour: "numeric", minute: "2-digit", timeZoneName: "short" })
+    }) : config.date;
     const deadline = config.registrationDeadline || "To be announced";
     setText("hero-date", eventDate, "To be announced");
     setText("join-date", eventDate, "To be announced");
@@ -58,95 +80,245 @@
   }
 
   /* -------------------------------------------------------------------------
-     2. Subtle Hero Scroll Parallax (disabled for prefers-reduced-motion)
+     2. Shared motion and viewport updates
      ------------------------------------------------------------------------- */
-  function initHeroParallax() {
+  const viewportUpdates = [];
+  let scoreFrame;
+  let scheduleFrame;
+
+  // Positions in the original paintings, before cover cropping or camera motion.
+  const paintings = {
+    wide: {
+      width: 1344, height: 756,
+      torches: [[121,548,26],[244,568,30],[200,525,18],[313,542,19],[520,511,24],
+        [590,526,27],[672,491,18],[734,501,19],[774,476,14],[830,466,14],[898,467,16]],
+      windows: [[950,308,42],[951,257,25],[951,224,12],[882,338,23],[1034,295,14],
+        [867,245,8],[993,146,10],[1089,247,13],[874,219,16],[881,459,33]]
+    },
+    tall: {
+      width: 756, height: 1344,
+      torches: [[96,1076,30],[36,1017,18],[136,1040,19],[230,958,24],[300,978,27],
+        [324,915,18],[383,930,19],[373,891,14],[435,895,16]],
+      windows: [[456,698,42],[456,640,25],[456,604,12],[394,729,23],[531,684,14],
+        [378,650,8],[493,522,10],[577,629,13],[383,594,16],[417,884,33]]
+    }
+  };
+
+  function drawLights(ctx, painting, time) {
+    ctx.globalCompositeOperation = "lighter";
+    const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    glow.addColorStop(0, "rgba(255,202,106,0.88)");
+    glow.addColorStop(0.25, "rgba(255,118,22,0.48)");
+    glow.addColorStop(1, "rgba(255,102,10,0)");
+    ctx.fillStyle = glow;
+    function light(x, y, w, h, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(w, h);
+      ctx.globalAlpha = alpha;
+      ctx.fillRect(-1, -1, 2, 2);
+      ctx.restore();
+    }
+    for (const [x, y, size] of painting.torches) {
+      const flicker = 0.68 + 0.16 * Math.sin(time * 9 + x) + 0.14 * Math.sin(time * 17 + y);
+      light(x, y, size, size, flicker);
+      light(x, y - 3 * flicker, size * 0.22, size * 0.58 * flicker, flicker);
+    }
+    for (const [x, y, size] of painting.windows) {
+      light(x, y, size, size * 1.25, 0.29 + 0.14 * Math.sin(time * 1.5 + x));
+    }
+  }
+
+  function drawFlock(ctx, painting, time) {
+    const flight = ((time + 1) % 29) / 10;
+    if (flight >= 1) return;
+    const tall = painting === paintings.tall;
+    ctx.fillStyle = "#101727";
+    ctx.globalAlpha = 0.83 * Math.min(1, flight * 5, (1 - flight) * 5);
+    for (let i = 0; i < 5; i++) {
+      const wing = Math.sin(time * 5 + i * 2.3) * 4 - 2;
+      ctx.save();
+      ctx.translate((tall ? 365 : 775) - flight * 320 + i * 18,
+        (tall ? 510 : 182) + flight * 84 + Math.sin(i * 2) * 13 + Math.sin(time + i) * 4);
+      const scale = 1 - i * 0.09;
+      ctx.scale(scale, scale);
+      ctx.beginPath();
+      ctx.moveTo(-10, wing);
+      ctx.quadraticCurveTo(-4, wing * 0.65 - 2, 0, 0);
+      ctx.quadraticCurveTo(4, wing * 0.65 - 2, 10, wing);
+      ctx.quadraticCurveTo(4, wing * 0.6, 0, 2);
+      ctx.quadraticCurveTo(-4, wing * 0.6, -10, wing);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function initMotion() {
     const hero = document.getElementById("home");
     const media = document.getElementById("hero-media");
-    if (!hero || !media || reducedMotionQuery.matches) return;
+    const canvas = document.getElementById("embers-layer");
+    const ctx = canvas.getContext("2d");
+    const picture = media.querySelector("img");
+    const timer = document.getElementById("hero-countdown");
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+    let painting, cover, centerY, cropY, timerId;
+    let elapsed = 0, panX = 0, panY = 0, targetX = 0, targetY = 0;
+    let particles = [];
+    let width, height;
+    let heroVisible = false;
+    let frame = 0;
+    let last = 0;
+    let dirty = true;
 
-    let ticking = false;
-
-    function updateParallax() {
-      ticking = false;
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      const heroH = hero.offsetHeight || 700;
-      if (scrollY > heroH * 1.2) return;
-      const offset = Math.min(Math.max(scrollY * 0.16, 0), 90);
-      media.style.setProperty("--hero-parallax", offset.toFixed(1) + "px");
+    function updateCountdown() {
+      clearTimeout(timerId);
+      if (!eventStart || document.hidden || !heroVisible) return;
+      const remaining = eventStart - Date.now();
+      timer.hidden = remaining <= 0;
+      if (timer.hidden) return;
+      const seconds = Math.ceil(remaining / 1000);
+      const pad = n => String(n).padStart(2, "0");
+      timer.textContent = "Starts in " + Math.floor(seconds / 86400) + "d  " +
+        pad(Math.floor(seconds / 3600) % 24) + "h  " + pad(Math.floor(seconds / 60) % 60) +
+        "m  " + pad(seconds % 60) + "s";
+      timerId = setTimeout(updateCountdown, remaining % 1000 || 1000);
     }
 
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateParallax);
-      },
-      { passive: true }
-    );
-
-    updateParallax();
-  }
-
-  /* -------------------------------------------------------------------------
-     3. Slow Drifting Embers in Hero Background
-     ------------------------------------------------------------------------- */
-  function initEmbers() {
-    const layer = document.getElementById("embers-layer");
-    if (!layer || reducedMotionQuery.matches) return;
-
-    const count = 14;
-    const fragment = document.createDocumentFragment();
-
-    for (let i = 0; i < count; i += 1) {
-      const ember = document.createElement("span");
-      const isCyan = i % 5 === 0;
-      const size = 2.5 + Math.random() * 4.2;
-      const left = Math.random() * 100;
-      const duration = 10 + Math.random() * 10;
-      const delay = -Math.random() * duration;
-      const drift = (Math.random() - 0.5) * 74;
-      const opacity = 0.42 + Math.random() * 0.42;
-
-      ember.className = "ember " + (isCyan ? "ember--cyan" : "ember--gold");
-      ember.style.width = size.toFixed(1) + "px";
-      ember.style.height = size.toFixed(1) + "px";
-      ember.style.left = left.toFixed(2) + "%";
-      ember.style.animationDuration = duration.toFixed(2) + "s";
-      ember.style.animationDelay = delay.toFixed(2) + "s";
-      ember.style.setProperty("--ember-drift", drift.toFixed(1) + "px");
-      ember.style.setProperty("--ember-opacity", opacity.toFixed(2));
-
-      fragment.appendChild(ember);
+    function syncScene() {
+      hero.classList.toggle("is-playing", heroVisible && !document.hidden && !reducedMotionQuery.matches);
+      last = 0;
+      updateCountdown();
+      invalidate();
     }
 
-    layer.appendChild(fragment);
+    hero.addEventListener("pointermove", event => {
+      if (!finePointer.matches || reducedMotionQuery.matches) return;
+      targetX = (0.5 - event.clientX / width) * Math.min(16, width * 0.02);
+      targetY = (0.5 - event.clientY / innerHeight) * 10;
+    });
+    hero.addEventListener("pointerleave", () => { targetX = targetY = 0; });
+
+    function resize() {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      painting = picture.currentSrc.includes("kingdom-tall") ? paintings.tall : paintings.wide;
+      // Mirror object-fit: cover around the image's object-position anchor.
+      const mediaHeight = media.clientHeight;
+      const anchor = parseFloat(getComputedStyle(picture).objectPosition.split(" ")[1]) / 100;
+      cover = Math.max(width / painting.width, mediaHeight / painting.height);
+      centerY = media.offsetTop + mediaHeight / 2;
+      cropY = (mediaHeight - painting.height * cover) * anchor - mediaHeight / 2;
+      const ratio = Math.min(devicePixelRatio, 1.5);
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      particles = Array.from({ length: width < 600 ? 14 : 38 }, () => ({
+        x: Math.random() * width, age: Math.random(),
+        speed: 0.035 + Math.random() * 0.05, size: 0.7 + Math.random() * 1.3
+      }));
+      invalidate();
+    }
+
+    function draw(dt) {
+      elapsed += dt;
+      const ease = 1 - Math.exp(-dt * 4);
+      panX += (targetX - panX) * ease;
+      panY += (targetY - panY) * ease;
+      const zoom = 1.025 + 0.045 * (1 - Math.exp(-elapsed / 15));
+      const x = panX, y = panY + Math.min(Math.max(scrollY * 0.16, 0), 90);
+      media.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + zoom + ")";
+      ctx.clearRect(0, 0, width, height);
+      ctx.save();
+      ctx.translate(width / 2 + x, centerY + y);
+      ctx.scale(zoom, zoom);
+      ctx.translate(-painting.width * cover / 2, cropY);
+      ctx.scale(cover, cover);
+      drawLights(ctx, painting, elapsed);
+      drawFlock(ctx, painting, elapsed);
+      ctx.restore();
+      for (const p of particles) {
+        p.age = (p.age + dt * p.speed) % 1;
+        const x = p.x + 24 * Math.sin(p.age * 8 + p.x);
+        const y = height * (1 - p.age);
+        const glow = Math.sin(Math.PI * p.age);
+        ctx.globalAlpha = glow * 0.15;
+        ctx.fillStyle = "#ff952a";
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = glow * 0.9;
+        ctx.fillStyle = "#ffda83";
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function schedule() {
+      if (!frame && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+
+    scheduleFrame = schedule;
+
+    function invalidate() {
+      dirty = true;
+      schedule();
+    }
+
+    function tick(now) {
+      frame = 0;
+      if (dirty) {
+        dirty = false;
+        viewportUpdates.forEach(update => update());
+      }
+      if (scoreFrame?.(now)) schedule();
+      if (ctx && heroVisible && !reducedMotionQuery.matches) {
+        draw(last ? Math.min(now - last, 50) / 1000 : 0);
+        last = now;
+        schedule();
+      }
+    }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.target === hero) {
+            heroVisible = entry.isIntersecting;
+            syncScene();
+          } else {
+            const scene = entry.target;
+            scene.classList.toggle("in-view", entry.isIntersecting);
+            if (scene.id === "honour-table-wrap") schedule();
+            if (entry.isIntersecting && !reducedMotionQuery.matches) scene.classList.add("is-visible");
+            if (entry.isIntersecting && scene.classList.contains("section-header")) observer.unobserve(scene);
+          }
+        }
+      });
+      observer.observe(hero);
+      document.querySelectorAll(".section-header, .armies-arena, .road-arena, .chest-item, .oracle-orb-panel, .throne-crowned, #honour-table-wrap").forEach(el => observer.observe(el));
+    } else {
+      heroVisible = true;
+      syncScene();
+    }
+    document.addEventListener("visibilitychange", () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      syncScene();
+    });
+    picture.addEventListener("load", resize);
+    reducedMotionQuery.addEventListener?.("change", syncScene);
+    window.addEventListener("scroll", invalidate, { passive: true });
+    window.addEventListener("resize", resize);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(invalidate).observe(document.body);
+      new ResizeObserver(resize).observe(media);
+    }
+    resize();
   }
 
-  /* -------------------------------------------------------------------------
-     4. Armies Split-Screen Interaction (Hover, Tap, Keyboard)
-     ------------------------------------------------------------------------- */
   function initArmies() {
     const arena = document.getElementById("armies-arena");
     if (!arena) return;
-
-    // Slide each army in from left/right when scrolled into view
-    if (reducedMotionQuery.matches || !("IntersectionObserver" in window)) {
-      arena.classList.add("is-visible");
-    } else {
-      const revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            arena.classList.add("is-visible");
-            revealObserver.unobserve(arena);
-          });
-        },
-        { threshold: 0.16 }
-      );
-      revealObserver.observe(arena);
-    }
 
     const panels = Array.from(arena.querySelectorAll(".army-panel"));
     let selectedArmy = "";
@@ -329,52 +501,36 @@
     const arenas = road ? Array.from(road.querySelectorAll(".road-arena")) : [];
     if (!road || !fill || !arenas.length) return;
 
-    if (reducedMotionQuery.matches) {
-      fill.style.setProperty("--road-progress", "1");
-      arenas.forEach(function (arena) {
-        arena.classList.add("is-lit");
+    const counter = document.getElementById("road-points");
+    const gauge = document.querySelector(".counter-fill");
+    const markers = arenas.map(arena => ({
+      node: arena.querySelector(".road-node"),
+      points: parseInt(arena.querySelector(".arena-pts").textContent, 10)
+    }));
+    const clamp = value => Math.max(0, Math.min(1, value));
+
+    viewportUpdates.push(function updateRoad() {
+      const track = fill.parentElement.getBoundingClientRect();
+      if (!reducedMotionQuery.matches && (track.bottom < -120 || track.top > innerHeight + 120)) return;
+      const cursor = reducedMotionQuery.matches ? track.bottom : innerHeight * 0.62;
+      const bounds = markers.map(({ node }) => node.getBoundingClientRect());
+      let start = track.top;
+      let points = 0;
+      // Count only along the exposed rail so each marker holds its exact total.
+      bounds.forEach(({ top, bottom }, i) => {
+        const fraction = clamp((cursor - start) / Math.max(1, top - start));
+        points += markers[i].points * fraction;
+        arenas[i].classList.toggle("is-lit", cursor >= top);
+        start = bottom;
       });
-      return;
-    }
-
-    let ticking = false;
-
-    function updateRoad() {
-      ticking = false;
-      const rect = road.getBoundingClientRect();
-      const triggerY = window.innerHeight * 0.72;
-      const progressRaw = (triggerY - rect.top) / Math.max(rect.height - 90, 1);
-      const scale = Math.max(0, Math.min(1, progressRaw));
-      fill.style.setProperty("--road-progress", scale.toFixed(3));
-
-      arenas.forEach(function (arena) {
-        const node = arena.querySelector(".road-node") || arena;
-        const nodeRect = node.getBoundingClientRect();
-        const nodeMid = nodeRect.top + nodeRect.height * 0.5;
-        if (nodeMid <= triggerY) {
-          arena.classList.add("is-lit");
-        } else {
-          arena.classList.remove("is-lit");
-        }
-      });
-    }
-
-    window.addEventListener(
-      "scroll",
-      function () {
-        if (ticking) return;
-        ticking = true;
-        window.requestAnimationFrame(updateRoad);
-      },
-      { passive: true }
-    );
-    window.addEventListener("resize", updateRoad, { passive: true });
-    updateRoad();
+      const progress = clamp((cursor - track.top) / Math.max(1, track.height));
+      fill.style.setProperty("--road-progress", progress.toFixed(4));
+      gauge.style.transform = "scaleX(" + points / 100 + ")";
+      const value = String(Math.floor(points));
+      if (counter.textContent !== value) counter.textContent = value;
+    });
   }
 
-  /* -------------------------------------------------------------------------
-     6b2. Chests — Tap / Keyboard to Open Treasure Chests
-     ------------------------------------------------------------------------- */
   function initChests() {
     const chests = Array.from(document.querySelectorAll(".chest-item"));
     if (!chests.length) return;
@@ -395,53 +551,6 @@
         reveal.hidden = !nextOpen;
         if (cue) {
           cue.textContent = nextOpen ? "Tap to close" : "Tap to open";
-        }
-      });
-    });
-  }
-
-  /* -------------------------------------------------------------------------
-     6c. Laws — Keyboard-Accessible Tabbed Stone Tablets
-     ------------------------------------------------------------------------- */
-  function initLawTablets() {
-    const shell = document.getElementById("law-tablets");
-    if (!shell) return;
-
-    const tabs = Array.from(shell.querySelectorAll(".tablet-tab"));
-    const panels = Array.from(shell.querySelectorAll(".stone-tablet"));
-    if (!tabs.length || !panels.length) return;
-
-    function activateTab(activeTab) {
-      const targetId = activeTab.getAttribute("aria-controls");
-
-      tabs.forEach(function (tab) {
-        const isSelected = tab === activeTab;
-        tab.classList.toggle("is-active", isSelected);
-        tab.setAttribute("aria-selected", isSelected ? "true" : "false");
-        tab.setAttribute("tabindex", isSelected ? "0" : "-1");
-      });
-
-      panels.forEach(function (panel) {
-        panel.hidden = panel.id !== targetId;
-      });
-    }
-
-    tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () {
-        activateTab(tab);
-      });
-
-      tab.addEventListener("keydown", function (event) {
-        let nextIndex = null;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        else if (event.key === "Home") nextIndex = 0;
-        else if (event.key === "End") nextIndex = tabs.length - 1;
-
-        if (nextIndex !== null) {
-          event.preventDefault();
-          tabs[nextIndex].focus();
-          activateTab(tabs[nextIndex]);
         }
       });
     });
@@ -529,7 +638,11 @@
     let hasLoadedVisible = false;
     let isFetching = false;
 
+    let previousGroup = "";
     function showState(tag, title, text) {
+      scoreFrame = null;
+      previousGroup = "";
+      tbody.textContent = "";
       liveWrap.hidden = true;
       stateCard.hidden = false;
       if (stateTag) stateTag.textContent = tag;
@@ -540,6 +653,13 @@
     function showLive() {
       stateCard.hidden = true;
       liveWrap.hidden = false;
+    }
+
+    function setBalance(percent) {
+      const share = percent / 100;
+      if (tugEldersEl) tugEldersEl.style.transform = "scaleX(" + share + ")";
+      if (tugHeirsEl) tugHeirsEl.style.transform = "scaleX(" + (1 - share) + ")";
+      if (tugMarkerEl) tugMarkerEl.style.transform = "translateX(" + (percent - 50) + "%)";
     }
 
     function updateBattleMeter(rows) {
@@ -555,9 +675,7 @@
       if (n === 0) {
         if (eldersAvgEl) eldersAvgEl.textContent = elders.length ? "0.0 avg" : "—";
         if (heirsAvgEl) heirsAvgEl.textContent = heirs.length ? "0.0 avg" : "—";
-        if (tugEldersEl) tugEldersEl.style.width = "50%";
-        if (tugHeirsEl) tugHeirsEl.style.width = "50%";
-        if (tugMarkerEl) tugMarkerEl.style.left = "50%";
+        setBalance(50);
         if (meterSubEl) {
           meterSubEl.textContent = "Average total of the top N players from each army (max 10)";
         }
@@ -581,13 +699,10 @@
       const heirsAvg = heirsSum / n;
       const combined = eldersAvg + heirsAvg;
       const eldersPct = combined === 0 ? 50 : (eldersAvg / combined) * 100;
-      const markerPct = Math.max(6, Math.min(94, eldersPct));
 
       if (eldersAvgEl) eldersAvgEl.textContent = eldersAvg.toFixed(1) + " avg";
       if (heirsAvgEl) heirsAvgEl.textContent = heirsAvg.toFixed(1) + " avg";
-      if (tugEldersEl) tugEldersEl.style.width = eldersPct.toFixed(1) + "%";
-      if (tugHeirsEl) tugHeirsEl.style.width = (100 - eldersPct).toFixed(1) + "%";
-      if (tugMarkerEl) tugMarkerEl.style.left = markerPct.toFixed(1) + "%";
+      setBalance(eldersPct);
       if (meterSubEl) {
         meterSubEl.textContent =
           "Comparing the average total of the top " + n + " player" + (n === 1 ? "" : "s") + " per army";
@@ -627,6 +742,21 @@
         panel.setAttribute("data-faction", activeDivision === "Junior" ? "heirs" : "elders");
       }
 
+      const group = activeDivision + activeCategory;
+      const previous = new Map();
+      const names = new Map();
+      // The public feed has no stable ID. Only match unique names within one tab.
+      if (previousGroup === group) {
+        for (const row of tbody.rows) {
+          const name = row.cells[1].textContent;
+          previous.set(name, previous.has(name) ? null : {
+            top: row.getBoundingClientRect().top,
+            scores: Array.from(row.cells).slice(2).map(cell => toNum(cell.textContent))
+          });
+        }
+      }
+      previousGroup = group;
+      scoreFrame = null;
       tbody.textContent = "";
 
       if (!filtered.length) {
@@ -640,6 +770,7 @@
 
       const frag = document.createDocumentFragment();
 
+      const updates = [];
       filtered.forEach(function (player, idx) {
         const rank = idx + 1;
         const tr = document.createElement("tr");
@@ -689,10 +820,50 @@
         tdTotal.textContent = String(toNum(player.total));
         tr.appendChild(tdTotal);
 
+        const name = tdName.textContent;
+        names.set(name, (names.get(name) || 0) + 1);
+        updates.push({ tr, name });
         frag.appendChild(tr);
       });
 
       tbody.appendChild(frag);
+      if (reducedMotionQuery.matches || !tableWrap || !("IntersectionObserver" in window)) return;
+
+      const counts = [];
+      const moves = [];
+      for (const { tr, name } of updates) {
+        const old = names.get(name) === 1 && previous.get(name);
+        if (old && tableWrap.classList.contains("in-view")) {
+          const delta = old.top - tr.getBoundingClientRect().top;
+          if (delta) moves.push({ tr, delta });
+        }
+        for (let i = 2; i < tr.cells.length; i++) {
+          const cell = tr.cells[i];
+          const to = toNum(cell.textContent);
+          const from = old ? old.scores[i - 2] : 0;
+          if (from !== to) counts.push({ cell, from, to, integer: Number.isInteger(to) && Number.isInteger(from) });
+        }
+      }
+      if (!moves.length && !counts.length) return;
+      let start;
+      scoreFrame = function (now) {
+        const visible = tableWrap.classList.contains("in-view");
+        if (!visible && start === undefined && !reducedMotionQuery.matches) return false;
+        if (start === undefined) start = now;
+        const t = visible && !reducedMotionQuery.matches ? Math.min(1, (now - start) / 650) : 1;
+        const remaining = Math.pow(1 - t, 3);
+        for (const { tr, delta } of moves) {
+          tr.style.translate = t === 1 ? "" : "0 " + delta * remaining + "px";
+        }
+        for (const { cell, from, to, integer } of counts) {
+          const current = to + (from - to) * remaining;
+          const value = String(t === 1 ? to : integer ? Math.round(current) : current.toFixed(1));
+          if (cell.textContent !== value) cell.textContent = value;
+        }
+        if (t === 1) scoreFrame = null;
+        return t < 1;
+      };
+      scheduleFrame();
     }
 
     function selectTab(tab) {
@@ -902,6 +1073,51 @@
       }
     }
 
+    const fields = Array.from(form.querySelectorAll(".form-field")).map(group => {
+      const inputs = Array.from(group.querySelectorAll("input, select"));
+      const name = inputs[0].name;
+      const error = document.createElement("span");
+      error.className = "field-error";
+      error.id = "error-" + name;
+      error.hidden = true;
+      group.appendChild(error);
+
+      function report(message) {
+        error.textContent = message;
+        error.hidden = !message;
+        inputs.forEach(input => {
+          if (message) {
+            input.setAttribute("aria-invalid", "true");
+            input.setAttribute("aria-describedby", error.id);
+          } else {
+            input.removeAttribute("aria-invalid");
+            input.removeAttribute("aria-describedby");
+          }
+        });
+      }
+
+      function validate() {
+        const value = form.elements.namedItem(name).value.trim();
+        const valid = name === "year" ? /^[1-4]$/.test(value)
+          : name === "category" ? ["King", "Queen"].includes(value)
+          : value.length >= inputs[0].minLength && value.length <= inputs[0].maxLength;
+        report(valid ? "" : {
+          name: "Enter your full name (2 to 80 characters).",
+          usn: "Enter your USN (5 to 20 characters).",
+          year: "Select your year.",
+          category: "Choose King or Queen.",
+          hackerrank_id: "Enter your HackerRank ID (1 to 50 characters)."
+        }[name]);
+        return valid;
+      }
+
+      group.addEventListener("input", () => {
+        if (!error.hidden) validate();
+        clearFeedback();
+      });
+      return { name, input: inputs[0], report, validate };
+    });
+
     if (victoryResetBtn) {
       victoryResetBtn.addEventListener("click", function () {
         if (victoryCard) victoryCard.hidden = true;
@@ -909,6 +1125,7 @@
         form.reset();
         updateArmyPreview();
         clearFeedback();
+        fields[0].input.focus();
       });
     }
 
@@ -947,51 +1164,18 @@
       event.preventDefault();
       clearFeedback();
 
-      const nameInput = document.getElementById("reg-name");
-      const usnInput = document.getElementById("reg-usn");
-      const hrInput = document.getElementById("reg-hr");
-      const categoryChecked = form.querySelector("input[name='category']:checked");
-
-      const name = nameInput ? nameInput.value.trim() : "";
-      const usn = usnInput ? usnInput.value.trim() : "";
-      const yearStr = yearSelect ? yearSelect.value.trim() : "";
-      const category = categoryChecked ? categoryChecked.value.trim() : "";
-      const hackerrankId = hrInput ? hrInput.value.trim() : "";
-
-      if (name.length < 2 || name.length > 80) {
-        setFeedback("error", "Please enter your full name (2 to 80 characters).");
-        if (nameInput) nameInput.focus();
-        return;
-      }
-      if (usn.length < 5 || usn.length > 20) {
-        setFeedback("error", "Please enter a valid USN (5 to 20 characters).");
-        if (usnInput) usnInput.focus();
-        return;
-      }
-      if (!/^[1-4]$/.test(yearStr)) {
-        setFeedback("error", "Please select your year (1 to 4).");
-        if (yearSelect) yearSelect.focus();
-        return;
-      }
-      if (category !== "King" && category !== "Queen") {
-        setFeedback("error", "Please choose the crown you fight for: King or Queen.");
-        return;
-      }
-      if (hackerrankId.length < 1 || hackerrankId.length > 50) {
-        setFeedback("error", "Please enter your HackerRank ID (1 to 50 characters).");
-        if (hrInput) hrInput.focus();
+      if (submitBtn.disabled) return;
+      const invalid = fields.filter(field => !field.validate());
+      if (invalid.length) {
+        invalid[0].input.focus();
         return;
       }
 
-      const payload = {
-        name: name,
-        usn: usn,
-        year: parseInt(yearStr, 10),
-        category: category,
-        hackerrank_id: hackerrankId
-      };
-
-      submitBtn.disabled = true;
+      const payload = Object.fromEntries(fields.map(({ name }) =>
+        [name, form.elements.namedItem(name).value.trim()]
+      ));
+      payload.year = Number(payload.year);
+      controls.forEach(control => { control.disabled = true; });
       submitBtn.setAttribute("aria-busy", "true");
       if (submitLabel) submitLabel.textContent = "Sending Enlistment...";
 
@@ -1003,6 +1187,7 @@
         body: JSON.stringify(payload)
       })
         .then(function (response) {
+          if (!response.ok) throw new Error("Registration unavailable");
           return response.json().catch(function () {
             throw new Error("Invalid server response.");
           });
@@ -1011,9 +1196,7 @@
           if (data && data.ok === true) {
             const armyName = payload.year === 3 || payload.year === 4 ? "Elders" : "Heirs";
             const armyKey = armyName === "Elders" ? "elders" : "heirs";
-            const serverMsg = typeof data.message === "string" && data.message.trim()
-              ? data.message.trim()
-              : "Registration confirmed!";
+            const serverMsg = "Registration confirmed!";
 
             if (banner) banner.setAttribute("data-army", armyKey);
             if (victoryHeading) victoryHeading.textContent = "You have joined the " + armyName;
@@ -1021,6 +1204,7 @@
             if (victoryCard) {
               form.hidden = true;
               victoryCard.hidden = false;
+              victoryCard.focus();
             } else {
               setFeedback("success", serverMsg);
             }
@@ -1029,7 +1213,15 @@
             const msg = data && typeof data.message === "string" && data.message.trim()
               ? data.message.trim()
               : "Registration could not be completed. Please try again.";
-            setFeedback("error", msg);
+            const duplicate = /^(This USN|This HackerRank ID) is already registered[.]$/i.test(msg) &&
+              fields.find(field => field.name === (/HackerRank/i.test(msg) ? "hackerrank_id" : "usn"));
+            if (duplicate) {
+              duplicate.report(msg);
+            } else {
+              const safeMessage = [payload.usn, payload.hackerrank_id].some(value => msg.includes(value))
+                ? "Registration could not be completed. Please check your details." : msg;
+              setFeedback("error", safeMessage);
+            }
           }
         })
         .catch(function () {
@@ -1039,7 +1231,9 @@
           );
         })
         .finally(function () {
-          submitBtn.disabled = false;
+          controls.forEach(control => { control.disabled = false; });
+          const invalid = form.querySelector('[aria-invalid="true"]');
+          if (invalid) invalid.focus();
           submitBtn.removeAttribute("aria-busy");
           if (submitLabel) submitLabel.textContent = "Seal My Enlistment";
         });
@@ -1053,7 +1247,7 @@
     const header = document.getElementById("site-header");
     const toggle = document.getElementById("nav-toggle");
     const nav = document.getElementById("primary-nav");
-    const links = nav ? Array.from(nav.querySelectorAll(".nav-link")) : [];
+    const links = header ? Array.from(header.querySelectorAll(".nav-link")) : [];
 
     function closeMenu() {
       if (!toggle || !nav) return;
@@ -1061,14 +1255,29 @@
       nav.classList.remove("is-open");
     }
 
-    function updateHeaderSurface() {
-      if (!header) return;
-      const scrolled = (window.scrollY || window.pageYOffset || 0) > 40;
-      header.classList.toggle("is-scrolled", scrolled);
-    }
-
-    updateHeaderSurface();
-    window.addEventListener("scroll", updateHeaderSurface, { passive: true });
+    const progress = header.querySelector(".scroll-progress");
+    const sections = Array.from(document.querySelectorAll("main > section[id]"));
+    let current;
+    viewportUpdates.push(() => {
+      const end = document.documentElement.scrollHeight - innerHeight;
+      const fraction = Math.max(0, Math.min(1, scrollY / Math.max(1, end)));
+      const marker = header.offsetHeight + innerHeight * 0.2;
+      let active = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= marker) active = section;
+      }
+      if (scrollY >= end - 1) active = sections[sections.length - 1];
+      header.classList.toggle("is-scrolled", scrollY > 40);
+      progress.style.transform = "scaleX(" + fraction + ")";
+      if (active === current) return;
+      current = active;
+      links.forEach(link => {
+        const selected = link.hash === "#" + active.id;
+        link.classList.toggle("is-active", selected);
+        if (selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    });
 
     if (toggle && nav) {
       toggle.addEventListener("click", function () {
@@ -1082,8 +1291,9 @@
       });
 
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
           closeMenu();
+          toggle.focus();
         }
       });
 
@@ -1094,36 +1304,9 @@
       });
     }
 
-    // Highlight active section while scrolling
-    if (!("IntersectionObserver" in window) || !links.length) return;
-
-    const sectionMap = new Map();
-    links.forEach(function (link) {
-      const href = link.getAttribute("href");
-      if (!href || !href.startsWith("#")) return;
-      const target = document.getElementById(href.slice(1));
-      if (target) sectionMap.set(target, link);
-    });
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          const activeLink = sectionMap.get(entry.target);
-          if (!activeLink) return;
-          links.forEach(function (link) {
-            link.classList.toggle("is-active", link === activeLink);
-          });
-        });
-      },
-      {
-        rootMargin: "-35% 0px -55% 0px",
-        threshold: 0
-      }
-    );
-
-    sectionMap.forEach(function (_link, section) {
-      observer.observe(section);
+    matchMedia("(min-width: 1200px)").addEventListener("change", closeMenu);
+    header.addEventListener("focusout", event => {
+      if (!header.contains(event.relatedTarget)) closeMenu();
     });
   }
 
@@ -1135,11 +1318,9 @@
   renderDecree();
   initTrophyRoad();
   initChests();
-  initLawTablets();
   initHallOfHonour();
   initJoinForm();
   initNavigation();
-  initEmbers();
   initArmies();
-  initHeroParallax();
+  initMotion();
 })();
