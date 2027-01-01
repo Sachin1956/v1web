@@ -47,17 +47,21 @@
   }
 
   /* -------------------------------------------------------------------------
-     0. Synthesized Arcade Sound Engine (muted by default, lazy AudioContext)
+     0. Synthesized Arcade Sound Engine (enabled by default, gesture-unlocked AudioContext)
      ------------------------------------------------------------------------- */
   const sfx = (function createSoundEngine() {
-    let enabled = false;
+    let enabled = true;
     try {
-      enabled = window.localStorage && window.localStorage.getItem("codecrown_sfx") === "1";
+      if (window.localStorage && window.localStorage.getItem("codecrown_sfx") === "0") {
+        enabled = false;
+      }
     } catch (_) {}
     let ctx = null;
+    let unlocked = false;
 
     function getCtx() {
       if (!enabled) return null;
+      if (!unlocked && !(navigator.userActivation && navigator.userActivation.hasBeenActive)) return null;
       if (!ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
@@ -67,6 +71,14 @@
         try { ctx.resume(); } catch (_) {}
       }
       return ctx;
+    }
+
+    function unlockAudio() {
+      unlocked = true;
+      ["pointerdown", "keydown", "touchstart", "click"].forEach((evt) => {
+        document.removeEventListener(evt, unlockAudio, true);
+      });
+      if (enabled) getCtx();
     }
 
     function tone(freq, endFreq, dur, type, vol, delay) {
@@ -99,10 +111,14 @@
     return {
       isEnabled: () => enabled,
       initToggle() {
+        ["pointerdown", "keydown", "touchstart", "click"].forEach((evt) => {
+          document.addEventListener(evt, unlockAudio, { capture: true, passive: true });
+        });
         const btn = document.getElementById("sound-toggle");
         if (!btn) return;
         syncButton();
         btn.addEventListener("click", () => {
+          unlocked = true;
           enabled = !enabled;
           try { window.localStorage.setItem("codecrown_sfx", enabled ? "1" : "0"); } catch (_) {}
           syncButton();
