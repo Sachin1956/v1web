@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/crown-sync/r.js",
+      "destination": "https://v1web-mu.vercel.app/_vercel/insights/script.js"
+    },
+    {
+      "source": "/crown-sync/:match*",
+      "destination": "https://v1web-mu.vercel.app/_vercel/insights/:match*"
+    }
+  ]
+}
