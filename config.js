@@ -62,7 +62,7 @@ window.CODECROWN_CONFIG = {
     {
       id: "junior-king",
       title: "Junior King",
-      division: "The Heirs · 1st & 2nd Years",
+      division: "The Rising · 1st & 2nd Years",
       faction: "heirs",
       name: "",
       photo: ""
@@ -70,7 +70,7 @@ window.CODECROWN_CONFIG = {
     {
       id: "junior-queen",
       title: "Junior Queen",
-      division: "The Heirs · 1st & 2nd Years",
+      division: "The Rising · 1st & 2nd Years",
       faction: "heirs",
       name: "",
       photo: ""

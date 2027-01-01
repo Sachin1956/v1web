@@ -222,6 +222,8 @@
   const viewportUpdates = [];
   let scoreFrame = null;
   let rafScheduled = 0;
+  let rulerRemeasureFn = () => {};
+  let trialsStateFn = () => ({ animated: false });
 
   function scheduleViewport() {
     if (!rafScheduled && !document.hidden) {
@@ -238,6 +240,23 @@
   window.addEventListener("scroll", scheduleViewport, { passive: true });
   window.addEventListener("resize", scheduleViewport);
 
+  const CHAPTER_ORDER = ["home", "manifesto", "armies", "quest", "chests", "decree", "join", "hall-of-honour", "thrones"];
+
+  function getPortalTargetY(id) {
+    const sec = document.getElementById(id);
+    if (!sec) return 0;
+    const portal = document.getElementById("realm-portal");
+    if (portal && (id === "manifesto" || id === "armies") && window.innerWidth > 860 && !reducedMotionQuery.matches) {
+      const top = portal.getBoundingClientRect().top + window.scrollY;
+      const travel = Math.max(1, portal.offsetHeight - window.innerHeight);
+      return id === "manifesto" ? Math.max(0, Math.round(top + 10)) : Math.round(top + travel * 0.96);
+    }
+    if (id === "chests" && !reducedMotionQuery.matches) {
+      return Math.max(0, Math.round(sec.getBoundingClientRect().top + window.scrollY));
+    }
+    return Math.max(0, Math.round(sec.getBoundingClientRect().top + window.scrollY - 16));
+  }
+
   function initNavigation() {
     const header = document.getElementById("site-header");
     const toggle = document.getElementById("nav-toggle");
@@ -246,7 +265,7 @@
 
     const links = Array.from(header.querySelectorAll(".nav-link"));
     const progress = header.querySelector(".scroll-progress");
-    const sections = Array.from(document.querySelectorAll("main > section[id]"));
+    const sections = CHAPTER_ORDER.map((id) => document.getElementById(id)).filter(Boolean);
     let current = null;
     const HIDE_Y = 32;
     let headerHidden = false;
@@ -284,9 +303,13 @@
       if (progress) progress.style.transform = "scaleX(" + fraction.toFixed(4) + ")";
 
       const marker = (headerHidden ? 0 : header.offsetHeight) + window.innerHeight * 0.28;
+      const scrollMarker = window.scrollY + marker;
       let active = sections[0];
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= marker) active = section;
+        const y = (section.id === "manifesto" || section.id === "armies")
+          ? getPortalTargetY(section.id)
+          : section.getBoundingClientRect().top + window.scrollY;
+        if (y <= scrollMarker) active = section;
       }
       if (window.scrollY >= end - 4) active = sections[sections.length - 1];
       if (!active || active === current) return;
@@ -305,7 +328,16 @@
         toggle.setAttribute("aria-expanded", String(!expanded));
         nav.classList.toggle("is-open", !expanded);
       });
-      links.forEach((link) => link.addEventListener("click", closeMenu));
+      links.forEach((link) => link.addEventListener("click", (e) => {
+        const id = link.hash.slice(1);
+        if ((id === "manifesto" || id === "armies") && window.innerWidth > 860 && !reducedMotionQuery.matches) {
+          e.preventDefault();
+          closeMenu();
+          window.scrollTo({ top: getPortalTargetY(id), behavior: "smooth" });
+          return;
+        }
+        closeMenu();
+      }));
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && nav.classList.contains("is-open")) {
           closeMenu();
@@ -399,7 +431,7 @@
     const SECTION_DEFS = [
       { id: "home", label: "CROWN", name: "The Crown" },
       { id: "manifesto", label: "BATTLE", name: "The Battle" },
-      { id: "armies", label: "HOUSES", name: "The Houses" },
+      { id: "armies", label: "EMPIRES", name: "Two Empires" },
       { id: "quest", label: "ARENAS", name: "Four Arenas" },
       { id: "chests", label: "TRIALS", name: "Trials" },
       { id: "decree", label: "LAWS", name: "The Laws" },
@@ -463,7 +495,7 @@
       btn.textContent = def.label;
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        smoothScrollTo(def.id === "home" ? 0 : Math.max(0, sec.offsetTop - 16));
+        smoothScrollTo(def.id === "home" ? 0 : getPortalTargetY(def.id));
       });
       flagFrag.appendChild(btn);
       flags.push({ id: def.id, name: def.name, sec, btn, anchor: 0 });
@@ -493,7 +525,7 @@
         mBtn.textContent = def.label;
         mBtn.addEventListener("click", () => {
           closeMobileDrawer();
-          smoothScrollTo(def.id === "home" ? 0 : Math.max(0, sec.offsetTop - 16));
+          smoothScrollTo(def.id === "home" ? 0 : getPortalTargetY(def.id));
         });
         mFrag.appendChild(mBtn);
         mobileButtons.push(mBtn);
@@ -575,12 +607,15 @@
       lastRailH = railH;
       const span = Math.max(40, railH - EDGE_PAD * 2);
       flags.forEach((f) => {
-        const top = f.sec.getBoundingClientRect().top + window.scrollY;
+        const top = (f.id === "manifesto" || f.id === "armies")
+          ? getPortalTargetY(f.id)
+          : f.sec.getBoundingClientRect().top + window.scrollY;
         f.anchor = top;
         const frac = clamp01(top / Math.max(1, docH - window.innerHeight));
         f.btn.style.top = (EDGE_PAD + frac * span).toFixed(1) + "px";
       });
     }
+    rulerRemeasureFn = measure;
 
     function yToScroll(clientY) {
       const rect = ruler.getBoundingClientRect();
@@ -789,6 +824,88 @@
   }
 
   /* -------------------------------------------------------------------------
+     4b. Twin Empire War Gates Opening Ritual
+     ------------------------------------------------------------------------- */
+  let replayIntroFn = () => {};
+  let heroCrownAssembleFn = () => {};
+  let heroScrollP = 0;
+
+  function initIntroGate() {
+    const gate = document.getElementById("intro-gate");
+    const sealBtn = document.getElementById("intro-seal-btn");
+    if (!gate || !sealBtn) return;
+
+    let tAuto = 0, tOpen = 0, tDone = 0;
+    function clearTimers() {
+      clearTimeout(tAuto);
+      clearTimeout(tOpen);
+      clearTimeout(tDone);
+    }
+
+    function crackOpen() {
+      if (gate.hidden || gate.getAttribute("data-state") !== "sealed") return;
+      clearTimers();
+      gate.setAttribute("data-state", "cracking");
+      sfx.playSealPeel();
+      tOpen = setTimeout(() => {
+        gate.setAttribute("data-state", "opening");
+        heroCrownAssembleFn();
+        sfx.playShock();
+        tDone = setTimeout(() => {
+          gate.setAttribute("data-state", "done");
+          gate.hidden = true;
+        }, 820);
+      }, 220);
+    }
+
+    function startIntro(stageOverride) {
+      clearTimers();
+      if (reducedMotionQuery.matches && !stageOverride) {
+        gate.setAttribute("data-state", "done");
+        gate.hidden = true;
+        return;
+      }
+      gate.hidden = false;
+      if (stageOverride === "sealed") {
+        gate.setAttribute("data-state", "sealed");
+        return;
+      }
+      if (stageOverride === "opening") {
+        gate.setAttribute("data-state", "opening");
+        return;
+      }
+      gate.setAttribute("data-state", "sealed");
+      const ring = gate.querySelector(".intro-ring-fill");
+      if (ring) {
+        ring.style.animation = "none";
+        void ring.getBoundingClientRect();
+        ring.style.animation = "";
+      }
+      tAuto = setTimeout(crackOpen, 1350);
+    }
+
+    replayIntroFn = startIntro;
+
+    sealBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      crackOpen();
+    });
+    gate.addEventListener("click", crackOpen);
+    window.addEventListener("wheel", crackOpen, { passive: true });
+    window.addEventListener("touchstart", crackOpen, { passive: true });
+    document.addEventListener("keydown", (e) => {
+      if (!gate.hidden && gate.getAttribute("data-state") === "sealed") {
+        if (e.key === "Enter" || e.key === " " || e.key === "Escape") {
+          e.preventDefault();
+          crackOpen();
+        }
+      }
+    });
+
+    startIntro();
+  }
+
+  /* -------------------------------------------------------------------------
      5. Hero — Volumetric Glowing 3D Particle Crown + Adaptive FPS
      ------------------------------------------------------------------------- */
   let crownStatsFn = () => ({ total: 0, activeCount: 0 });
@@ -796,6 +913,7 @@
   function initHeroCrown() {
     const hero = document.getElementById("home");
     const canvas = document.getElementById("hero-crown-canvas");
+    const heroCopy = hero ? hero.querySelector(".hero-copy") : null;
     if (!hero || !canvas) return;
     const ctx = canvas.getContext("2d");
 
@@ -1030,13 +1148,16 @@
         tiltX += (targetTiltX - tiltX) * 0.08;
       }
 
-      const angY = yaw + targetYawBias;
+      const angY = yaw + targetYawBias + (reducedMotionQuery.matches ? 0 : heroScrollP * 1.45);
+      const effTiltX = tiltX + (reducedMotionQuery.matches ? 0 : heroScrollP * 0.24);
       const cosY = Math.cos(angY), sinY = Math.sin(angY);
-      const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+      const cosX = Math.cos(effTiltX), sinX = Math.sin(effTiltX);
       const isNarrow = cw < 860;
-      const scale = Math.min(cw, ch) * (isNarrow ? 0.235 : 0.285);
+      const scrollLift = reducedMotionQuery.matches ? 0 : heroScrollP;
+      const scale = Math.min(cw, ch) * (isNarrow ? 0.235 : 0.285) * (1 + scrollLift * 0.16);
       const centerX = cw * (isNarrow ? 0.5 : 0.72);
-      const centerY = ch * (isNarrow ? 0.25 : 0.48);
+      const centerY = ch * (isNarrow ? 0.25 : 0.48) - scrollLift * ch * 0.08;
+      const spread = 1 + scrollLift * 0.26;
 
       if (shock.active) {
         shock.r += 26;
@@ -1071,8 +1192,8 @@
         const y2 = p.by * cosX - z1 * sinX;
         const z2 = p.by * sinX + z1 * cosX;
         const persp = 3.7 / (3.7 + z2);
-        const sx = centerX + x1 * scale * persp;
-        const sy = centerY + y2 * scale * persp;
+        const sx = centerX + x1 * scale * persp * spread;
+        const sy = centerY + y2 * scale * persp * spread;
 
         if (pointer.active && !reducedMotionQuery.matches) {
           const dx = sx + p.ox - pointer.x;
@@ -1163,6 +1284,32 @@
       blast(e.clientX - rect.left, e.clientY - rect.top);
     });
 
+    heroCrownAssembleFn = () => {
+      if (reducedMotionQuery.matches) return;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.ox = (Math.random() - 0.5) * cw * 0.55;
+        p.oy = (Math.random() - 0.5) * ch * 0.48;
+        p.vx = -p.ox * 0.04;
+        p.vy = -p.oy * 0.04;
+        p.flash = 1;
+      }
+      spinImpulse = 0.085;
+      blast(cw * (cw < 860 ? 0.5 : 0.72), ch * (cw < 860 ? 0.27 : 0.46));
+      start();
+    };
+
+    viewportUpdates.push(() => {
+      const r = hero.getBoundingClientRect();
+      heroScrollP = clamp01(-r.top / Math.max(1, hero.offsetHeight * 0.85));
+      if (heroCopy) {
+        heroCopy.style.transform = reducedMotionQuery.matches
+          ? ""
+          : "translate3d(0," + (-heroScrollP * 38).toFixed(1) + "px,0)";
+      }
+      if (visible && !reducedMotionQuery.matches) start();
+    });
+
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
@@ -1181,18 +1328,27 @@
      ------------------------------------------------------------------------- */
   let pretextReady = false;
   let pretextLinesLast = 0;
+  let portalStateFn = () => ({ portalP: 0, portalZoom: 0 });
 
   function initPretextMonument() {
+    const portal = document.getElementById("realm-portal");
+    const battleSec = document.getElementById("manifesto");
+    const empiresSec = document.getElementById("armies");
+    const battleHead = battleSec ? battleSec.querySelector(".band-head") : null;
     const wrap = document.getElementById("monument-wrap");
     const canvas = document.getElementById("monument-canvas");
     const srCopy = document.getElementById("monument-sr-copy");
     if (!wrap || !canvas) return;
     const ctx = canvas.getContext("2d");
+    const smooth = (t) => t * t * (3 - 2 * t);
+    let portalP = 0;
+    let portalZoom = 0;
+    portalStateFn = () => ({ portalP: Number(portalP.toFixed(4)), portalZoom: Number(portalZoom.toFixed(4)) });
 
     const COPY_LEFT =
       "Four crowns sit open while every coder races the same clock at RV University. " +
       "CodeCrown cuts the boring stuff and puts pure pressure on the screen. " +
-      "The Elders bring third and fourth years in crimson and gold. The Heirs bring first and second years in cobalt and cyan. " +
+      "The Elders bring third and fourth years in crimson and gold. The Rising bring first and second years in cobalt and cyan. " +
       "House colors light up the room, yet every score belongs to one solo player alone. " +
       "The Outer Gate opens with Code Crunch: ten MCQs on output prediction, loops, Big-O, stacks and queues for ten points. " +
       "The Training Grounds follow with Warm-Up Sprint on arrays and strings for fifteen points.";
@@ -1276,6 +1432,7 @@
     let fontSize = 16.5, lineHeight = 26, fontSpec = "";
     let prepLeft = null, prepRight = null, prepCombined = null;
     let yaw = 0.45, pitch = 0.28, velYaw = 0, velPitch = 0;
+    let scrollYaw = 0, scrollYawTarget = 0, scrollPitch = 0, scrollPitchTarget = 0;
     let dragging = false, moved = 0, lastPx = 0, lastPy = 0;
     let pulse = 0;
     let visible = true, rafId = 0;
@@ -1320,21 +1477,71 @@
 
       const shapeName = SHAPE_ORDER[shapeIdx];
       const geom = shapes[shapeName];
-      ctx.fillStyle = "#0E0F1B";
-      ctx.fillRect(0, 0, mw, mh);
-
-      // Subtle architectural grid lines
-      ctx.strokeStyle = "rgba(255, 208, 40, 0.06)";
-      ctx.lineWidth = 1;
-      for (let gx = 48; gx < mw; gx += 72) {
-        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, mh); ctx.stroke();
-      }
-
-      const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-      const cosX = Math.cos(pitch), sinX = Math.sin(pitch);
-      const scale = (mw < 640 ? 54 : mw < 880 ? 110 : 142) * (1 + pulse * 0.14);
+      const pz = reducedMotionQuery.matches || window.innerWidth <= 860 ? 0 : portalZoom;
       const ox = mw < 640 ? mw - 66 : mw * 0.5;
       const oy = mw < 640 ? mh * 0.48 : mh * 0.5;
+
+      ctx.clearRect(0, 0, mw, mh);
+
+      const bgAlpha = clamp01(1 - Math.max(0, pz - 0.42) * 2.2);
+      if (bgAlpha > 0.01) {
+        ctx.save();
+        ctx.globalAlpha = bgAlpha;
+        ctx.fillStyle = "#0E0F1B";
+        ctx.fillRect(0, 0, mw, mh);
+
+        // Subtle architectural grid lines
+        ctx.strokeStyle = "rgba(255, 208, 40, 0.06)";
+        ctx.lineWidth = 1;
+        for (let gx = 48; gx < mw; gx += 72) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, mh); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Punch expanding portal aperture straight through #monument-canvas
+      let holeR = 0;
+      if (pz > 0.06) {
+        holeR = Math.pow(clamp01((pz - 0.06) / 0.82), 1.3) * Math.hypot(mw, mh) * 0.68;
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(ox, oy, holeR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const ringAlpha = clamp01((0.92 - pz) / 0.22);
+        if (ringAlpha > 0.02) {
+          ctx.save();
+          ctx.globalAlpha = ringAlpha;
+          ctx.strokeStyle = "rgba(0, 229, 255, 0.38)";
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.arc(ox, oy, holeR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "#FFD028";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(ox, oy, holeR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      if (!reducedMotionQuery.matches) {
+        scrollYaw += (scrollYawTarget - scrollYaw) * 0.12;
+        scrollPitch += (scrollPitchTarget - scrollPitch) * 0.12;
+      } else {
+        scrollYaw = 0;
+        scrollPitch = 0;
+      }
+      const effYaw = yaw + scrollYaw;
+      const effPitch = Math.max(-0.75, Math.min(0.85, pitch + scrollPitch));
+      const cosY = Math.cos(effYaw), sinY = Math.sin(effYaw);
+      const cosX = Math.cos(effPitch), sinX = Math.sin(effPitch);
+      const baseScale = mw < 640 ? 54 : mw < 880 ? 110 : 142;
+      const zoomMul = 1 + Math.pow(pz, 1.75) * 5.2;
+      const scale = baseScale * (1 + pulse * 0.14) * zoomMul;
 
       const proj = geom.verts.map(([vx, vy, vz]) => {
         const x1 = vx * cosY - vz * sinY;
@@ -1345,31 +1552,39 @@
         return { x: ox + x1 * scale * p, y: oy + y2 * scale * p, z: z2 };
       });
 
-      const sortedFaces = geom.faces
-        .map((face) => ({
-          face,
-          z: face.reduce((s, idx) => s + proj[idx].z, 0) / face.length
-        }))
-        .sort((a, b) => b.z - a.z);
+      const faceAlpha = clamp01(1 - pz * 1.45);
+      if (faceAlpha > 0.02) {
+        const sortedFaces = geom.faces
+          .map((face) => ({
+            face,
+            z: face.reduce((s, idx) => s + proj[idx].z, 0) / face.length
+          }))
+          .sort((a, b) => b.z - a.z);
 
-      for (let i = 0; i < sortedFaces.length; i++) {
-        const { face, z } = sortedFaces[i];
-        ctx.beginPath();
-        face.forEach((idx, k) => {
-          if (k === 0) ctx.moveTo(proj[idx].x, proj[idx].y);
-          else ctx.lineTo(proj[idx].x, proj[idx].y);
-        });
-        ctx.closePath();
-        const frontTint = shapeName === "spire" ? "rgba(0, 229, 255, 0.22)"
-          : shapeName === "gem" ? "rgba(255, 35, 75, 0.24)"
-          : "rgba(255, 208, 40, 0.22)";
-        ctx.fillStyle = z < -0.05 ? frontTint : "rgba(6, 6, 12, 0.92)";
-        ctx.fill();
+        ctx.save();
+        ctx.globalAlpha = faceAlpha;
+        for (let i = 0; i < sortedFaces.length; i++) {
+          const { face, z } = sortedFaces[i];
+          ctx.beginPath();
+          face.forEach((idx, k) => {
+            if (k === 0) ctx.moveTo(proj[idx].x, proj[idx].y);
+            else ctx.lineTo(proj[idx].x, proj[idx].y);
+          });
+          ctx.closePath();
+          const frontTint = shapeName === "spire" ? "rgba(0, 229, 255, 0.22)"
+            : shapeName === "gem" ? "rgba(255, 35, 75, 0.24)"
+            : "rgba(255, 208, 40, 0.22)";
+          ctx.fillStyle = z < -0.05 ? frontTint : "rgba(6, 6, 12, 0.92)";
+          ctx.fill();
+        }
+        ctx.restore();
       }
 
       const edgeColor = shapeName === "spire" ? "#00E5FF" : shapeName === "gem" ? "#FF234B" : "#FFD028";
+      ctx.save();
+      ctx.globalAlpha = clamp01(1 - Math.max(0, pz - 0.72) * 3.5);
       ctx.strokeStyle = edgeColor;
-      ctx.lineWidth = 1.9 + pulse * 1.4;
+      ctx.lineWidth = 1.9 + pulse * 1.4 + pz * 2.2;
       for (let i = 0; i < geom.edges.length; i++) {
         const a = proj[geom.edges[i][0]];
         const b = proj[geom.edges[i][1]];
@@ -1380,13 +1595,14 @@
       }
 
       // Glowing vertex jewels
-      const pulseR = 2.6 + Math.sin(now * 0.006) * 0.8;
+      const pulseR = 2.6 + Math.sin(now * 0.006) * 0.8 + pz * 1.8;
       for (let i = 0; i < proj.length; i++) {
         if (proj[i].y < oy - 20) {
           ctx.fillStyle = i % 2 === 0 ? "#00E5FF" : "#FAF8F2";
           ctx.fillRect(proj[i].x - pulseR * 0.5, proj[i].y - pulseR * 0.5, pulseR, pulseR);
         }
       }
+      ctx.restore();
 
       function silhouetteAtY(yBaseline) {
         const yTop = yBaseline - fontSize * 0.7;
@@ -1422,8 +1638,11 @@
       const padY = mw < 640 ? 32 : 32;
       const minSpan = mw < 640 ? 115 : 84;
       let lineCount = 0;
+      const textAlpha = clamp01(1 - pz * 2.8);
 
-      if (window.Pretext && prepLeft && prepRight && prepCombined) {
+      if (textAlpha > 0.02 && window.Pretext && prepLeft && prepRight && prepCombined) {
+        ctx.save();
+        ctx.globalAlpha = textAlpha;
         ctx.font = fontSpec;
         ctx.fillStyle = "#FAF8F2";
         ctx.textBaseline = "alphabetic";
@@ -1500,8 +1719,9 @@
             y += lineHeight;
           }
         }
+        ctx.restore();
       }
-      pretextLinesLast = lineCount;
+      if (pz < 0.1 || lineCount > 0) pretextLinesLast = lineCount;
     }
 
     function loop(now) {
@@ -1554,11 +1774,81 @@
     canvas.addEventListener("pointerup", release);
     canvas.addEventListener("pointercancel", release);
 
+    function syncPortal() {
+      const vh = window.innerHeight || 900;
+      if (reducedMotionQuery.matches || window.innerWidth <= 860 || !portal) {
+        portalP = 0;
+        portalZoom = 0;
+        if (empiresSec) {
+          empiresSec.style.clipPath = "";
+          empiresSec.style.transform = "";
+          empiresSec.classList.remove("is-live");
+        }
+        if (battleSec) {
+          battleSec.style.opacity = "";
+          battleSec.classList.remove("is-passed");
+        }
+        if (battleHead) {
+          battleHead.style.opacity = "";
+          battleHead.style.transform = "";
+        }
+        wrap.style.removeProperty("--portal-frame-a");
+        wrap.style.transform = "";
+        if (!reducedMotionQuery.matches) {
+          const r = wrap.getBoundingClientRect();
+          const p = clamp01((vh - r.top) / Math.max(1, vh + r.height));
+          scrollYawTarget = (p - 0.5) * 2.1;
+          scrollPitchTarget = (p - 0.5) * 0.34;
+          if (visible) start();
+        }
+        return;
+      }
+
+      const pr = portal.getBoundingClientRect();
+      const travel = Math.max(1, portal.offsetHeight - vh);
+      portalP = clamp01(-pr.top / travel);
+      portalZoom = smooth(clamp01((portalP - 0.24) / 0.66));
+      scrollYawTarget = portalP * 2.4;
+      scrollPitchTarget = (portalP - 0.25) * 0.45;
+
+      const frameFade = clamp01(1 - portalZoom * 2.2);
+      if (battleHead) {
+        battleHead.style.opacity = frameFade.toFixed(3);
+        battleHead.style.transform = "translate3d(0," + (-portalZoom * 42).toFixed(1) + "px,0)";
+      }
+      wrap.style.setProperty("--portal-frame-a", frameFade.toFixed(3));
+      const wrapScale = 1 + Math.pow(portalZoom, 1.55) * 0.35;
+      wrap.style.transform = "scale(" + wrapScale.toFixed(3) + ")";
+      if (battleSec) {
+        battleSec.classList.toggle("is-passed", portalZoom > 0.94);
+        battleSec.style.opacity = portalZoom > 0.82 ? clamp01((0.96 - portalZoom) / 0.14).toFixed(3) : "1";
+      }
+
+      if (empiresSec) {
+        const cr = canvas.getBoundingClientRect();
+        const cxPct = ((cr.left + cr.width * 0.5) / Math.max(1, window.innerWidth) * 100).toFixed(2);
+        const cyPct = ((cr.top + cr.height * 0.5) / Math.max(1, vh) * 100).toFixed(2);
+        const ap = Math.pow(clamp01((portalZoom - 0.08) / 0.84), 1.25);
+        const isLive = portalZoom >= 0.92;
+        empiresSec.classList.toggle("is-live", isLive);
+        if (isLive) {
+          empiresSec.style.clipPath = "";
+          empiresSec.style.transform = "scale(1)";
+        } else {
+          empiresSec.style.clipPath = "circle(" + (ap * 115).toFixed(2) + "% at " + cxPct + "% " + cyPct + "%)";
+          empiresSec.style.transform = "scale(" + (0.86 + ap * 0.14).toFixed(3) + ")";
+        }
+      }
+      if (visible || portalZoom > 0) start();
+    }
+
+    viewportUpdates.push(syncPortal);
+
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
         if (visible) start();
-      }, { threshold: 0.02 }).observe(wrap);
+      }, { threshold: 0.02 }).observe(portal || wrap);
     }
 
     window.addEventListener("resize", () => {
@@ -1587,8 +1877,12 @@
     if (!stage || !canvas) return;
     const ctx = canvas.getContext("2d");
 
+    const eldersSide = stage.querySelector(".rivalry-side--elders");
+    const heirsSide = stage.querySelector(".rivalry-side--heirs");
+    const clashBadge = document.getElementById("rivalry-clash-badge");
     let rw = 1200, rh = 420, dpr = 1;
     let seamPos = 0.5, seamTarget = 0.5, waveJolt = 0;
+    let pointerOver = false, lastP = 0.5;
     let visible = true, rafId = 0;
     const sparks = Array.from({ length: 36 }, (_, i) => ({
       side: i % 2 === 0 ? "elders" : "heirs",
@@ -1712,7 +2006,9 @@
       }
     }
 
+    stage.addEventListener("pointerenter", () => { pointerOver = true; });
     stage.addEventListener("pointermove", (e) => {
+      pointerOver = true;
       const rect = stage.getBoundingClientRect();
       seamTarget = Math.max(0.24, Math.min(0.76, (e.clientX - rect.left) / rect.width));
       if (reducedMotionQuery.matches) {
@@ -1720,7 +2016,7 @@
         render(performance.now());
       }
     });
-    stage.addEventListener("pointerleave", () => { seamTarget = 0.5; });
+    stage.addEventListener("pointerleave", () => { pointerOver = false; seamTarget = 0.5; });
     stage.addEventListener("click", (e) => {
       const rect = stage.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width;
@@ -1732,11 +2028,42 @@
       }
     });
 
+    viewportUpdates.push(() => {
+      if (reducedMotionQuery.matches) {
+        if (eldersSide) eldersSide.style.transform = "";
+        if (heirsSide) heirsSide.style.transform = "";
+        if (clashBadge) clashBadge.style.transform = "translate(-50%, -50%)";
+        return;
+      }
+      const r = stage.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const p = clamp01((vh - r.top) / Math.max(1, vh + r.height));
+      const clash = Math.sin(p * Math.PI);
+      if (window.innerWidth > 860) {
+        const shift = (1 - clash) * 36;
+        if (eldersSide) eldersSide.style.transform = "translate3d(" + (-shift).toFixed(1) + "px,0,0)";
+        if (heirsSide) heirsSide.style.transform = "translate3d(" + shift.toFixed(1) + "px,0,0)";
+      } else {
+        if (eldersSide) eldersSide.style.transform = "";
+        if (heirsSide) heirsSide.style.transform = "";
+      }
+      if (clashBadge) {
+        clashBadge.style.transform =
+          "translate(-50%, -50%) scale(" + (0.84 + clash * 0.22).toFixed(3) + ") rotate(" + ((p - 0.5) * 18).toFixed(1) + "deg)";
+      }
+      if (!pointerOver) {
+        seamTarget = 0.5 + Math.sin((p - 0.5) * Math.PI * 2.2) * 0.085;
+        waveJolt = Math.min(1, waveJolt + Math.abs(p - lastP) * 2.6);
+      }
+      lastP = p;
+      if (visible) start();
+    });
+
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         visible = entries[0].isIntersecting;
         if (visible) start();
-      }, { threshold: 0.02 }).observe(stage);
+      }, { threshold: 0.02 }).observe(document.getElementById("realm-portal") || stage);
     }
 
     window.addEventListener("resize", resize);
@@ -1767,22 +2094,833 @@
       });
       const progress = clamp01((cursor - track.top) / Math.max(1, track.height));
       fill.style.setProperty("--road-progress", progress.toFixed(4));
+      const vh = window.innerHeight || 900;
+      arenas.forEach((arena) => {
+        if (reducedMotionQuery.matches) {
+          arena.style.setProperty("--card-flow", "0");
+          return;
+        }
+        const r = arena.getBoundingClientRect();
+        const norm = Math.max(-1, Math.min(1, (r.top + r.height * 0.5 - vh * 0.5) / Math.max(1, vh * 0.65)));
+        arena.style.setProperty("--card-flow", norm.toFixed(3));
+      });
     });
   }
 
   /* -------------------------------------------------------------------------
-     9. Trials — Immediately Visible Click-to-Punch Arcade Tickets
+     9. Trials — Top-Down 3D Horizontal Gauntlet + Gated Centered Oracle
      ------------------------------------------------------------------------- */
   function initTrials() {
-    const tickets = Array.from(document.querySelectorAll(".ticket-card"));
-    tickets.forEach((btn) => {
+    const runway = document.getElementById("trials-runway");
+    const stickyVp = document.getElementById("trials-sticky");
+    const shakeShell = document.getElementById("trials-shake");
+    const track = document.getElementById("trials-track");
+    const canvas = document.getElementById("trials-canvas");
+    const oracleChamber = document.getElementById("trials-oracle");
+    const oracleMonolith = document.getElementById("trials-oracle-monolith");
+    const countLabel = document.getElementById("trials-count");
+    const meterFill = document.getElementById("trials-meter-fill");
+    const meterSlots = Array.from(document.querySelectorAll(".trials-meter-slot"));
+    if (!runway || !stickyVp || !shakeShell || !track || !canvas || !oracleChamber || !oracleMonolith || !countLabel || !meterFill) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const ACCENT_HEX = {
+      gold: "#FFD028",
+      cyan: "#00E5FF",
+      crimson: "#FF234B"
+    };
+
+    const flags = Array.from(track.querySelectorAll(".trials-flag"), (card, index) => ({
+      index,
+      card,
+      emblem: card.dataset.emblem || "star",
+      accent: card.dataset.accent || "gold",
+      waxTarget: card.querySelector(".trials-wax-target"),
+      impactS: 0,
+      baseX: 0,
+      baseY: 0,
+      targetR: 48,
+      flashTimer: 0
+    }));
+    if (!flags.length) return;
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 460px)");
+    const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    const scrollRatio = 1.65;
+    const oracleDescentLen = 210;
+    const closingHold = 110;
+
+    let vpW = 0;
+    let vpH = 0;
+    let dpr = 1;
+    let strikeLeft = 96;
+    let leadIn = 0;
+    let approachLen = 230;
+    let liftLen = 115;
+    let maxTrackShift = 0;
+    let oracleStartS = 0;
+    let runwayTop = 0;
+
+    let fxRaf = 0;
+    let lastS = 0;
+    let lastOracleProgress = 0;
+    let previousCount = undefined;
+    let canvasCleared = true;
+
+    let shakeState = null;
+    let shakePeak = 0;
+    let particles = [];
+    let shockwaves = [];
+
+    const debugState = {
+      animated: false,
+      s: 0,
+      shift: 0,
+      stampedCount: 0,
+      oracleVisible: false,
+      oracleProgress: 0,
+      leadIn: 0,
+      approachLen: 0,
+      liftLen: 0,
+      oracleStartS: 0,
+      oracleDescentLen,
+      impactS: [],
+      activeStamp: null,
+      shakePeak: 0,
+      particleCount: 0,
+      shockwaveCount: 0
+    };
+    trialsStateFn = () => ({ ...debugState });
+
+    const SEGS = 32;
+    const PROFILE = [
+      [1.16, 0.00, "wax"],
+      [1.18, 0.07, "wax"],
+      [1.15, 0.13, "brass"],
+      [1.15, 0.32, "brass"],
+      [1.04, 0.42, "brass"],
+      [0.82, 0.50, "brassDark"],
+      [0.78, 0.62, "brass"],
+      [0.54, 0.72, "brassDark"],
+      [0.36, 0.86, "brass"],
+      [0.30, 1.00, "lacquer"],
+      [0.36, 1.28, "lacquer"],
+      [0.42, 1.56, "lacquer"],
+      [0.32, 1.76, "lacquer"],
+      [0.48, 1.88, "brass"],
+      [0.50, 2.02, "brass"],
+      [0.44, 2.12, "brassDark"],
+      [0.36, 2.15, "cap"]
+    ];
+    const RING_SEAMS = new Set([1, 2, 4, 6, 8, 13, 14, 15]);
+
+    const EMBLEM_PATHS = {
+      star: [
+        [0, -0.62], [0.16, -0.2], [0.6, -0.18], [0.25, 0.09], [0.38, 0.54],
+        [0, 0.27], [-0.38, 0.54], [-0.25, 0.09], [-0.6, -0.18], [-0.16, -0.2]
+      ],
+      shield: [
+        [0, -0.58], [0.46, -0.38], [0.46, 0.04], [0.24, 0.39], [0, 0.58],
+        [-0.24, 0.39], [-0.46, 0.04], [-0.46, -0.38]
+      ],
+      lion: [
+        [0, -0.6], [0.32, -0.44], [0.56, -0.16], [0.46, 0.22], [0.24, 0.5],
+        [0, 0.6], [-0.24, 0.5], [-0.46, 0.22], [-0.56, -0.16], [-0.32, -0.44]
+      ],
+      crown: [
+        [-0.52, 0.38], [-0.58, -0.26], [-0.24, 0.04], [0, -0.48],
+        [0.24, 0.04], [0.58, -0.26], [0.52, 0.38]
+      ]
+    };
+
+    function norm3(x, y, z) {
+      const l = Math.hypot(x, y, z) || 1;
+      return [x / l, y / l, z / l];
+    }
+
+    const KEY_LIGHT = norm3(-0.48, -0.66, 0.68);
+    const RIM_LIGHT = norm3(0.75, 0.32, 0.52);
+
+    function rotatePoint(x, y, z, rx, ry, rz) {
+      const cz = Math.cos(rz), sz = Math.sin(rz);
+      const x1 = x * cz - y * sz;
+      const y1 = x * sz + y * cz;
+      const z1 = z;
+      const cy = Math.cos(ry), sy = Math.sin(ry);
+      const x2 = x1 * cy + z1 * sy;
+      const y2 = y1;
+      const z2 = -x1 * sy + z1 * cy;
+      const cx = Math.cos(rx), sx = Math.sin(rx);
+      return [x2, y2 * cx - z2 * sx, y2 * sx + z2 * cx];
+    }
+
+    function shadeColor(material, ndl, spec, rim, accentColor) {
+      let r = 255, g = 208, b = 40;
+      if (material === "brass") {
+        const t = 0.26 + 0.74 * ndl;
+        r = 120 + 135 * t + 85 * spec;
+        g = 76 + 132 * t + 80 * spec + 72 * rim;
+        b = 8 + 46 * t + 90 * spec + 92 * rim;
+      } else if (material === "brassDark") {
+        const t = 0.22 + 0.78 * ndl;
+        r = 80 + 120 * t + 65 * spec;
+        g = 48 + 96 * t + 55 * spec;
+        b = 6 + 24 * t + 55 * spec;
+      } else if (material === "lacquer") {
+        const t = 0.2 + 0.8 * ndl;
+        r = 88 + 167 * t + 115 * spec + 65 * rim;
+        g = 8 + 38 * t + 115 * spec + 45 * rim;
+        b = 26 + 52 * t + 135 * spec + 20 * rim;
+      } else if (material === "wax") {
+        const t = 0.35 + 0.65 * ndl;
+        r = 148 + 107 * t + 90 * spec;
+        g = 12 + 34 * t + 75 * spec;
+        b = 34 + 48 * t + 80 * spec;
+      } else {
+        const hex = accentColor || "#00E5FF";
+        const nr = parseInt(hex.slice(1, 3), 16);
+        const ng = parseInt(hex.slice(3, 5), 16);
+        const nb = parseInt(hex.slice(5, 7), 16);
+        const t = 0.45 + 0.55 * ndl;
+        r = nr * t + 95 * spec;
+        g = ng * t + 95 * spec;
+        b = nb * t + 95 * spec;
+      }
+      return "rgb(" + Math.min(255, Math.round(r)) + "," + Math.min(255, Math.round(g)) + "," + Math.min(255, Math.round(b)) + ")";
+    }
+
+    function draw3DStamp(pose) {
+      const { wx, wy, wz, rx, ry, rz, baseR, squashY, alpha, emblem, accentHex } = pose;
+      if (alpha <= 0.01) return;
+
+      const camCx = wx - (vpW <= 640 ? 14 : 34);
+      const camCy = wy - (vpW <= 640 ? 18 : 30);
+      const camZ = vpW <= 640 ? 680 : 800;
+
+      function project(px, py, pz) {
+        const dz = Math.max(110, camZ - pz);
+        const s = camZ / dz;
+        return { x: camCx + (px - camCx) * s, y: camCy + (py - camCy) * s, z: pz, s };
+      }
+
+      const heightRatio = clamp(wz / (vpW <= 640 ? 450 : 555), 0, 1);
+      const shRx = baseR * lerp(1.22, 2.25, heightRatio);
+      const shRy = baseR * lerp(1.18, 2.15, heightRatio);
+      ctx.save();
+      const grad = ctx.createRadialGradient(wx, wy + 4, shRx * 0.1, wx, wy + 4, shRx);
+      grad.addColorStop(0, "rgba(6, 6, 12, " + (lerp(0.88, 0.30, heightRatio) * alpha).toFixed(3) + ")");
+      grad.addColorStop(0.58, "rgba(6, 6, 12, " + (lerp(0.50, 0.13, heightRatio) * alpha).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(6, 6, 12, 0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(wx, wy + 4, shRx, shRy, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const rings = PROFILE.map(([rm, hm, mat]) => {
+        const rad = rm * baseR;
+        const lz = hm * baseR * squashY;
+        const pts = [];
+        for (let i = 0; i < SEGS; i++) {
+          const a = (Math.PI * 2 * i) / SEGS;
+          const [rxp, ryp, rzp] = rotatePoint(Math.cos(a) * rad, Math.sin(a) * rad, lz, rx, ry, rz);
+          const wpx = wx + rxp;
+          const wpy = wy + ryp;
+          const wpz = wz + rzp;
+          pts.push({ wx: wpx, wy: wpy, wz: wpz, p: project(wpx, wpy, wpz) });
+        }
+        return { mat, pts };
+      });
+
+      const faces = [];
+      for (let r = 0; r < rings.length - 1; r++) {
+        const rA = rings[r];
+        const rB = rings[r + 1];
+        const mat = rA.mat;
+        const drawSeam = RING_SEAMS.has(r);
+        for (let i = 0; i < SEGS; i++) {
+          const j = (i + 1) % SEGS;
+          const a = rA.pts[i];
+          const b = rA.pts[j];
+          const c = rB.pts[j];
+          const d = rB.pts[i];
+
+          const ux = b.wx - a.wx, uy = b.wy - a.wy, uz = b.wz - a.wz;
+          const vx = d.wx - a.wx, vy = d.wy - a.wy, vz = d.wz - a.wz;
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+
+          const cxW = (a.wx + b.wx + c.wx + d.wx) * 0.25;
+          const cyW = (a.wy + b.wy + c.wy + d.wy) * 0.25;
+          const czW = (a.wz + b.wz + c.wz + d.wz) * 0.25;
+          const [vdx, vdy, vdz] = norm3(camCx - cxW, camCy - cyW, camZ - czW);
+          if (nx * vdx + ny * vdy + nz * vdz <= -0.02) continue;
+
+          const ndl = clamp(nx * KEY_LIGHT[0] + ny * KEY_LIGHT[1] + nz * KEY_LIGHT[2], 0, 1);
+          const [hx, hy, hz] = norm3(KEY_LIGHT[0] + vdx, KEY_LIGHT[1] + vdy, KEY_LIGHT[2] + vdz);
+          const specPow = mat === "lacquer" ? 22 : mat === "brass" ? 16 : 10;
+          const spec = Math.pow(clamp(nx * hx + ny * hy + nz * hz, 0, 1), specPow);
+          const rim = Math.pow(clamp(nx * RIM_LIGHT[0] + ny * RIM_LIGHT[1] + nz * RIM_LIGHT[2], 0, 1), 3.2);
+          const knurled = r === 3 || r === 13;
+          const knurlLight = knurled ? (i % 2 === 0 ? 1.06 : 0.90) : 1;
+          const knurlSpec = knurled ? (i % 2 === 0 ? 1.25 : 0.65) : 1;
+
+          faces.push({
+            sortZ: czW,
+            pts: [a.p, b.p, c.p, d.p],
+            fill: shadeColor(mat, clamp(ndl * knurlLight, 0, 1), spec * knurlSpec, rim, accentHex),
+            seam: drawSeam
+          });
+        }
+      }
+
+      const botNormal = rotatePoint(0, 0, -1, rx, ry, rz);
+      const botCenter = rings[0].pts.reduce(
+        (acc, q) => ({ x: acc.x + q.wx / SEGS, y: acc.y + q.wy / SEGS, z: acc.z + q.wz / SEGS }),
+        { x: 0, y: 0, z: 0 }
+      );
+      const botView = norm3(camCx - botCenter.x, camCy - botCenter.y, camZ - botCenter.z);
+      if (botNormal[0] * botView[0] + botNormal[1] * botView[1] + botNormal[2] * botView[2] > 0.02) {
+        const ndl = clamp(botNormal[0] * KEY_LIGHT[0] + botNormal[1] * KEY_LIGHT[1] + botNormal[2] * KEY_LIGHT[2], 0, 1);
+        faces.push({
+          sortZ: botCenter.z - 1,
+          pts: rings[0].pts.map((q) => q.p),
+          fill: shadeColor("wax", ndl, 0.25, 0.2, accentHex),
+          isBotDie: true
+        });
+      }
+
+      const topRing = rings[rings.length - 1];
+      const topNormal = rotatePoint(0, 0, 1, rx, ry, rz);
+      const topCenter = topRing.pts.reduce(
+        (acc, q) => ({ x: acc.x + q.wx / SEGS, y: acc.y + q.wy / SEGS, z: acc.z + q.wz / SEGS }),
+        { x: 0, y: 0, z: 0 }
+      );
+      const topView = norm3(camCx - topCenter.x, camCy - topCenter.y, camZ - topCenter.z);
+      if (topNormal[0] * topView[0] + topNormal[1] * topView[1] + topNormal[2] * topView[2] > 0.02) {
+        faces.push({
+          sortZ: topCenter.z + 1,
+          pts: topRing.pts.map((q) => q.p),
+          fill: "#06060C",
+          isCap: true
+        });
+      }
+
+      faces.sort((a, b) => a.sortZ - b.sortZ);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      const centerProj = project(wx, wy, wz + baseR * 1.15);
+      const glowR = baseR * 1.85 * centerProj.s;
+      const aura = ctx.createRadialGradient(centerProj.x, centerProj.y, glowR * 0.15, centerProj.x, centerProj.y, glowR);
+      aura.addColorStop(0, accentHex + "38");
+      aura.addColorStop(1, "rgba(6,6,12,0)");
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(centerProj.x, centerProj.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let i = 0; i < faces.length; i++) {
+        const f = faces[i];
+        ctx.beginPath();
+        ctx.moveTo(f.pts[0].x, f.pts[0].y);
+        for (let k = 1; k < f.pts.length; k++) ctx.lineTo(f.pts[k].x, f.pts[k].y);
+        ctx.closePath();
+        ctx.fillStyle = f.fill;
+        ctx.fill();
+
+        ctx.strokeStyle = f.fill;
+        ctx.lineWidth = 1.15;
+        ctx.stroke();
+
+        if (f.seam) {
+          ctx.strokeStyle = "rgba(6, 6, 12, 0.72)";
+          ctx.lineWidth = Math.max(1.25, 1.55 * centerProj.s * 0.72);
+          ctx.beginPath();
+          ctx.moveTo(f.pts[0].x, f.pts[0].y);
+          ctx.lineTo(f.pts[1].x, f.pts[1].y);
+          ctx.stroke();
+        } else if (f.isCap) {
+          ctx.strokeStyle = "#FFD028";
+          ctx.lineWidth = Math.max(2.2, 2.5 * centerProj.s * 0.72);
+          ctx.stroke();
+
+          const poly = EMBLEM_PATHS[emblem] || EMBLEM_PATHS.star;
+          const embScale = 0.44 * baseR;
+          const capZ = 2.155 * baseR * squashY;
+          ctx.beginPath();
+          poly.forEach(([ex, ey], idx) => {
+            const [px3, py3, pz3] = rotatePoint(ex * embScale, ey * embScale, capZ, rx, ry, rz);
+            const ep = project(wx + px3, wy + py3, wz + pz3);
+            if (idx === 0) ctx.moveTo(ep.x, ep.y);
+            else ctx.lineTo(ep.x, ep.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = "#FFD028";
+          ctx.fill();
+          ctx.strokeStyle = accentHex === "#FFD028" ? "#06060C" : accentHex;
+          ctx.lineWidth = Math.max(1.2, 1.5 * centerProj.s * 0.65);
+          ctx.stroke();
+
+          if (emblem === "shield") {
+            ctx.strokeStyle = "#06060C";
+            ctx.lineWidth = Math.max(1.8, 2.6 * centerProj.s * 0.62);
+            ctx.lineCap = "square";
+            [
+              [[0, -0.34], [0, 0.38]],
+              [[-0.32, -0.02], [0.32, -0.02]]
+            ].forEach(([p0, p1]) => {
+              const [ax, ay, az] = rotatePoint(p0[0] * embScale, p0[1] * embScale, capZ + 0.004 * baseR, rx, ry, rz);
+              const [bx, by, bz] = rotatePoint(p1[0] * embScale, p1[1] * embScale, capZ + 0.004 * baseR, rx, ry, rz);
+              const pa = project(wx + ax, wy + ay, wz + az);
+              const pb = project(wx + bx, wy + by, wz + bz);
+              ctx.beginPath();
+              ctx.moveTo(pa.x, pa.y);
+              ctx.lineTo(pb.x, pb.y);
+              ctx.stroke();
+            });
+          } else if (emblem === "lion") {
+            const facePoly = [
+              [-0.28, -0.22], [0.28, -0.22], [0.20, 0.28], [0, 0.40], [-0.20, 0.28]
+            ];
+            ctx.beginPath();
+            facePoly.forEach(([fx, fy], idx) => {
+              const [px3, py3, pz3] = rotatePoint(fx * embScale, fy * embScale, capZ + 0.004 * baseR, rx, ry, rz);
+              const fp = project(wx + px3, wy + py3, wz + pz3);
+              if (idx === 0) ctx.moveTo(fp.x, fp.y);
+              else ctx.lineTo(fp.x, fp.y);
+            });
+            ctx.closePath();
+            ctx.fillStyle = "#06060C";
+            ctx.fill();
+
+            const eyeR = Math.max(1.5, 0.055 * embScale * centerProj.s);
+            ctx.fillStyle = "#FFD028";
+            [[-0.12, -0.02], [0.12, -0.02]].forEach(([ex, ey]) => {
+              const [px3, py3, pz3] = rotatePoint(ex * embScale, ey * embScale, capZ + 0.006 * baseR, rx, ry, rz);
+              const ep = project(wx + px3, wy + py3, wz + pz3);
+              ctx.beginPath();
+              ctx.arc(ep.x, ep.y, eyeR, 0, Math.PI * 2);
+              ctx.fill();
+            });
+          }
+        } else if (f.isBotDie) {
+          ctx.strokeStyle = "#FFD028";
+          ctx.lineWidth = Math.max(2, 2.4 * centerProj.s * 0.75);
+          ctx.stroke();
+
+          const poly = EMBLEM_PATHS[emblem] || EMBLEM_PATHS.star;
+          ctx.beginPath();
+          poly.forEach(([ex, ey], idx) => {
+            const [px3, py3, pz3] = rotatePoint(ex * baseR, ey * baseR, -0.02 * baseR, rx, ry, rz);
+            const ep = project(wx + px3, wy + py3, wz + pz3);
+            if (idx === 0) ctx.moveTo(ep.x, ep.y);
+            else ctx.lineTo(ep.x, ep.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = "#FFD028";
+          ctx.fill();
+          ctx.strokeStyle = "#06060C";
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function spawnImpactBurst(x, y, accentHex) {
+      shockwaves.push({ x, y, r: 16, maxR: vpW <= 640 ? 150 : 210, color: accentHex, life: 1, width: 6 });
+      shockwaves.push({ x, y, r: 6, maxR: vpW <= 640 ? 110 : 155, color: "#FAF8F2", life: 1, width: 3.5 });
+
+      const palette = [accentHex, "#FFD028", "#FF234B", "#FAF8F2"];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() - 0.5) * 0.28;
+        const speed = 2.6 + Math.random() * 6.8;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.4,
+          size: 4 + Math.random() * 6.5,
+          rot: Math.random() * Math.PI,
+          vRot: (Math.random() - 0.5) * 0.28,
+          color: palette[i % palette.length],
+          life: 1,
+          decay: 0.022 + Math.random() * 0.018
+        });
+      }
+      ensureFxLoop();
+    }
+
+    function triggerShake(amp, rotAmp, duration) {
+      shakePeak = Math.max(shakePeak, amp);
+      debugState.shakePeak = shakePeak;
+      shakeState = { start: performance.now(), duration, amp, rotAmp };
+      ensureFxLoop();
+    }
+
+    function ensureFxLoop() {
+      if (!fxRaf) fxRaf = requestAnimationFrame(tickFx);
+    }
+
+    function drawOverlay(stampPose) {
+      if (!stampPose && !particles.length && !shockwaves.length) {
+        if (!canvasCleared) {
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, vpW, vpH);
+          canvasCleared = true;
+        }
+        return;
+      }
+      canvasCleared = false;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, vpW, vpH);
+
+      for (let i = 0; i < shockwaves.length; i++) {
+        const w = shockwaves[i];
+        ctx.save();
+        ctx.globalAlpha = clamp(w.life, 0, 1);
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = Math.max(1, w.width * w.life);
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (stampPose) draw3DStamp(stampPose);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = clamp(p.life, 0, 1);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = "#06060C";
+        ctx.lineWidth = 1.4;
+        const hs = p.size * 0.5;
+        ctx.fillRect(-hs, -hs, p.size, p.size);
+        ctx.strokeRect(-hs, -hs, p.size, p.size);
+        ctx.restore();
+      }
+    }
+
+    function computePoseForScroll(s, shift) {
+      const camZ = vpW <= 640 ? 680 : 800;
+      const zMax = vpW <= 640 ? 450 : 555;
+
+      for (let i = 0; i < flags.length; i++) {
+        const f = flags[i];
+        const delta = s - f.impactS;
+        if (delta >= -approachLen && delta <= liftLen) {
+          const targetX = f.baseX - shift;
+          const targetY = f.baseY;
+          const baseR = f.targetR * 1.02;
+          const accentHex = ACCENT_HEX[f.accent] || "#FFD028";
+
+          let wx, wy, wz, rx, ry, rz, squashY = 1, alpha = 1, microShake = 0;
+          if (delta < 0) {
+            const u = clamp(1 + delta / approachLen, 0, 1);
+            wz = zMax * Math.pow(1 - u, 1.85);
+            wx = targetX;
+            wy = targetY - (vpW <= 640 ? 18 : 26) * Math.pow(1 - u, 1.5);
+            rx = lerp(0.18, 0.03, Math.pow(u, 1.3));
+            ry = lerp(-0.14, 0.0, Math.pow(u, 1.2));
+            rz = lerp(-0.46, -0.18, u);
+            alpha = clamp(u / 0.11, 0, 1);
+          } else {
+            const lift = clamp(delta / liftLen, 0, 1);
+            if (lift <= 0.2) {
+              wz = 0;
+              wx = targetX;
+              wy = targetY;
+              rx = 0.03;
+              ry = 0;
+              rz = -0.18;
+              squashY = 0.86;
+              microShake = 2.2;
+            } else {
+              const r = (lift - 0.2) / 0.8;
+              wz = (vpW <= 640 ? 270 : 340) * Math.pow(r, 1.15);
+              wx = targetX;
+              wy = targetY - (vpW <= 640 ? 14 : 20) * r;
+              rx = lerp(0.03, 0.15, r);
+              ry = lerp(0.0, 0.08, r);
+              rz = lerp(-0.18, 0.08, r);
+              alpha = clamp(1 - (r - 0.48) / 0.52, 0, 1);
+            }
+          }
+
+          const perspScale = camZ / Math.max(110, camZ - wz);
+          return {
+            index: i,
+            emblem: f.emblem,
+            accentHex,
+            wx, wy, wz, rx, ry, rz, baseR, squashY, alpha,
+            targetOffsetX: Math.round((wx - targetX) * 10) / 10,
+            perspScale: Number(perspScale.toFixed(3)),
+            microShake
+          };
+        }
+      }
+      return null;
+    }
+
+    function updateTrials() {
+      if (!motionQuery.matches) return;
+      const rect = runway.getBoundingClientRect();
+      const s = Math.max(0, -rect.top / scrollRatio);
+      const maxS = oracleStartS + oracleDescentLen + closingHold;
+      const clampedS = Math.min(s, maxS);
+      const shift = clamp(clampedS - leadIn, 0, maxTrackShift);
+      const inView = rect.bottom >= -120 && rect.top <= vpH + 120;
+
+      track.style.transform = "translate3d(" + (-shift.toFixed(2)) + "px, 0, 0)";
+
+      let stampedCount = 0;
+      flags.forEach((f, idx) => {
+        const landed = clampedS >= f.impactS;
+        f.card.classList.toggle("is-stamped", landed);
+        if (meterSlots[idx]) meterSlots[idx].classList.toggle("is-stamped", landed);
+
+        if (previousCount !== undefined && inView && landed && lastS < f.impactS && clampedS - f.impactS < 95) {
+          clearTimeout(f.flashTimer);
+          f.card.classList.add("is-impact-flash");
+          f.flashTimer = setTimeout(() => f.card.classList.remove("is-impact-flash"), 260);
+          spawnImpactBurst(f.baseX - shift, f.baseY, ACCENT_HEX[f.accent] || "#FFD028");
+          triggerShake(vpW <= 640 ? 11.5 : 15, vpW <= 640 ? 1.25 : 1.55, 410);
+          sfx.playPunch(true);
+          if (navigator.userActivation && navigator.userActivation.hasBeenActive && typeof navigator.vibrate === "function") {
+            navigator.vibrate([34, 18, 22]);
+          }
+        }
+        if (landed) stampedCount += 1;
+      });
+
+      if (stampedCount !== previousCount) {
+        countLabel.textContent = stampedCount + " / " + flags.length + " STAMPED";
+        countLabel.classList.toggle("is-full", stampedCount === flags.length);
+        meterFill.style.transform = "scaleX(" + (stampedCount / flags.length).toFixed(3) + ")";
+        previousCount = stampedCount;
+      }
+
+      const oracleProgress = clamp((clampedS - oracleStartS) / oracleDescentLen, 0, 1);
+      const showOracle = stampedCount === flags.length && oracleProgress > 0;
+      oracleChamber.hidden = !showOracle;
+      stickyVp.classList.toggle("is-oracle-live", showOracle && oracleProgress > 0.12);
+
+      if (showOracle) {
+        const rem = Math.pow(1 - oracleProgress, 2.1);
+        oracleChamber.style.opacity = Math.min(1, oracleProgress * 3.5).toFixed(3);
+        oracleMonolith.style.transform =
+          "perspective(1100px) translate3d(0, " + (-rem * vpH * 0.42).toFixed(1) + "px, " + (rem * 180).toFixed(1) + "px) scale(" + (1 + rem * 0.16).toFixed(3) + ") rotateX(" + (rem * 15).toFixed(2) + "deg)";
+
+        if (inView && lastOracleProgress < 0.92 && oracleProgress >= 0.92 && clampedS > lastS) {
+          triggerShake(vpW <= 640 ? 6.5 : 8.5, 0.7, 300);
+          sfx.playVictory();
+          shockwaves.push({
+            x: vpW * 0.5, y: vpH * 0.5, r: 42, maxR: Math.min(vpW, vpH) * 0.52,
+            color: "#00E5FF", life: 1, width: 6
+          });
+          ensureFxLoop();
+        }
+      } else {
+        oracleChamber.style.removeProperty("opacity");
+        oracleMonolith.style.removeProperty("transform");
+      }
+
+      let pose = null;
+      if (inView) {
+        pose = computePoseForScroll(clampedS, shift);
+        drawOverlay(pose);
+        if (!shakeState && pose && pose.microShake > 0) {
+          const mx = Math.sin(clampedS * 3.1) * pose.microShake;
+          const my = Math.cos(clampedS * 4.3) * pose.microShake * 0.7;
+          shakeShell.style.transform = "translate3d(" + mx.toFixed(2) + "px, " + my.toFixed(2) + "px, 0)";
+        } else if (!shakeState) {
+          shakeShell.style.transform = "";
+        }
+      } else if (!shakeState && !particles.length && !shockwaves.length) {
+        drawOverlay(null);
+        shakeShell.style.transform = "";
+      }
+
+      debugState.animated = true;
+      debugState.s = Math.round(clampedS * 10) / 10;
+      debugState.shift = Math.round(shift * 10) / 10;
+      debugState.stampedCount = stampedCount;
+      debugState.oracleVisible = showOracle;
+      debugState.oracleProgress = Math.round(oracleProgress * 1000) / 1000;
+      debugState.activeStamp = pose
+        ? {
+            index: pose.index,
+            wz: Math.round(pose.wz),
+            perspScale: pose.perspScale,
+            targetOffsetX: pose.targetOffsetX,
+            alpha: Math.round(pose.alpha * 100) / 100
+          }
+        : null;
+      debugState.particleCount = particles.length;
+      debugState.shockwaveCount = shockwaves.length;
+
+      lastS = clampedS;
+      lastOracleProgress = oracleProgress;
+    }
+
+    function tickFx(now) {
+      fxRaf = 0;
+
+      if (shakeState) {
+        const elapsed = now - shakeState.start;
+        if (elapsed >= shakeState.duration) {
+          shakeState = null;
+          shakeShell.style.transform = "";
+        } else {
+          const tNorm = elapsed / shakeState.duration;
+          const decay = Math.pow(1 - tNorm, 1.55);
+          const dx = (Math.sin(elapsed * 0.095) * shakeState.amp + Math.cos(elapsed * 0.16) * shakeState.amp * 0.3) * decay;
+          const dy = Math.cos(elapsed * 0.118) * shakeState.amp * 0.88 * decay;
+          const rot = Math.sin(elapsed * 0.074) * shakeState.rotAmp * decay;
+          shakeShell.style.transform = "translate3d(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px, 0) rotate(" + rot.toFixed(2) + "deg)";
+        }
+      }
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const w = shockwaves[i];
+        w.r = lerp(w.r, w.maxR, 0.14);
+        w.life -= 0.048;
+        if (w.life <= 0) shockwaves.splice(i, 1);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.vx *= 0.96;
+        p.rot += p.vRot;
+        p.life -= p.decay;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      const rect = runway.getBoundingClientRect();
+      const s = Math.min(Math.max(0, -rect.top / scrollRatio), oracleStartS + oracleDescentLen + closingHold);
+      const shift = clamp(s - leadIn, 0, maxTrackShift);
+      drawOverlay(computePoseForScroll(s, shift));
+
+      debugState.particleCount = particles.length;
+      debugState.shockwaveCount = shockwaves.length;
+
+      if (shakeState || particles.length || shockwaves.length) {
+        fxRaf = requestAnimationFrame(tickFx);
+      }
+    }
+
+    function measure() {
+      cancelAnimationFrame(fxRaf);
+      fxRaf = 0;
+      shakeState = null;
+      particles = [];
+      shockwaves = [];
+      previousCount = undefined;
+
+      const animated = motionQuery.matches;
+      runway.classList.toggle("is-animated", animated);
+
+      if (!animated) {
+        shakeShell.style.removeProperty("transform");
+        track.style.removeProperty("transform");
+        oracleChamber.hidden = false;
+        oracleChamber.style.removeProperty("opacity");
+        oracleMonolith.style.removeProperty("transform");
+        stickyVp.classList.remove("is-oracle-live");
+        countLabel.textContent = "4 / 4 STAMPED";
+        flags.forEach((f) => f.card.classList.add("is-stamped"));
+        meterSlots.forEach((m) => m.classList.add("is-stamped"));
+        debugState.animated = false;
+        debugState.oracleVisible = true;
+        rulerRemeasureFn();
+        return;
+      }
+
+      track.style.transform = "";
+      shakeShell.style.transform = "";
+
+      vpW = stickyVp.clientWidth || window.innerWidth;
+      vpH = stickyVp.clientHeight || Math.max(460, window.innerHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(vpW * dpr));
+      canvas.height = Math.max(1, Math.round(vpH * dpr));
+      canvasCleared = true;
+
+      const firstCard = flags[0].card;
+      const flagW = firstCard.offsetWidth || 320;
+      strikeLeft = vpW <= 640
+        ? Math.max(14, (vpW - flagW) * 0.35)
+        : Math.max(48, Math.min(132, vpW * 0.085));
+      runway.style.setProperty("--trials-strike-left", Math.round(strikeLeft) + "px");
+
+      const stride = flags.length > 1
+        ? flags[1].card.offsetLeft - flags[0].card.offsetLeft
+        : flagW + 100;
+      approachLen = Math.min(250, Math.round(stride * 0.56));
+      liftLen = Math.min(125, Math.round(stride * 0.28));
+      leadIn = Math.max(0, approachLen + 16 - (firstCard.offsetLeft - strikeLeft));
+
+      const shellRect = shakeShell.getBoundingClientRect();
+      flags.forEach((f) => {
+        if (!f.waxTarget) return;
+        const wr = f.waxTarget.getBoundingClientRect();
+        f.baseX = wr.left - shellRect.left + wr.width * 0.5;
+        f.baseY = wr.top - shellRect.top + wr.height * 0.5;
+        f.targetR = wr.width * 0.5;
+        f.impactS = leadIn + (f.card.offsetLeft - strikeLeft);
+      });
+
+      const lastCard = flags[flags.length - 1].card;
+      maxTrackShift = lastCard.offsetLeft + lastCard.offsetWidth + 40;
+      oracleStartS = flags[flags.length - 1].impactS + Math.round(liftLen * 0.85);
+      const totalScrollPx = (oracleStartS + oracleDescentLen + closingHold) * scrollRatio;
+      runway.style.setProperty("--trials-runway-height", Math.round(vpH + totalScrollPx) + "px");
+
+      runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+      lastS = Math.min(Math.max(0, -runway.getBoundingClientRect().top / scrollRatio), oracleStartS + oracleDescentLen + closingHold);
+      lastOracleProgress = clamp((lastS - oracleStartS) / oracleDescentLen, 0, 1);
+
+      debugState.leadIn = leadIn;
+      debugState.approachLen = approachLen;
+      debugState.liftLen = liftLen;
+      debugState.oracleStartS = oracleStartS;
+      debugState.impactS = flags.map((f) => Math.round(f.impactS));
+
+      updateTrials();
+      rulerRemeasureFn();
+    }
+
+    meterSlots.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const punched = btn.getAttribute("aria-pressed") === "true";
-        btn.setAttribute("aria-pressed", String(!punched));
-        btn.classList.toggle("is-punched", !punched);
-        sfx.playPunch(!punched);
+        const idx = Number(btn.dataset.jump);
+        const target = flags[idx];
+        if (!target || !motionQuery.matches) return;
+        runwayTop = runway.getBoundingClientRect().top + window.scrollY;
+        const destY = Math.round(runwayTop + target.impactS * scrollRatio);
+        window.scrollTo({ top: destY, behavior: "smooth" });
       });
     });
+
+    window.addEventListener("resize", measure);
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", measure);
+    viewportUpdates.push(updateTrials);
+    measure();
   }
 
   function initWaxSeal() {
@@ -1980,24 +3118,28 @@
     function showVictoryPass(armyKey, playerName, roleLabel, confirmText, stageOverride) {
       clearRevealTimers();
       const isHeirs = armyKey === "heirs";
-      const houseName = isHeirs ? "The Heirs" : "The Elders";
+      const houseName = isHeirs ? "The Rising" : "The Elders";
+      const empireTitle = isHeirs ? "Empire of The Rising" : "Empire of The Elders";
+      const defaultMsg = isHeirs
+        ? "Your petition is sealed and accepted. March under Cobalt & Cyan — storm the Citadel and claim the Junior Thrones."
+        : "Your petition is sealed and accepted. March under Crimson & Gold — defend the Senior Thrones across the Four Arenas.";
       lastPass = {
         armyKey: isHeirs ? "heirs" : "elders",
         playerName: String(playerName || "Contender").trim() || "Contender",
         role: String(roleLabel || houseName),
-        confirmText: confirmText || "Registration confirmed!"
+        confirmText: confirmText || defaultMsg
       };
       if (banner) banner.setAttribute("data-army", lastPass.armyKey);
       if (envelopeStage) envelopeStage.setAttribute("data-army", lastPass.armyKey);
       if (victoryPass) victoryPass.setAttribute("data-army", lastPass.armyKey);
-      if (envelopeLetterHouse) envelopeLetterHouse.textContent = isHeirs ? "THE HEIRS" : "THE ELDERS";
+      if (envelopeLetterHouse) envelopeLetterHouse.textContent = isHeirs ? "EMPIRE OF THE RISING" : "EMPIRE OF THE ELDERS";
       if (envelopeLetterName) envelopeLetterName.textContent = lastPass.playerName;
-      if (victoryHeading) victoryHeading.textContent = "You have joined " + houseName;
+      if (victoryHeading) victoryHeading.textContent = "Accepted into the " + empireTitle;
       if (victoryPlayerName) victoryPlayerName.textContent = lastPass.playerName;
       if (victoryPlayerRole) victoryPlayerRole.textContent = lastPass.role;
       if (victoryMessage) victoryMessage.textContent = lastPass.confirmText;
       if (recruitSub) {
-        recruitSub.textContent = isHeirs ? "The Heirs — Cobalt & Cyan" : "The Elders — Crimson & Gold";
+        recruitSub.textContent = isHeirs ? "Empire of The Rising — Cobalt & Cyan" : "Empire of The Elders — Crimson & Gold";
       }
       if (victoryCard) {
         form.hidden = true;
@@ -2063,8 +3205,8 @@
       ctx.fillText("CODECROWN 2026", 540, 200);
 
       ctx.fillStyle = accent;
-      ctx.font = '400 28px "Silkscreen", monospace';
-      ctx.fillText("OFFICIAL CONTENDER PASS", 540, 258);
+      ctx.font = '400 26px "Silkscreen", monospace';
+      ctx.fillText("IMPERIAL ACCEPTANCE LETTER", 540, 258);
 
       // Crown crest
       ctx.save();
@@ -2079,8 +3221,8 @@
       ctx.restore();
 
       ctx.fillStyle = "#D2DAEA";
-      ctx.font = '400 32px "Silkscreen", monospace';
-      ctx.fillText(isHeirs ? "THE HEIRS" : "THE ELDERS", 540, 725);
+      ctx.font = '400 30px "Silkscreen", monospace';
+      ctx.fillText(isHeirs ? "EMPIRE OF THE RISING" : "EMPIRE OF THE ELDERS", 540, 725);
 
       ctx.fillStyle = accent;
       ctx.font = '400 104px "Pirata One", Georgia, serif';
@@ -2090,6 +3232,10 @@
       ctx.fillStyle = "#FAF8F2";
       ctx.font = '700 34px "Silkscreen", monospace';
       ctx.fillText(lastPass.role.toUpperCase(), 540, 955);
+
+      ctx.fillStyle = accent;
+      ctx.font = '400 24px "Silkscreen", monospace';
+      ctx.fillText("ACCEPTED INTO THE RANKS", 540, 1042);
 
       // Bottom ribbon
       ctx.fillStyle = side;
@@ -2109,8 +3255,8 @@
 
     previewVictoryFn = (armyKey, name, category, stageOverride) => {
       const isHeirs = armyKey === "heirs";
-      const role = String(category || (isHeirs ? "Junior King" : "Senior King")) + " — " + (isHeirs ? "The Heirs" : "The Elders");
-      showVictoryPass(isHeirs ? "heirs" : "elders", name || "Sample Champion", role, "Registration confirmed!", stageOverride);
+      const role = String(category || (isHeirs ? "Junior King" : "Senior King")) + " — " + (isHeirs ? "The Rising" : "The Elders");
+      showVictoryPass(isHeirs ? "heirs" : "elders", name || "Sample Champion", role, "", stageOverride);
     };
 
     if (letterSealBtn) {
@@ -2158,22 +3304,22 @@
       const year = parseInt(yearSelect.value, 10);
       if (year === 1 || year === 2) {
         armyPreview.className = "army-preview army-preview--heirs";
-        armyBadge.textContent = "The Heirs";
+        armyBadge.textContent = "Empire of The Rising";
         armyNote.textContent = "1st & 2nd Years — Cobalt & Cyan";
         armyPreview.hidden = false;
         if (banner) banner.setAttribute("data-army", "heirs");
-        if (recruitSub) recruitSub.textContent = "The Heirs — Cobalt & Cyan";
+        if (recruitSub) recruitSub.textContent = "Empire of The Rising — Cobalt & Cyan";
       } else if (year === 3 || year === 4) {
         armyPreview.className = "army-preview army-preview--elders";
-        armyBadge.textContent = "The Elders";
+        armyBadge.textContent = "Empire of The Elders";
         armyNote.textContent = "3rd & 4th Years — Crimson & Gold";
         armyPreview.hidden = false;
         if (banner) banner.setAttribute("data-army", "elders");
-        if (recruitSub) recruitSub.textContent = "The Elders — Crimson & Gold";
+        if (recruitSub) recruitSub.textContent = "Empire of The Elders — Crimson & Gold";
       } else {
         armyPreview.hidden = true;
         if (banner) banner.setAttribute("data-army", "neutral");
-        if (recruitSub) recruitSub.textContent = "Select your year to reveal your house colours";
+        if (recruitSub) recruitSub.textContent = "Select your year to reveal your empire colours";
       }
     }
 
@@ -2278,7 +3424,7 @@
       payload.year = Number(payload.year);
       controls.forEach((c) => { c.disabled = true; });
       submitBtn.setAttribute("aria-busy", "true");
-      if (submitLabel) submitLabel.textContent = "Sending Enlistment...";
+      if (submitLabel) submitLabel.textContent = "Dispatching to the Empire...";
 
       fetch(apiUrl, {
         method: "POST",
@@ -2292,11 +3438,11 @@
         .then((data) => {
           if (data && data.ok === true) {
             const isElders = payload.year === 3 || payload.year === 4;
-            const armyName = isElders ? "The Elders" : "The Heirs";
+            const armyName = isElders ? "The Elders" : "The Rising";
             const armyKey = isElders ? "elders" : "heirs";
             const divLabel = isElders ? "Senior" : "Junior";
             const roleLabel = divLabel + " " + payload.category + " — " + armyName;
-            showVictoryPass(armyKey, payload.name, roleLabel, "Registration confirmed!");
+            showVictoryPass(armyKey, payload.name, roleLabel, "");
             form.reset();
           } else {
             const msg = data && typeof data.message === "string" && data.message.trim()
@@ -2321,7 +3467,7 @@
           const invalidEl = form.querySelector('[aria-invalid="true"]');
           if (invalidEl) invalidEl.focus();
           submitBtn.removeAttribute("aria-busy");
-          if (submitLabel) submitLabel.textContent = "Seal My Enlistment";
+          if (submitLabel) submitLabel.textContent = "Send Royal Petition";
         });
     });
   }
@@ -2430,14 +3576,14 @@
       setBalance(pct);
       if (meterSubEl) meterSubEl.textContent = "Comparing the average total of the top " + n + " player" + (n === 1 ? "" : "s") + " per house";
 
-      let note = "Dead heat between The Elders and The Heirs.";
+      let note = "Dead heat between The Elders and The Rising.";
       if (eldersAvg > heirsAvg) note = "The Elders lead by " + (eldersAvg - heirsAvg).toFixed(1) + " average points.";
-      else if (heirsAvg > eldersAvg) note = "The Heirs lead by " + (heirsAvg - eldersAvg).toFixed(1) + " average points.";
+      else if (heirsAvg > eldersAvg) note = "The Rising lead by " + (heirsAvg - eldersAvg).toFixed(1) + " average points.";
       if (meterNoteEl) meterNoteEl.textContent = note;
       if (tugTrackEl) {
         tugTrackEl.setAttribute(
           "aria-label",
-          "The Elders average " + eldersAvg.toFixed(1) + " versus The Heirs average " + heirsAvg.toFixed(1) + " (top " + n + " each)"
+          "The Elders average " + eldersAvg.toFixed(1) + " versus The Rising average " + heirsAvg.toFixed(1) + " (top " + n + " each)"
         );
       }
     }
@@ -2658,8 +3804,8 @@
     const defaults = [
       { id: "senior-king", title: "Senior King", division: "The Elders — 3rd & 4th Years", faction: "elders", name: "", photo: "" },
       { id: "senior-queen", title: "Senior Queen", division: "The Elders — 3rd & 4th Years", faction: "elders", name: "", photo: "" },
-      { id: "junior-king", title: "Junior King", division: "The Heirs — 1st & 2nd Years", faction: "heirs", name: "", photo: "" },
-      { id: "junior-queen", title: "Junior Queen", division: "The Heirs — 1st & 2nd Years", faction: "heirs", name: "", photo: "" }
+      { id: "junior-king", title: "Junior King", division: "The Rising — 1st & 2nd Years", faction: "heirs", name: "", photo: "" },
+      { id: "junior-queen", title: "Junior Queen", division: "The Rising — 1st & 2nd Years", faction: "heirs", name: "", photo: "" }
     ];
     const list = Array.isArray(config.winners) && config.winners.length === 4 ? config.winners : defaults;
     const frag = document.createDocumentFragment();
@@ -2677,7 +3823,7 @@
       const titleEl = clone.querySelector(".throne-title");
       const divisionEl = clone.querySelector(".throne-division");
       if (titleEl) titleEl.textContent = entry.title || "Royal Throne";
-      if (divisionEl) divisionEl.textContent = String(entry.division || "").replace(/\s*·\s*/g, " — ");
+      if (divisionEl) divisionEl.textContent = String(entry.division || "").replace(/\s*·\s*/g, " — ").replace(/\bThe Heirs\b/gi, "The Rising");
 
       if (hasWinner) {
         const nameEl = clone.querySelector(".throne-winner-name");
@@ -2702,13 +3848,164 @@
     grid.appendChild(frag);
   }
 
+  /* -------------------------------------------------------------------------
+     10b. The Laws — Scroll-Driven Angled-Peel Royal Decree Deck
+     ------------------------------------------------------------------------- */
+  let lawsDeckStateFn = () => ({ progress: 0, activeIdx: 0 });
+
+  function initLawsDeck() {
+    const deck = document.getElementById("laws-deck");
+    if (!deck) return;
+    const sheets = Array.from(deck.querySelectorAll(".law-sheet"));
+    const tabs = Array.from(deck.querySelectorAll(".laws-tab"));
+    if (sheets.length !== 3) return;
+
+    const smooth = (t) => t * t * (3 - 2 * t);
+    let lastState = { progress: 0, activeIdx: 0 };
+    lawsDeckStateFn = () => lastState;
+
+    function syncTabs(activeIdx) {
+      tabs.forEach((tab, idx) => {
+        const active = idx === activeIdx;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    function scrollToLaw(idx) {
+      if (window.innerWidth > 900 && !reducedMotionQuery.matches) {
+        const deckTop = deck.getBoundingClientRect().top + window.scrollY;
+        const travel = Math.max(1, deck.offsetHeight - window.innerHeight);
+        const targetP = idx === 0 ? 0.03 : idx === 1 ? 0.48 : 0.96;
+        window.scrollTo({ top: Math.round(deckTop + targetP * travel), behavior: "smooth" });
+      } else if (sheets[idx]) {
+        sheets[idx].scrollIntoView({
+          behavior: reducedMotionQuery.matches ? "instant" : "smooth",
+          block: "start"
+        });
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = Number(tab.getAttribute("data-law-idx"));
+        if (!Number.isNaN(idx)) scrollToLaw(idx);
+      });
+    });
+
+    sheets.forEach((sheet, idx) => {
+      sheet.addEventListener("click", () => {
+        if (sheet.classList.contains("is-parked")) scrollToLaw(idx);
+      });
+    });
+
+    function updateLawsDeck() {
+      if (reducedMotionQuery.matches) {
+        sheets.forEach((sh) => {
+          sh.style.transform = "";
+          sh.style.opacity = "";
+          sh.style.zIndex = "";
+          sh.classList.remove("is-parked");
+        });
+        lastState = { progress: 0, activeIdx: 0 };
+        syncTabs(0);
+        return;
+      }
+
+      if (window.innerWidth <= 900) {
+        let activeIdx = 0;
+        const vh = window.innerHeight || 800;
+        for (let i = 0; i < sheets.length; i++) {
+          const curRect = sheets[i].getBoundingClientRect();
+          if (curRect.top <= vh * 0.45) activeIdx = i;
+          sheets[i].classList.remove("is-parked");
+          if (i < sheets.length - 1) {
+            const nextRect = sheets[i + 1].getBoundingClientRect();
+            const ov = clamp01((curRect.bottom - nextRect.top) / Math.max(1, curRect.height * 0.85));
+            const rot = (i === 0 ? -2.2 : 2.2) * ov;
+            sheets[i].style.transform =
+              "scale(" + (1 - ov * 0.05).toFixed(3) + ") rotate(" + rot.toFixed(2) + "deg)";
+            sheets[i].style.opacity = (1 - ov * 0.22).toFixed(3);
+            sheets[i].style.zIndex = String(i + 1);
+          } else {
+            sheets[i].style.transform = "scale(1) rotate(0deg)";
+            sheets[i].style.opacity = "1";
+            sheets[i].style.zIndex = "3";
+          }
+        }
+        lastState = { progress: activeIdx / 2, activeIdx };
+        syncTabs(activeIdx);
+        return;
+      }
+
+      const rect = deck.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const travel = Math.max(1, deck.offsetHeight - vh);
+      const p = clamp01(-rect.top / travel);
+      const t0 = smooth(clamp01((p - 0.06) / 0.38));
+      const t1 = smooth(clamp01((p - 0.52) / 0.38));
+
+      // Sheet 0: The Games — swings off to LEFT flank at -14deg
+      const x0 = -t0 * 64;
+      const y0 = -t0 * 8;
+      const r0 = -t0 * 14;
+      const s0 = 1 - t0 * 0.18;
+      const o0 = 1 - t0 * 0.28;
+      sheets[0].style.transform =
+        "translate3d(" + x0.toFixed(2) + "%," + y0.toFixed(2) + "%,0) rotate(" + r0.toFixed(2) + "deg) scale(" + s0.toFixed(3) + ")";
+      sheets[0].style.opacity = o0.toFixed(3);
+      sheets[0].style.zIndex = t0 < 0.55 ? "5" : "1";
+      sheets[0].classList.toggle("is-parked", t0 > 0.65);
+
+      // Sheet 1: Your Laptop — rises to center on t0, swings off to RIGHT flank at +14deg on t1
+      const sIn = 0.94 + t0 * 0.06;
+      const rIn = 2.6 * (1 - t0);
+      const yIn = 18 * (1 - t0);
+      const xOut = t1 * 64;
+      const yOut = -t1 * 8;
+      const rOut = t1 * 14;
+      const sOut = 1 - t1 * 0.18;
+      sheets[1].style.transform =
+        "translate3d(" + xOut.toFixed(2) + "%," + yOut.toFixed(2) + "%,0) translate3d(0," + yIn.toFixed(1) + "px,0) rotate(" + (rIn + rOut).toFixed(2) + "deg) scale(" + (sIn * sOut).toFixed(3) + ")";
+      sheets[1].style.opacity = ((0.78 + t0 * 0.22) * (1 - t1 * 0.28)).toFixed(3);
+      sheets[1].style.zIndex = t0 >= 0.55 && t1 < 0.55 ? "5" : "2";
+      sheets[1].classList.toggle("is-parked", t1 > 0.65);
+
+      // Sheet 2: Honour and Scoring — rises from back stack to dead center on t1
+      const s2 = 0.88 + t0 * 0.06 + t1 * 0.06;
+      const r2 = -3.2 * (1 - t1);
+      const y2 = 34 * (1 - t0) * (1 - t1) + 16 * t0 * (1 - t1);
+      sheets[2].style.transform =
+        "translate3d(0," + y2.toFixed(1) + "px,0) rotate(" + r2.toFixed(2) + "deg) scale(" + s2.toFixed(3) + ")";
+      sheets[2].style.opacity = (0.55 + t0 * 0.23 + t1 * 0.22).toFixed(3);
+      sheets[2].style.zIndex = t1 >= 0.55 ? "5" : "1";
+      sheets[2].classList.remove("is-parked");
+
+      const activeIdx = p < 0.30 ? 0 : p < 0.74 ? 1 : 2;
+      lastState = { progress: Number(p.toFixed(4)), activeIdx };
+      syncTabs(activeIdx);
+    }
+
+    viewportUpdates.push(updateLawsDeck);
+    updateLawsDeck();
+  }
+
   /* Read-only verification hook */
   window.__CODECROWN_V2 = {
     hasPretext: () => Boolean(window.Pretext && pretextReady),
     getPretextLines: () => pretextLinesLast,
     setRulerZoom: (flag) => { forcedRulerZoom = Boolean(flag); },
     getCrownStats: () => crownStatsFn(),
-    previewVictory: (armyKey, name, category, stageOverride) => previewVictoryFn(armyKey, name, category, stageOverride)
+    previewVictory: (armyKey, name, category, stageOverride) => previewVictoryFn(armyKey, name, category, stageOverride),
+    replayIntro: (stageOverride) => replayIntroFn(stageOverride),
+    getStoryState: () => ({
+      introState: document.getElementById("intro-gate")?.getAttribute("data-state") || "",
+      introHidden: Boolean(document.getElementById("intro-gate")?.hidden),
+      heroScrollP
+    }),
+    getLawsDeckState: () => lawsDeckStateFn(),
+    getPortalState: () => portalStateFn(),
+    getTrialsState: () => trialsStateFn()
   };
 
   /* Initialize */
@@ -2720,6 +4017,7 @@
   initScrollBlurReveals();
   initScrollRuler();
   initHeroCrown();
+  initIntroGate();
   initPretextMonument();
   initFluidRivalry();
   initTrophyRoad();
@@ -2728,5 +4026,6 @@
   renderDecree();
   initJoinForm();
   initHallOfHonour();
+  initLawsDeck();
   scheduleViewport();
 })();
