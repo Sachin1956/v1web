@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="12" fill="#06060C"/>
+  <rect x="3" y="3" width="58" height="58" rx="9" fill="none" stroke="#FFD028" stroke-width="2" stroke-opacity="0.35"/>
+  <!-- Crown spires -->
+  <polygon points="10,44 7,19 22,30 32,12 42,30 57,19 54,44" fill="#FFD028" stroke="#06060C" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Inner facet shine -->
+  <polygon points="10,44 32,12 42,30 54,44" fill="#FAF8F2" fill-opacity="0.22"/>
+  <!-- Center cyan apex gem & crimson side orbs -->
+  <circle cx="32" cy="11" r="4.2" fill="#00E5FF" stroke="#06060C" stroke-width="1.6"/>
+  <circle cx="7" cy="18" r="3.4" fill="#FF234B" stroke="#06060C" stroke-width="1.4"/>
+  <circle cx="57" cy="18" r="3.4" fill="#FF234B" stroke="#06060C" stroke-width="1.4"/>
+  <!-- Band base -->
+  <rect x="10" y="46" width="44" height="8" rx="1.5" fill="#FF234B" stroke="#06060C" stroke-width="2"/>
+  <rect x="17" y="48.5" width="7" height="3" fill="#00E5FF"/>
+  <rect x="28.5" y="48.5" width="7" height="3" fill="#FFD028"/>
+  <rect x="40" y="48.5" width="7" height="3" fill="#00E5FF"/>
+</svg>

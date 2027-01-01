@@ -3,1311 +3,903 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CodeCrown: Battle for the Crown — an individual coding competition by Club RUDRA, RV University.">
-  <meta name="theme-color" content="#0b1030">
-  <title>CodeCrown: Battle for the Crown | Club RUDRA · RV University</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath d='M4 21 L2 8 L11 14 L18 3 L25 14 L34 8 L32 21 Z' fill='%23e8b949'/%3E%3Crect x='4' y='21' width='28' height='4' rx='1.5' fill='%23c79424'/%3E%3Ccircle cx='18' cy='15.5' r='2.2' fill='%2317b4e3'/%3E%3C/svg%3E">
-
+  <title>CodeCrown: Battle for the Crown 2026 | Club RUDRA / RV University</title>
+  <meta name="description" content="CodeCrown: Battle for the Crown 2026 - an individual coding competition by Club RUDRA, RV University">
+  <meta name="theme-color" content="#06060C">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CodeCrown: Battle for the Crown 2026">
+  <meta property="og:description" content="An individual coding battle across four arenas, four physical trials, and four empty thrones — by Club RUDRA, RV University.">
+  <meta property="og:image" content="assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CodeCrown: Battle for the Crown 2026">
+  <meta name="twitter:description" content="An individual coding battle across four arenas, four physical trials, and four empty thrones — by Club RUDRA, RV University.">
+  <meta name="twitter:image" content="assets/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Bungee&family=Pirata+One&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Sticky Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="nav-shell">
-      <a class="brand" href="#home" aria-label="CodeCrown home">
-        <svg class="brand-crown" viewBox="0 0 36 28" width="28" height="22" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="brandGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f8dfa0"/>
-              <stop offset="50%" stop-color="#e8b949"/>
-              <stop offset="100%" stop-color="#a87920"/>
-            </linearGradient>
-          </defs>
-          <path d="M4 21 L2 8 L11 14 L18 3 L25 14 L34 8 L32 21 Z" fill="url(#brandGold)" stroke="#f8dfa0" stroke-width="1" stroke-linejoin="round"/>
-          <rect x="4" y="21" width="28" height="4" rx="1.5" fill="url(#brandGold)" stroke="#7a5612" stroke-width="0.8"/>
-          <circle cx="18" cy="15.5" r="2" fill="#17b4e3"/>
-          <circle cx="10.5" cy="17.5" r="1.3" fill="#c92a3e"/>
-          <circle cx="25.5" cy="17.5" r="1.3" fill="#2f6fd6"/>
-        </svg>
-        <span class="brand-name">CodeCrown</span>
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="#home" aria-label="CodeCrown Home">
+        <span class="rudra-disc">
+          <img src="assets/rudra-logo.webp" alt="Club RUDRA logo" width="38" height="38">
+        </span>
+        <span class="rvu-plate">
+          <img src="assets/rvu-logo.webp" alt="RV University logo" width="76" height="22">
+        </span>
+        <span class="brand-wordmark">CodeCrown</span>
       </a>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link is-active" href="#home">Kingdom</a></li>
-          <li><a class="nav-link" href="#armies">Armies</a></li>
-          <li><a class="nav-link" href="#quest">Trophy Road</a></li>
-          <li><a class="nav-link" href="#chests">Chests</a></li>
-          <li><a class="nav-link" href="#decree">Laws</a></li>
-          <li><a class="nav-link" href="#hall-of-honour">Hall of Glory</a></li>
-          <li><a class="nav-link" href="#thrones">Coronation</a></li>
-        </ul>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#armies">Houses</a>
+        <a class="nav-link" href="#quest">Arenas</a>
+        <a class="nav-link" href="#chests">Trials</a>
+        <a class="nav-link" href="#decree">Laws</a>
+        <a class="nav-link" href="#hall-of-honour">Standings</a>
+        <a class="nav-link" href="#thrones">Thrones</a>
+        <a class="nav-cta-mobile" href="#join">Enlist</a>
       </nav>
-      <a class="nav-link nav-link-cta" href="#join">Enlist</a>
+
+      <div class="header-actions">
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false" aria-label="Toggle arcade sound effects" title="Toggle sound effects">
+          <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+          <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M19 5a10 10 0 0 1 0 14"/>
+          </svg>
+        </button>
+
+        <a class="header-cta" href="#join">Enlist</a>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="main">
-    <section class="hero" id="home" aria-label="Welcome to CodeCrown">
-      <!-- Parallax & slow-zoom artwork wrapper -->
-      <div class="hero-media" id="hero-media" aria-hidden="true">
-        <picture class="hero-picture">
-          <source media="(orientation: portrait)" srcset="assets/kingdom-tall.webp" type="image/webp">
-          <img
-            src="assets/kingdom-wide.webp"
-            alt=""
-            class="hero-media-img"
-            width="1344"
-            height="756"
-            fetchpriority="high"
-            decoding="async"
-          >
-        </picture>
+  <!-- Desktop Vertical Zooming Scroll Ruler Slider (getartcraft.com/apps inspired) -->
+  <aside id="scroll-ruler" class="scroll-ruler" role="scrollbar" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Page scroll ruler" tabindex="0">
+    <div class="ruler-frost" aria-hidden="true"></div>
+    <div id="ruler-track" class="ruler-track" aria-hidden="true"></div>
+    <div id="ruler-bracket" class="ruler-bracket" aria-hidden="true"></div>
+    <div id="ruler-ghost" class="ruler-ghost" aria-hidden="true"></div>
+    <div id="ruler-flags" class="ruler-flags" aria-label="Jump to section"></div>
+    <div id="ruler-needle" class="ruler-needle" aria-hidden="true">
+      <span class="ruler-needle-bar"></span>
+      <span id="ruler-now" class="ruler-now" aria-hidden="true"></span>
+      <span id="ruler-readout" class="ruler-readout">
+        <span class="odo-digit"><span class="odo-strip" data-digit="0">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>
+        <span class="odo-digit"><span class="odo-strip" data-digit="1">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>
+        <span class="odo-digit"><span class="odo-strip" data-digit="2">0<br>1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</span></span>
+        <span class="odo-pct">%</span>
+      </span>
+    </div>
+  </aside>
+
+  <!-- Progressive Bottom Edge Scroll-Blur Veil -->
+  <div id="scroll-edge-blur" class="scroll-edge-blur" aria-hidden="true"></div>
+
+  <!-- Mobile Floating Chapter Chip & Bottom-Sheet Section Drawer -->
+  <button type="button" id="mobile-chapter" class="mobile-chapter" aria-expanded="false" aria-controls="mobile-chapter-drawer" aria-label="Current section, tap to jump">
+    <span class="mobile-chapter-dot" aria-hidden="true"></span>
+    <span id="mobile-chapter-name" class="mobile-chapter-name">The Crown</span>
+    <span id="mobile-chapter-pct" class="mobile-chapter-pct">0%</span>
+    <span id="mobile-chapter-bar" class="mobile-chapter-bar" aria-hidden="true"></span>
+  </button>
+
+  <div id="mobile-chapter-drawer" class="mobile-chapter-drawer" role="dialog" aria-modal="true" aria-label="Jump to section" hidden>
+    <div id="mobile-chapter-backdrop" class="mobile-chapter-backdrop" aria-hidden="true"></div>
+    <div class="mobile-chapter-sheet">
+      <div class="mobile-chapter-sheet-head">
+        <span class="mobile-chapter-sheet-title">Jump to chapter</span>
+        <button type="button" id="mobile-chapter-close" class="mobile-chapter-close" aria-label="Close chapter menu">Close</button>
       </div>
+      <div id="mobile-chapter-list" class="mobile-chapter-list"></div>
+    </div>
+  </div>
 
-      <!-- Soft directional dark gradient scrim for crisp text legibility -->
-      <div class="hero-scrim" aria-hidden="true"></div>
+  <main id="main-content">
+    <!-- 1. HERO — Pure Interactive 3D Particle Crown + Chromatic Arcade Poster -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <canvas id="hero-crown-canvas" class="hero-crown-canvas" aria-label="Interactive 3D particle crown sculpture"></canvas>
 
-      <!-- Gentle drifting mist along the chasm -->
-      <div class="hero-mist" aria-hidden="true">
-        <span class="mist-band mist-band--one"></span>
-        <span class="mist-band mist-band--two"></span>
-      </div>
+      <div class="shell hero-content">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">CodeCrown</h1>
+          <p id="hero-subtitle" class="hero-subtitle">Battle for the Crown 2026</p>
+          <p class="hero-tagline">An individual coding battle across four arenas, four physical trials, and four empty thrones — by Club RUDRA, RV University.</p>
 
-      <!-- Shared light, bird and ember layer -->
-      <canvas class="embers-layer" id="embers-layer" aria-hidden="true"></canvas>
-
-      <!-- Hero Content Overlay -->
-      <div class="hero-shell">
-        <div class="hero-content">
-          <div class="hero-logo-plate" aria-label="Presented by Club RUDRA and RV University">
-            <div class="logo-rudra-wrap hero-logo-rudra" title="Club RUDRA — Resourceful Unit for Data Research and Analytics">
-              <img src="assets/rudra-logo.webp" alt="Club RUDRA logo" class="logo-rudra" width="54" height="54">
-            </div>
-            <span class="logo-divider hero-logo-divider" aria-hidden="true"></span>
-            <div class="logo-rvu-plate hero-logo-rvu-plate" title="RV University">
-              <img src="assets/rvu-logo.webp" alt="RV University logo" class="logo-rvu" width="108" height="54">
-            </div>
+          <div class="hero-date-row">
+            <span class="date-label">DATE</span>
+            <strong id="hero-date" class="date-value">To be announced</strong>
+            <span id="hero-countdown" class="hero-countdown" hidden></span>
           </div>
-
-          <p class="hero-eyebrow" id="hero-eyebrow">Club RUDRA &middot; RV University</p>
-
-          <div class="hero-wordmark">
-            <h1 class="hero-title" id="hero-title">CodeCrown</h1>
-            <span class="title-glint" aria-hidden="true"><span></span></span>
-          </div>
-          <p class="hero-subtitle" id="hero-subtitle">Battle for the Crown</p>
-
-          <div class="hero-date-pill">
-            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false">
-              <rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
-              <line x1="2.5" y1="8.2" x2="17.5" y2="8.2" stroke="currentColor" stroke-width="1.6"/>
-              <line x1="6.5" y1="2.2" x2="6.5" y2="5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="13.5" y1="2.2" x2="13.5" y2="5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-            <span>Date: <strong id="hero-date">To be announced</strong></span>
-          </div>
-
-          <p class="hero-countdown" id="hero-countdown" role="timer" hidden></p>
 
           <div class="hero-actions">
-            <a class="btn-gold hero-cta-primary" href="#join">
-              <span>Join the Battle</span>
-              <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false">
-                <path d="M4 10 H15 M11 5.5 L15.5 10 L11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a class="btn-gold-outline hero-cta-secondary" href="#armies">
-              <span>Enter the Kingdom</span>
-              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
-                <path d="M10 4 V15 M5.5 11 L10 15.5 L14.5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+            <a class="btn btn-gold" href="#join">Enlist</a>
+            <a class="btn btn-cyan" href="#quest">Four Arenas</a>
           </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Poster Marquee Ribbon -->
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span class="marquee-group">
+            <span class="marquee-item">CODECROWN 2026</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">FOUR ARENAS</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">100 POINTS</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">THE ELDERS VS THE HEIRS</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">FOUR EMPTY THRONES</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">CLUB RUDRA RV UNIVERSITY</span>
+            <span class="marquee-star">★</span>
+          </span>
+          <span class="marquee-group">
+            <span class="marquee-item">CODECROWN 2026</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">FOUR ARENAS</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">100 POINTS</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">THE ELDERS VS THE HEIRS</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">FOUR EMPTY THRONES</span>
+            <span class="marquee-star">★</span>
+            <span class="marquee-item">CLUB RUDRA RV UNIVERSITY</span>
+            <span class="marquee-star">★</span>
+          </span>
         </div>
       </div>
     </section>
 
-    <div class="story-beat story-beat--hero-to-armies story-beat--lead" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">Four thrones stand empty. Who will claim them?</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
-
-    <section class="section armies-section" id="armies" aria-labelledby="armies-heading">
-      <div class="section-header">
-        <p class="section-kicker">House Spirit</p>
-        <h2 class="section-title" id="armies-heading">The Rival Armies</h2>
-        <p class="section-desc">Teams are for spirit and pride only — every competitor fights individually for one of the four crowns.</p>
-      </div>
-
-      <svg class="realm-defs" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <g id="regiment">
-            <path d="M0 280V104L28 95 48 112 94 99 120 128 165 143 180 132 225 157 300 150V280Z" fill="currentColor" opacity=".45"/>
-            <g stroke="currentColor" stroke-width="2">
-              <path d="M35 230L16 57M99 205L92 15M123 194L146 58M158 236L163 95M218 246L238 111M61 182L46 71"/>
-            </g>
-            <path fill="currentColor" d="M15 43L22 63 11 59ZM91 2L98 20 87 22ZM148 43L150 65 140 60ZM45 55L53 76 41 72ZM92 22Q61 12 16 40L46 39 28 60Q54 43 94 57ZM145 62L190 85 169 87 185 105 139 88Z"/>
-            <path d="M0 290V151L13 136 19 115 34 106 46 114 48 135 65 149 81 144 84 122 96 114 110 120 114 142 136 158 146 146 155 124 168 119 183 133 184 152 211 163 217 149 228 143 242 151 243 166 276 178 298 153V290Z" fill="currentColor"/>
-          </g>
-        </defs>
-      </svg>
-      <div class="armies-arena" id="armies-arena">
-        <div class="faceoff-backdrop-wash" aria-hidden="true"></div>
-
-        <!-- ELDERS (Left — Crimson & Gold) -->
-        <button type="button" class="army-panel army-elders" data-army="elders" aria-pressed="false">
-          <svg class="army-host" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <use href="#regiment"/><use href="#regiment" transform="translate(600 50) scale(-1 .83)"/>
-          </svg>
-          <span class="army-glow" aria-hidden="true"></span>
-          <div class="army-inner">
-            <span class="army-standard" aria-hidden="true"></span>
-            <div class="crest-wrap" aria-hidden="true">
-              <svg class="army-crest" viewBox="0 0 260 280" focusable="false">
-                <defs>
-                  <linearGradient id="eldersGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fff4cc"/>
-                    <stop offset="28%" stop-color="#e8b949"/>
-                    <stop offset="65%" stop-color="#b8821d"/>
-                    <stop offset="100%" stop-color="#5e3d09"/>
-                  </linearGradient>
-                  <linearGradient id="eldersGoldBevel" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#ffe7a6"/>
-                    <stop offset="50%" stop-color="#c99324"/>
-                    <stop offset="100%" stop-color="#4e3107"/>
-                  </linearGradient>
-                  <radialGradient id="eldersEnamel" cx="38%" cy="30%" r="72%">
-                    <stop offset="0%" stop-color="#d92f46"/>
-                    <stop offset="48%" stop-color="#8c1525"/>
-                    <stop offset="100%" stop-color="#36050d"/>
-                  </radialGradient>
-                  <linearGradient id="eldersBlade" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#6b4a16"/>
-                    <stop offset="50%" stop-color="#fce5a2"/>
-                    <stop offset="100%" stop-color="#855a14"/>
-                  </linearGradient>
-                  <filter id="eldersShadow" x="-20%" y="-20%" width="140%" height="145%">
-                    <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1a0207" flood-opacity="0.72"/>
-                  </filter>
-                </defs>
-
-                <!-- Crossed golden twin spears / blades behind shield -->
-                <g opacity="0.94">
-                  <path d="M36 238 L216 58 L226 42 L208 52 L28 230 Z" fill="url(#eldersBlade)" stroke="#4a2e06" stroke-width="1"/>
-                  <path d="M224 238 L44 58 L34 42 L52 52 L232 230 Z" fill="url(#eldersBlade)" stroke="#4a2e06" stroke-width="1"/>
-                  <!-- Decorative quill guards -->
-                  <path d="M188 76 L204 72 L198 88" fill="none" stroke="url(#eldersGoldRim)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M72 76 L56 72 L62 88" fill="none" stroke="url(#eldersGoldRim)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </g>
-
-                <!-- Back laurel wings -->
-                <g fill="url(#eldersGoldBevel)" opacity="0.82">
-                  <path d="M56 178 C28 168 18 142 22 118 C34 134 46 146 60 154 Z"/>
-                  <path d="M62 204 C34 196 22 174 24 152 C38 166 50 176 66 184 Z"/>
-                  <path d="M204 178 C232 168 242 142 238 118 C226 134 214 146 200 154 Z"/>
-                  <path d="M198 204 C226 196 238 174 236 152 C222 166 210 176 194 184 Z"/>
-                </g>
-
-                <!-- Main layered bevelled heater shield -->
-                <g filter="url(#eldersShadow)">
-                  <!-- Outer forged gold rim -->
-                  <path d="M130 48 C166 48 198 58 212 68 L208 156 C204 206 168 242 130 264 C92 242 56 206 52 156 L48 68 C62 58 94 48 130 48 Z"
-                        fill="url(#eldersGoldRim)" stroke="#3e2705" stroke-width="2"/>
-                  <!-- Recessed dark bevel -->
-                  <path d="M130 58 C161 58 188 66 201 75 L197 154 C194 199 162 231 130 251 C98 231 66 199 63 154 L59 75 C72 66 99 58 130 58 Z"
-                        fill="#450a14"/>
-                  <!-- Glossy crimson enamel field -->
-                  <path d="M130 64 C158 64 182 72 195 80 L191 153 C188 194 159 224 130 243 C101 224 72 194 69 153 L65 80 C78 72 102 64 130 64 Z"
-                        fill="url(#eldersEnamel)"/>
-                  <!-- Vertical metallic fold shading -->
-                  <path d="M130 64 V243 C101 224 72 194 69 153 L65 80 C78 72 102 64 130 64 Z" fill="#ffffff" opacity="0.06"/>
-                  <path d="M130 64 C158 64 182 72 195 80 L191 153 C188 194 159 224 130 243 Z" fill="#000000" opacity="0.14"/>
-                  <!-- Inner embossed gold fillet -->
-                  <path d="M130 74 C154 74 174 80 185 87 L182 151 C179 186 155 213 130 230 C105 213 81 186 78 151 L75 87 C86 80 106 74 130 74 Z"
-                        fill="none" stroke="url(#eldersGoldRim)" stroke-width="2" opacity="0.72"/>
-                  <!-- Diagonal glass highlight sheen -->
-                  <path d="M74 84 L126 68 L108 168 L77 148 Z" fill="#ffffff" opacity="0.08"/>
-
-                  <!-- Rivet studs along rim -->
-                  <g fill="#fff2c2" stroke="#5e3d09" stroke-width="0.8">
-                    <circle cx="58" cy="78" r="2.8"/>
-                    <circle cx="202" cy="78" r="2.8"/>
-                    <circle cx="59" cy="148" r="2.8"/>
-                    <circle cx="201" cy="148" r="2.8"/>
-                    <circle cx="130" cy="256" r="3"/>
-                  </g>
-                </g>
-
-                <!-- Sculpted Citadel Crown perched atop the crest -->
-                <g transform="translate(130 34)">
-                  <path d="M-32 18 L-38 -4 L-18 6 L0 -14 L18 6 L38 -4 L32 18 Z" fill="url(#eldersGoldRim)" stroke="#4f3206" stroke-width="1.4" stroke-linejoin="round"/>
-                  <rect x="-32" y="15" width="64" height="8" rx="2.5" fill="url(#eldersGoldBevel)" stroke="#4f3206" stroke-width="1.2"/>
-                  <circle cx="0" cy="8" r="3.8" fill="#d92f46" stroke="#fff3c4" stroke-width="1.1"/>
-                  <circle cx="-18" cy="11" r="2.4" fill="#fff3c4"/>
-                  <circle cx="18" cy="11" r="2.4" fill="#fff3c4"/>
-                </g>
-
-                <!-- Embossed Citadel Keep emblem inside shield -->
-                <g transform="translate(130 154)">
-                  <!-- Sunburst rays -->
-                  <g stroke="#fae4a6" stroke-width="1.8" stroke-linecap="round" opacity="0.55">
-                    <line x1="0" y1="-54" x2="0" y2="-40"/>
-                    <line x1="-26" y1="-48" x2="-19" y2="-36"/>
-                    <line x1="26" y1="-48" x2="19" y2="-36"/>
-                    <line x1="-44" y1="-28" x2="-34" y2="-22"/>
-                    <line x1="44" y1="-28" x2="34" y2="-22"/>
-                  </g>
-                  <!-- Dark shadow silhouette behind tower -->
-                  <path d="M-24 40 V-10 H-30 V-26 H-19 V-17 H-10 V-26 H-2 V-17 H2 V-26 H10 V-17 H19 V-26 H30 V-10 H24 V40 Z"
-                        transform="translate(2 4)" fill="#240309" opacity="0.72"/>
-                  <!-- Main golden tower -->
-                  <path d="M-24 40 V-10 H-30 V-26 H-19 V-17 H-10 V-26 H-2 V-17 H2 V-26 H10 V-17 H19 V-26 H30 V-10 H24 V40 Z"
-                        fill="url(#eldersGoldRim)" stroke="#5c3b08" stroke-width="1.3"/>
-                  <!-- Arched glowing doorway -->
-                  <path d="M-8 40 V14 A8 8 0 0 1 8 14 V40 Z" fill="#4e0b15" stroke="#fae4a6" stroke-width="1.2"/>
-                  <!-- Base plinth -->
-                  <rect x="-32" y="38" width="64" height="8" rx="2.5" fill="url(#eldersGoldBevel)" stroke="#4f3206" stroke-width="1.2"/>
-                  <!-- Subtle code chevrons embossed flanking tower -->
-                  <path d="M-36 -2 L-43 10 L-36 22" fill="none" stroke="#fff3c4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-                  <path d="M36 -2 L43 10 L36 22" fill="none" stroke="#fff3c4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
-                  <!-- Tower upper beacon window -->
-                  <circle cx="0" cy="-4" r="3.5" fill="#fff6d1"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="army-copy">
-              <span class="army-badge">3rd &amp; 4th Years</span>
-              <h3 class="army-name">The Elders</h3>
-              <p class="army-colors">Crimson &amp; Gold</p>
-              <p class="army-rally">&ldquo;Forged in fire. Hold the throne.&rdquo;</p>
-              <span class="army-hint">Tap or hover to rally</span>
-            </div>
-          </div>
-        </button>
-
-        <!-- CENTER LIGHTNING SPLIT & LARGE VS MEDALLION -->
-        <div class="armies-split-center" aria-hidden="true">
-          <svg class="faceoff-lightning faceoff-lightning--vertical" viewBox="0 0 120 620" preserveAspectRatio="none" focusable="false">
-            <defs>
-              <filter id="boltGlow" x="-60%" y="-10%" width="220%" height="120%">
-                <feGaussianBlur stdDeviation="5" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-            </defs>
-            <!-- Outer electric aura -->
-            <path d="M62 0L66 44 52 92 60 83 55 123 74 148 60 144 44 236 58 215 78 292 48 378 60 370 55 413 72 440 58 431 46 530 58 515 54 568 60 620"
-                  fill="none" stroke="#6ad7f7" stroke-width="9" opacity="0.32" stroke-linejoin="round"/>
-            <path d="M62 0L66 44 52 92 60 83 55 123 74 148 60 144 44 236 58 215 78 292 48 378 60 370 55 413 72 440 58 431 46 530 58 515 54 568 60 620"
-                  fill="none" stroke="#f5d882" stroke-width="5" opacity="0.65" stroke-linejoin="round"/>
-            <!-- Crisp white-gold lightning core -->
-            <path class="lightning-core" d="M62 0L66 44 52 92 60 83 55 123 74 148 60 144 44 236 58 215 78 292 48 378 60 370 55 413 72 440 58 431 46 530 58 515 54 568 60 620"
-                  fill="none" stroke="#fff9e2" stroke-width="2.6" stroke-linejoin="round" filter="url(#boltGlow)"/>
-            <!-- Small branching forks -->
-            <path d="M52 92L32 130 38 148 14 176M74 148L94 166 91 198 118 245M48 378L24 410 29 445 8 468M72 440L94 470 86 482 114 529"
-                  fill="none" stroke="#fae4a6" stroke-width="1.5" opacity="0.58" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-
-          <svg class="faceoff-lightning faceoff-lightning--horizontal" viewBox="0 0 600 90" preserveAspectRatio="none" focusable="false">
-            <path d="M0 46L49 39 43 46 96 32 120 47 117 40 154 58 189 37 181 49 242 30 300 54 366 32 402 52 395 42 454 58 470 46 468 52 520 32 550 46 542 39 600 46"
-                  fill="none" stroke="#6ad7f7" stroke-width="7" opacity="0.32" stroke-linejoin="round"/>
-            <path d="M0 46L49 39 43 46 96 32 120 47 117 40 154 58 189 37 181 49 242 30 300 54 366 32 402 52 395 42 454 58 470 46 468 52 520 32 550 46 542 39 600 46"
-                  fill="none" stroke="#f5d882" stroke-width="4" opacity="0.65" stroke-linejoin="round"/>
-            <path class="lightning-core" d="M0 46L49 39 43 46 96 32 120 47 117 40 154 58 189 37 181 49 242 30 300 54 366 32 402 52 395 42 454 58 470 46 468 52 520 32 550 46 542 39 600 46"
-                  fill="none" stroke="#fff9e2" stroke-width="2.2" stroke-linejoin="round"/>
-          </svg>
-
-          <div class="faceoff-vs-badge">
-            <span class="faceoff-vs-ring"></span>
-            <span class="faceoff-vs-text">VS</span>
-          </div>
+    <!-- 2. THE BATTLE — Live Pretext 3D Carved Poster Stage -->
+    <section id="manifesto" class="band manifesto-band" aria-labelledby="manifesto-heading">
+      <div class="shell">
+        <div class="band-head" data-reveal>
+          <h2 id="manifesto-heading" class="section-title section-title--gold">The Battle</h2>
         </div>
 
-        <!-- HEIRS (Right — Sapphire Blue & Silver) -->
-        <button type="button" class="army-panel army-heirs" data-army="heirs" aria-pressed="false">
-          <svg class="army-host" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <use href="#regiment"/><use href="#regiment" transform="translate(600 50) scale(-1 .83)"/>
-          </svg>
-          <span class="army-glow" aria-hidden="true"></span>
-          <div class="army-inner">
-            <span class="army-standard" aria-hidden="true"></span>
-            <div class="crest-wrap" aria-hidden="true">
-              <svg class="army-crest" viewBox="0 0 260 280" focusable="false">
-                <defs>
-                  <linearGradient id="heirsSilverRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#ffffff"/>
-                    <stop offset="30%" stop-color="#dce4ef"/>
-                    <stop offset="68%" stop-color="#94a3b8"/>
-                    <stop offset="100%" stop-color="#3f4c60"/>
-                  </linearGradient>
-                  <linearGradient id="heirsSilverBevel" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#f1f5f9"/>
-                    <stop offset="50%" stop-color="#9fb0c7"/>
-                    <stop offset="100%" stop-color="#334155"/>
-                  </linearGradient>
-                  <radialGradient id="heirsEnamel" cx="38%" cy="30%" r="72%">
-                    <stop offset="0%" stop-color="#3c82eb"/>
-                    <stop offset="48%" stop-color="#174494"/>
-                    <stop offset="100%" stop-color="#07193c"/>
-                  </radialGradient>
-                  <filter id="heirsShadow" x="-20%" y="-20%" width="140%" height="145%">
-                    <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#030b1f" flood-opacity="0.74"/>
-                  </filter>
-                </defs>
-
-                <!-- Swept steel wing-spears behind shield -->
-                <g fill="url(#heirsSilverBevel)" opacity="0.88">
-                  <path d="M52 132 L12 88 L48 106 L20 124 L56 154 Z"/>
-                  <path d="M56 172 L18 150 L50 182 L30 198 L68 206 Z"/>
-                  <path d="M208 132 L248 88 L212 106 L240 124 L204 154 Z"/>
-                  <path d="M204 172 L242 150 L210 182 L230 198 L192 206 Z"/>
-                </g>
-
-                <!-- Main layered bevelled kite shield -->
-                <g filter="url(#heirsShadow)">
-                  <!-- Outer forged silver rim -->
-                  <path d="M130 44 L212 74 L200 166 C192 212 162 246 130 266 C98 246 68 212 60 166 L48 74 Z"
-                        fill="url(#heirsSilverRim)" stroke="#243044" stroke-width="2"/>
-                  <!-- Recessed dark bevel -->
-                  <path d="M130 55 L201 81 L190 164 C183 205 157 235 130 253 C103 235 77 205 70 164 L59 81 Z"
-                        fill="#091f48"/>
-                  <!-- Glossy sapphire enamel field -->
-                  <path d="M130 61 L195 85 L184 162 C178 199 154 227 130 245 C106 227 82 199 76 162 L65 85 Z"
-                        fill="url(#heirsEnamel)"/>
-                  <!-- Vertical metallic fold shading -->
-                  <path d="M130 61 V245 C106 227 82 199 76 162 L65 85 Z" fill="#ffffff" opacity="0.07"/>
-                  <path d="M130 61 L195 85 L184 162 C178 199 154 227 130 245 Z" fill="#000000" opacity="0.16"/>
-                  <!-- Inner embossed silver fillet -->
-                  <path d="M130 71 L185 91 L176 160 C170 192 150 216 130 232 C110 216 90 192 84 160 L75 91 Z"
-                        fill="none" stroke="url(#heirsSilverRim)" stroke-width="2" opacity="0.72"/>
-                  <!-- Diagonal glass highlight sheen -->
-                  <path d="M72 88 L128 65 L110 170 L78 152 Z" fill="#ffffff" opacity="0.09"/>
-
-                  <!-- Rivet studs -->
-                  <g fill="#ffffff" stroke="#334155" stroke-width="0.8">
-                    <circle cx="57" cy="81" r="2.8"/>
-                    <circle cx="203" cy="81" r="2.8"/>
-                    <circle cx="67" cy="162" r="2.8"/>
-                    <circle cx="193" cy="162" r="2.8"/>
-                    <circle cx="130" cy="257" r="3"/>
-                  </g>
-                </g>
-
-                <!-- Sculpted silver star crown perched atop the crest -->
-                <g transform="translate(130 34)">
-                  <path d="M-28 18 L-32 -2 L-14 8 L0 -15 L14 8 L32 -2 L28 18 Z" fill="url(#heirsSilverRim)" stroke="#243044" stroke-width="1.4" stroke-linejoin="round"/>
-                  <rect x="-28" y="15" width="56" height="8" rx="2.5" fill="url(#heirsSilverBevel)" stroke="#243044" stroke-width="1.2"/>
-                  <path d="M0 1 L4 8 L0 14 L-4 8 Z" fill="#3c82eb" stroke="#ffffff" stroke-width="0.9"/>
-                  <circle cx="-15" cy="11" r="2.2" fill="#ffffff"/>
-                  <circle cx="15" cy="11" r="2.2" fill="#ffffff"/>
-                </g>
-
-                <!-- Embossed 8-point Polar Compass Star inside shield -->
-                <g transform="translate(130 154)">
-                  <!-- Outer compass ring -->
-                  <circle cx="0" cy="0" r="46" fill="none" stroke="url(#heirsSilverRim)" stroke-width="2" opacity="0.72"/>
-                  <circle cx="0" cy="0" r="40" fill="none" stroke="#93c5fd" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
-                  <!-- Drop shadow -->
-                  <path d="M0 -52 L11 -11 L52 0 L11 11 L0 52 L-11 11 L-52 0 L-11 -11 Z"
-                        transform="translate(2 4)" fill="#04102b" opacity="0.72"/>
-                  <!-- Secondary bevelled diagonal points -->
-                  <path d="M-29 -29 L0 -10 L29 -29 L10 0 L29 29 L0 10 L-29 29 L-10 0 Z"
-                        fill="url(#heirsSilverBevel)" stroke="#243044" stroke-width="1.1"/>
-                  <!-- Primary sculpted 4-point north star -->
-                  <path d="M0 -52 L11 -11 L52 0 L11 11 L0 52 L-11 11 L-52 0 L-11 -11 Z"
-                        fill="url(#heirsSilverRim)" stroke="#243044" stroke-width="1.2"/>
-                  <!-- Facet shading -->
-                  <path d="M0 -52 L0 0 L11 -11 Z M52 0 L0 0 L11 11 Z M0 52 L0 0 L-11 11 Z M-52 0 L0 0 L-11 -11 Z"
-                        fill="#64748b" opacity="0.38"/>
-                  <!-- Luminous sapphire core gem -->
-                  <path d="M0 -13 L13 0 L0 13 L-13 0 Z" fill="#0d2e6e" stroke="#ffffff" stroke-width="2"/>
-                  <path d="M0 -7 L7 0 L0 7 L-7 0 Z" fill="#7db4ff"/>
-                  <circle cx="-2" cy="-2" r="2" fill="#ffffff" opacity="0.9"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="army-copy">
-              <span class="army-badge">1st &amp; 2nd Years</span>
-              <h3 class="army-name">The Heirs</h3>
-              <p class="army-colors">Sapphire &amp; Silver</p>
-              <p class="army-rally">&ldquo;Born of storm. Claim the crown.&rdquo;</p>
-              <span class="army-hint">Tap or hover to rally</span>
-            </div>
-          </div>
-        </button>
+        <div id="monument-wrap" class="monument-wrap" data-reveal>
+          <canvas id="monument-canvas" class="monument-canvas" aria-label="CodeCrown manifesto flowing around an interactive rotating 3D sculpture"></canvas>
+          <p id="monument-sr-copy" class="sr-only"></p>
+        </div>
       </div>
     </section>
 
-    <div class="story-beat story-beat--armies-to-road" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">Two banners rise, yet only the road through the castle decides the crown.</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
-
-    <section class="section quest-section" id="quest" aria-labelledby="quest-heading">
-      <div class="section-header">
-        <p class="section-kicker">The Four Arenas</p>
-        <h2 class="section-title" id="quest-heading">Trophy Road</h2>
-        <p class="section-desc">Ascend through four arenas toward the Throne Citadel. As you scroll, the road lights the way.</p>
+    <!-- 3. THE HOUSES — Full-Bleed Fluid Wave Rivalry -->
+    <section id="armies" class="band armies-band" aria-labelledby="armies-heading">
+      <div class="shell">
+        <div class="band-head" data-reveal>
+          <h2 id="armies-heading" class="section-title section-title--crimson">The Houses</h2>
+        </div>
       </div>
 
-      <div class="road-counter" aria-label="Trophy Road points">
-        <span id="road-points">100</span> / 100 points
-        <span class="counter-fill" aria-hidden="true"></span>
+      <div id="rivalry-stage" class="rivalry-stage" data-reveal>
+        <canvas id="fluid-split-canvas" class="fluid-split-canvas" aria-hidden="true"></canvas>
+        <div class="shell rivalry-overlay" aria-hidden="false">
+          <div class="rivalry-side rivalry-side--elders">
+            <span class="house-years">3RD &amp; 4TH YEARS</span>
+            <h3 class="house-name">The Elders</h3>
+            <p class="house-desc">Crimson &amp; Gold. Senior King and Senior Queen.</p>
+          </div>
+          <div class="rivalry-side rivalry-side--heirs">
+            <span class="house-years">1ST &amp; 2ND YEARS</span>
+            <h3 class="house-name">The Heirs</h3>
+            <p class="house-desc">Cobalt &amp; Cyan. Junior King and Junior Queen.</p>
+          </div>
+        </div>
       </div>
-      <div class="trophy-road" id="trophy-road">
-        <!-- Vertical track rail that fills with gold light on scroll -->
-        <div class="road-track" aria-hidden="true">
-          <div class="road-track-fill" id="road-track-fill"></div>
+
+      <div class="shell">
+        <p class="houses-callout" data-reveal>Houses are for spirit only — every player fights solo for the four crowns.</p>
+      </div>
+    </section>
+
+    <!-- 4. FOUR ARENAS — Bespoke Animated SVG Stage Posters + Trophy Road -->
+    <section id="quest" class="band arenas-band" aria-labelledby="arenas-heading">
+      <div class="shell">
+        <div class="band-head band-head--split" data-reveal>
+          <h2 id="arenas-heading" class="section-title section-title--cyan">Four Arenas</h2>
+          <span class="total-pts-badge">100 PTS</span>
         </div>
 
-        <ol class="road-arenas">
-          <!-- Arena I: The Outer Gate = Code Crunch -->
-          <li class="road-arena road-arena--left" data-arena="1">
-            <div class="road-node" aria-hidden="true"><span>I</span></div>
-            <article class="arena-card">
-              <div class="arena-scene" aria-hidden="true">
-                <div class="arena-art">
-                  <img src="assets/arena-1.webp" alt="" width="1184" height="756" loading="lazy" decoding="async">
-                  <span class="arena-torch" style="left:48.395%;top:60.979%"></span>
-                  <span class="arena-torch" style="left:52.956%;top:62.037%"></span>
-                  <span class="arena-torch" style="left:80.236%;top:59.392%"></span>
-                  <span class="arena-torch" style="left:84.206%;top:57.407%"></span>
+        <div id="trophy-road" class="trophy-road">
+          <div class="road-rail" aria-hidden="true">
+            <div id="road-track-fill" class="road-track-fill"></div>
+          </div>
+
+          <div class="road-list" data-reveal-group>
+            <!-- Arena 1 -->
+            <article class="road-arena arena-card--cyan" data-reveal>
+              <div class="road-node" aria-hidden="true"><span>10</span></div>
+              <div class="arena-card">
+                <div class="arena-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 180" class="stage-svg stage-svg--gate" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="180" fill="#07111B"/>
+                    <g stroke="#00E5FF" stroke-opacity="0.18" stroke-width="1">
+                      <line x1="0" y1="36" x2="300" y2="36"/><line x1="0" y1="72" x2="300" y2="72"/>
+                      <line x1="0" y1="108" x2="300" y2="108"/><line x1="0" y1="144" x2="300" y2="144"/>
+                      <line x1="60" y1="0" x2="60" y2="180"/><line x1="120" y1="0" x2="120" y2="180"/>
+                      <line x1="180" y1="0" x2="180" y2="180"/><line x1="240" y1="0" x2="240" y2="180"/>
+                    </g>
+                    <g class="svg-spin-slow" transform-origin="150 90">
+                      <polygon points="150,20 212,55 212,125 150,160 88,125 88,55" fill="none" stroke="#00E5FF" stroke-width="2.5"/>
+                      <polygon points="150,36 198,63 198,117 150,144 102,117 102,63" fill="#00E5FF" fill-opacity="0.08" stroke="#FFD028" stroke-width="2" stroke-dasharray="10 6"/>
+                    </g>
+                    <g class="svg-spin-rev" transform-origin="150 90">
+                      <circle cx="150" cy="90" r="34" fill="none" stroke="#FAF8F2" stroke-width="2" stroke-dasharray="6 9"/>
+                    </g>
+                    <polygon points="150,62 174,90 150,118 126,90" fill="#00E5FF" stroke="#06060C" stroke-width="2"/>
+                    <circle class="svg-pulse" cx="150" cy="90" r="8" fill="#FFD028"/>
+                    <g fill="#00E5FF">
+                      <rect x="24" y="26" width="14" height="14"/>
+                      <rect x="44" y="26" width="8" height="14" fill="#FFD028"/>
+                      <rect x="24" y="140" width="24" height="8" fill="#FAF8F2"/>
+                      <rect x="252" y="26" width="24" height="8"/>
+                      <rect x="262" y="138" width="14" height="14" fill="#FFD028"/>
+                    </g>
+                    <text x="24" y="100" fill="#00E5FF" font-family="Silkscreen, monospace" font-size="11">O(N)</text>
+                    <text x="228" y="100" fill="#FFD028" font-family="Silkscreen, monospace" font-size="11">MCQ</text>
+                  </svg>
                 </div>
-              </div>
-              <div class="arena-body">
-                <div class="arena-top-row">
-                  <span class="arena-roman">Arena I</span>
-                  <span class="arena-pts">10 pts</span>
+                <div class="arena-body">
+                  <div class="arena-top">
+                    <h3 class="arena-title">The Outer Gate</h3>
+                    <span class="arena-pts">10 pts</span>
+                  </div>
+                  <div class="arena-meta">
+                    <span class="arena-round">Code Crunch</span>
+                    <span class="arena-time">About 15 minutes</span>
+                  </div>
+                  <p class="arena-desc">Answer 10 MCQs on output prediction, loops, Big-O, stacks and queues.</p>
                 </div>
-                <h3 class="arena-name">The Outer Gate</h3>
-                <p class="arena-round">Code Crunch &middot; About 15 minutes</p>
-                <p class="arena-detail">Answer 10 MCQs on output prediction, loops, Big-O, stacks and queues.</p>
               </div>
             </article>
-          </li>
 
-          <!-- Arena II: The Training Grounds = Warm-Up Sprint -->
-          <li class="road-arena road-arena--right" data-arena="2">
-            <div class="road-node" aria-hidden="true"><span>II</span></div>
-            <article class="arena-card">
-              <div class="arena-scene" aria-hidden="true">
-                <div class="arena-art">
-                  <img src="assets/arena-2.webp" alt="" width="1184" height="756" loading="lazy" decoding="async">
-                  <span class="arena-clash" style="left:14.527%;top:68.783%"></span>
-                  <span class="arena-clash" style="left:32.348%;top:73.810%"></span>
+            <!-- Arena 2 -->
+            <article class="road-arena arena-card--gold" data-reveal>
+              <div class="road-node" aria-hidden="true"><span>25</span></div>
+              <div class="arena-card">
+                <div class="arena-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 180" class="stage-svg stage-svg--sprint" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="180" fill="#151003"/>
+                    <g class="svg-glide" stroke="#FFD028" stroke-opacity="0.24" stroke-width="6">
+                      <line x1="-20" y1="160" x2="110" y2="20"/>
+                      <line x1="30" y1="170" x2="160" y2="10"/>
+                      <line x1="180" y1="180" x2="310" y2="20"/>
+                      <line x1="230" y1="180" x2="340" y2="50"/>
+                    </g>
+                    <g class="svg-bars">
+                      <rect class="bar-a" x="34" y="64" width="44" height="72" fill="#2D6BFF" stroke="#06060C" stroke-width="3"/>
+                      <rect class="bar-b" x="92" y="42" width="44" height="94" fill="#FFD028" stroke="#06060C" stroke-width="3"/>
+                      <rect class="bar-c" x="150" y="76" width="44" height="60" fill="#FAF8F2" stroke="#06060C" stroke-width="3"/>
+                      <rect class="bar-d" x="208" y="28" width="58" height="108" fill="#00E5FF" stroke="#06060C" stroke-width="3"/>
+                    </g>
+                    <g font-family="Silkscreen, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#06060C">
+                      <text x="56" y="106">[0]</text>
+                      <text x="114" y="94">[1]</text>
+                      <text x="172" y="112">[2]</text>
+                      <text x="237" y="88">[N]</text>
+                    </g>
+                    <line x1="22" y1="148" x2="278" y2="148" stroke="#FFD028" stroke-width="4"/>
+                    <rect x="22" y="156" width="110" height="8" fill="#FFD028"/>
+                    <rect x="142" y="156" width="40" height="8" fill="#FF234B"/>
+                  </svg>
                 </div>
-              </div>
-              <div class="arena-body">
-                <div class="arena-top-row">
-                  <span class="arena-roman">Arena II</span>
-                  <span class="arena-pts">15 pts</span>
+                <div class="arena-body">
+                  <div class="arena-top">
+                    <h3 class="arena-title">The Training Grounds</h3>
+                    <span class="arena-pts">15 pts</span>
+                  </div>
+                  <div class="arena-meta">
+                    <span class="arena-round">Warm-Up Sprint</span>
+                    <span class="arena-time">About 15 minutes</span>
+                  </div>
+                  <p class="arena-desc">Solve one easy problem on arrays and strings.</p>
                 </div>
-                <h3 class="arena-name">The Training Grounds</h3>
-                <p class="arena-round">Warm-Up Sprint &middot; About 15 minutes</p>
-                <p class="arena-detail">Solve one easy problem on arrays and strings.</p>
               </div>
             </article>
-          </li>
 
-          <!-- Arena III: The Cursed Forge = Bug Hunt -->
-          <li class="road-arena road-arena--left" data-arena="3">
-            <div class="road-node" aria-hidden="true"><span>III</span></div>
-            <article class="arena-card">
-              <div class="arena-scene" aria-hidden="true">
-                <div class="arena-art">
-                  <img src="assets/arena-3.webp" alt="" width="1184" height="756" loading="lazy" decoding="async">
-                  <span class="arena-forge" style="left:85.811%;top:54.497%"></span>
-                  <span class="arena-sparks" style="left:38.345%;top:61.905%"></span>
+            <!-- Arena 3 -->
+            <article class="road-arena arena-card--crimson" data-reveal>
+              <div class="road-node" aria-hidden="true"><span>45</span></div>
+              <div class="arena-card">
+                <div class="arena-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 180" class="stage-svg stage-svg--forge" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="180" fill="#18050B"/>
+                    <g stroke="#FF234B" stroke-opacity="0.2" stroke-width="2">
+                      <line x1="0" y1="90" x2="300" y2="90"/>
+                      <line x1="150" y1="0" x2="150" y2="180"/>
+                    </g>
+                    <g class="svg-spin-slow" transform-origin="150 90">
+                      <circle cx="150" cy="90" r="62" fill="none" stroke="#FF234B" stroke-width="3" stroke-dasharray="18 10 6 10"/>
+                    </g>
+                    <g class="svg-spin-rev" transform-origin="150 90">
+                      <circle cx="150" cy="90" r="44" fill="none" stroke="#FFD028" stroke-width="2" stroke-dasharray="8 8"/>
+                    </g>
+                    <text x="48" y="114" fill="#FAF8F2" font-family="Bungee, sans-serif" font-size="68">{</text>
+                    <text x="218" y="114" fill="#FAF8F2" font-family="Bungee, sans-serif" font-size="68">}</text>
+                    <!-- Geometric bug core -->
+                    <g class="svg-pulse" transform-origin="150 90">
+                      <polygon points="150,58 172,76 168,110 150,122 132,110 128,76" fill="#FF234B" stroke="#FFD028" stroke-width="2.5"/>
+                      <line x1="150" y1="58" x2="150" y2="122" stroke="#06060C" stroke-width="2.5"/>
+                      <circle cx="141" cy="80" r="3" fill="#FFD028"/>
+                      <circle cx="159" cy="80" r="3" fill="#FFD028"/>
+                    </g>
+                    <g stroke="#FF234B" stroke-width="3" stroke-linecap="square">
+                      <line x1="108" y1="68" x2="128" y2="78"/>
+                      <line x1="104" y1="92" x2="126" y2="92"/>
+                      <line x1="108" y1="114" x2="128" y2="104"/>
+                      <line x1="192" y1="68" x2="172" y2="78"/>
+                      <line x1="196" y1="92" x2="174" y2="92"/>
+                      <line x1="192" y1="114" x2="172" y2="104"/>
+                    </g>
+                    <rect x="18" y="18" width="24" height="6" fill="#FF234B"/>
+                    <rect x="258" y="156" width="24" height="6" fill="#FFD028"/>
+                  </svg>
                 </div>
-              </div>
-              <div class="arena-body">
-                <div class="arena-top-row">
-                  <span class="arena-roman">Arena III</span>
-                  <span class="arena-pts">20 pts</span>
+                <div class="arena-body">
+                  <div class="arena-top">
+                    <h3 class="arena-title">The Cursed Forge</h3>
+                    <span class="arena-pts">20 pts</span>
+                  </div>
+                  <div class="arena-meta">
+                    <span class="arena-round">Bug Hunt</span>
+                    <span class="arena-time">About 20 minutes</span>
+                  </div>
+                  <p class="arena-desc">Find and fix the defects in one debugging problem.</p>
                 </div>
-                <h3 class="arena-name">The Cursed Forge</h3>
-                <p class="arena-round">Bug Hunt &middot; About 20 minutes</p>
-                <p class="arena-detail">Find and fix the defects in one debugging problem.</p>
               </div>
             </article>
-          </li>
 
-          <!-- Arena IV: The Throne Citadel = The Grand Decider -->
-          <li class="road-arena road-arena--right road-arena--citadel" data-arena="4">
-            <div class="road-node road-node--crown" aria-hidden="true"><span>IV</span></div>
-            <article class="arena-card arena-card--citadel">
-              <div class="arena-scene" aria-hidden="true">
-                <div class="arena-art">
-                  <img src="assets/arena-4.webp" alt="" width="1184" height="756" loading="lazy" decoding="async">
-                  <span class="arena-rays" style="left:14.189%;top:39.815%"></span>
+            <!-- Arena 4 -->
+            <article class="road-arena arena-card--boss" data-reveal>
+              <div class="road-node road-node--boss" aria-hidden="true"><span>100</span></div>
+              <div class="arena-card">
+                <div class="arena-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 180" class="stage-svg stage-svg--citadel" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="180" fill="#0B0A1B"/>
+                    <polygon points="150,8 282,172 18,172" fill="#FFD028" fill-opacity="0.06" stroke="#FFD028" stroke-opacity="0.28" stroke-width="2"/>
+                    <!-- Twin DSA monoliths -->
+                    <polygon points="36,158 36,64 68,48 92,64 92,158" fill="#15172A" stroke="#00E5FF" stroke-width="2.5"/>
+                    <polygon points="208,158 208,64 232,48 264,64 264,158" fill="#15172A" stroke="#FF234B" stroke-width="2.5"/>
+                    <g stroke="#00E5FF" stroke-width="2">
+                      <line x1="64" y1="80" x2="64" y2="140"/>
+                      <line x1="48" y1="98" x2="80" y2="98"/>
+                      <circle cx="64" cy="80" r="5" fill="#00E5FF"/>
+                      <circle cx="48" cy="120" r="4" fill="#FFD028"/>
+                    </g>
+                    <g stroke="#FF234B" stroke-width="2">
+                      <line x1="236" y1="80" x2="236" y2="140"/>
+                      <line x1="220" y1="112" x2="252" y2="94"/>
+                      <circle cx="236" cy="80" r="5" fill="#FF234B"/>
+                      <circle cx="250" cy="126" r="4" fill="#FFD028"/>
+                    </g>
+                    <!-- Center floating crown prism -->
+                    <g class="svg-float">
+                      <polygon points="104,116 96,62 128,84 150,38 172,84 204,62 196,116" fill="#FFD028" stroke="#06060C" stroke-width="3"/>
+                      <polygon points="104,116 150,38 172,84 196,116" fill="#FAF8F2" fill-opacity="0.2"/>
+                      <rect x="104" y="122" width="92" height="12" fill="#00E5FF" stroke="#06060C" stroke-width="2.5"/>
+                      <circle class="svg-pulse" cx="150" cy="34" r="7" fill="#00E5FF"/>
+                      <circle cx="96" cy="58" r="5" fill="#FF234B"/>
+                      <circle cx="204" cy="58" r="5" fill="#FF234B"/>
+                    </g>
+                    <rect x="20" y="158" width="260" height="8" fill="#FFD028"/>
+                  </svg>
                 </div>
-              </div>
-              <div class="arena-body">
-                <div class="arena-top-row">
-                  <span class="arena-roman">Arena IV</span>
-                  <span class="arena-pts">55 pts (25 + 30)</span>
+                <div class="arena-body">
+                  <div class="arena-top">
+                    <h3 class="arena-title">The Throne Citadel</h3>
+                    <span class="arena-pts arena-pts--boss">55 pts <small>(25 + 30)</small></span>
+                  </div>
+                  <div class="arena-meta">
+                    <span class="arena-round">The Grand Decider</span>
+                    <span class="arena-time">About 50 minutes</span>
+                  </div>
+                  <p class="arena-desc">Solve two problems on data structures and algorithms.</p>
                 </div>
-                <h3 class="arena-name">The Throne Citadel</h3>
-                <p class="arena-round">The Grand Decider &middot; About 50 minutes</p>
-                <p class="arena-detail">Solve two problems on data structures and algorithms.</p>
               </div>
             </article>
-          </li>
-        </ol>
+          </div>
 
-        <div class="road-summit">
-          <p class="road-summit-text"><strong>100 Points Total</strong> &mdash; 10 + 15 + 20 + 55</p>
+          <div class="road-summit" data-reveal>
+            <span>100 Points Total — 10 + 15 + 20 + 55</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <div class="story-beat story-beat--road-to-chests" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">Between every gate, a trial awaits — win it to earn your next key.</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
+    <!-- 5. TRIALS — Click-to-Punch Arcade Tickets + The Oracle -->
+    <section id="chests" class="band trials-band" aria-labelledby="trials-heading">
+      <div class="shell">
+        <div class="band-head" data-reveal>
+          <h2 id="trials-heading" class="section-title section-title--gold">Trials</h2>
+          <p class="trials-loop">Finish a round, win a game, get your punch, collect the password.</p>
+        </div>
 
-    <section class="section chests-section" id="chests" aria-labelledby="chests-heading">
-      <div class="section-header">
-        <p class="section-kicker">Trials of Valor</p>
-        <h2 class="section-title" id="chests-heading">Chests</h2>
-        <p class="section-desc">Tap any chest to lift its lid, reveal the game, how to win, and its unique punch shape.</p>
-      </div>
-
-      <!-- Single concise rule banner shown ONCE -->
-      <p class="chests-loop-banner">Finish a round, win a game, get your punch, collect the password</p>
-
-      <!-- Four Original Interactive Treasure Chests -->
-      <svg class="realm-defs" width="0" height="0" aria-hidden="true">
-        <defs>
-          <linearGradient id="coffer-gold" x2=".2" y2="1">
-            <stop stop-color="#fff4b7"/><stop offset=".18" stop-color="#ae5c19"/><stop offset=".37" stop-color="#ffc95f"/><stop offset=".6" stop-color="#fff0a8"/><stop offset=".78" stop-color="#ae591a"/><stop offset="1" stop-color="#63320f"/>
-          </linearGradient>
-          <linearGradient id="coffer-lustre" x2="0" y2="1">
-            <stop stop-color="#020415" stop-opacity=".83"/><stop offset=".3" stop-color="#fff4cf" stop-opacity=".36"/>
-            <stop offset=".48" stop-color="#fffae8" stop-opacity=".06"/><stop offset="1" stop-color="#0c0316" stop-opacity=".8"/>
-          </linearGradient>
-          <linearGradient id="coffer-beam" x2="0" y2="1">
-            <stop stop-color="#ffb729" stop-opacity="0"/><stop offset=".85" stop-color="#ffe995" stop-opacity=".75"/><stop offset="1" stop-color="#fffbea"/>
-          </linearGradient>
-          <linearGradient id="coffer-shine">
-            <stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff6c2" stop-opacity=".74"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-          </linearGradient>
-          <path id="coffer-dome" d="M16 82V63Q16 35 50 35H150Q184 35 184 63V82Z"/>
-          <clipPath id="coffer-mask"><use href="#coffer-dome"/></clipPath>
-          <g id="coffer-studs" fill="url(#coffer-gold)" stroke="#532605" stroke-width=".8">
-            <circle cx="32" r="2.6"/><circle cx="59" r="2.6"/><circle cx="141" r="2.6"/><circle cx="168" r="2.6"/>
-          </g>
-          <g id="coffer-cover">
-            <use href="#coffer-dome" fill="currentColor" stroke="#150e1e" stroke-width="5"/>
-            <use href="#coffer-dome" fill="url(#coffer-lustre)" stroke="url(#coffer-gold)" stroke-width="3"/>
-            <path stroke="#160d22" opacity=".6" d="M21 50H179M17 61H183M16 72H184"/>
-            <path stroke="#fff8b8" opacity=".38" d="M22 51H178M17 62H183M16 73H184"/>
-            <path fill="url(#coffer-gold)" stroke="#633510" d="M24 81V61Q24 43 40 36H51Q36 45 36 61V81ZM53 81V58Q53 41 64 35H76Q65 42 65 58V81ZM176 81V61Q176 43 160 36H149Q164 45 164 61V81ZM147 81V58Q147 41 136 35H124Q135 42 135 58V81Z"/>
-            <path d="M14 74H186V83H14Z" fill="url(#coffer-gold)" stroke="#4c250e"/>
-            <use href="#coffer-studs" y="65"/><use href="#coffer-studs" y="78"/>
-          </g>
-          <g id="coffer-base">
-            <path fill="#311b19" stroke="#925224" stroke-width="3" d="M24 130H48V148H26ZM152 130H176L174 148H152Z"/>
-            <path fill="currentColor" d="M18 86H182L176 140H24Z"/>
-            <path fill="url(#coffer-lustre)" d="M18 86H182L176 140H24Z"/>
-            <path d="M22 107H178M24 122H176" stroke="#0e0817" stroke-width="2"/>
-            <path d="M22 109H178M24 124H176" stroke="#fff6ce" opacity=".22"/>
-            <path fill="url(#coffer-gold)" stroke="#542805" d="M18 88H37L39 127 49 139H23ZM53 88H65V139H53ZM147 88H135V139H147ZM182 88H163L161 127 151 139H177Z"/>
-            <path d="M18 85H182V95H18ZM21 132H179V141H21Z" fill="url(#coffer-gold)" stroke="#5a3016"/>
-            <use href="#coffer-studs" y="101"/><use href="#coffer-studs" y="125"/>
-            <path d="M100 70L124 85 118 111 100 126 82 111 76 85Z" fill="url(#coffer-gold)" stroke="#4d260d" stroke-width="2"/>
-            <path d="M100 77L116 88 112 107 100 117 88 107 84 88Z" fill="#291928" stroke="#fff49e"/>
-            <path d="M100 80L113 89 109 105 100 113 91 105 87 89Z" fill="currentColor"/>
-            <path d="M100 80L113 89H87Z" fill="#fff" opacity=".64"/>
-            <path fill="#100b15" d="M97 98A5 5 0 1 1 103 98L105 106H95Z"/>
-          </g>
-        </defs>
-      </svg>
-      <div class="chests-grid">
-        <!-- Chest 1: The Jester's Riddle (Star) -->
-        <article class="chest-item" data-chest="1">
-          <button type="button" class="chest-trigger" id="chest-btn-1" aria-expanded="false" aria-controls="chest-reveal-1">
-            <span class="chest-glow" aria-hidden="true"></span>
-            <svg class="chest-svg" viewBox="0 0 200 158" aria-hidden="true" focusable="false">
-              <ellipse cx="100" cy="144" rx="91" ry="9" fill="#030512" opacity=".68"/>
-              <path d="M18 86L30 60H170L182 86Z" fill="#2c1015" stroke="url(#coffer-gold)" stroke-width="4"/>
-              <path fill="url(#coffer-gold)" stroke="#381b11" d="M31 42H41V65H31ZM159 42H169V65H159Z"/>
-              <g class="chest-lid">
-                <use href="#coffer-cover"/>
-                <path d="M76 67L82 55 96 56 100 42 104 56 118 55 124 67 111 64 100 70 89 64Z" fill="none" stroke="#ffe094" stroke-width="1.8" stroke-linejoin="round"/>
-                <g clip-path="url(#coffer-mask)">
-                  <path class="chest-sheen" fill="url(#coffer-shine)" d="M-52 32H-15L-36 84H-73Z"/>
-                </g>
-                <path class="chest-lining" fill="#371223" stroke="url(#coffer-gold)" stroke-width="3" d="M21 79V62Q21 40 51 40H149Q179 40 179 62V79Z"/>
-              </g>
-              <g class="chest-light">
-                <path fill="url(#coffer-beam)" d="M40 88L1 11 75 81 50 0 97 78 115 0 120 82 178 6 155 78 198 35 164 88Z"/>
-                <ellipse cx="100" cy="83" rx="77" ry="7" fill="#ffed94"/>
-                <path fill="#fff3bc" d="M42 48L45 55 52 58 45 60 42 67 40 60 33 58 40 55ZM148 29L150 36 157 38 150 40 148 47 146 40 139 38 146 36Z"/>
-              </g>
-              <use href="#coffer-base"/>
-            </svg>
-            <span class="chest-label">Chest I</span>
-            <span class="chest-cue">Tap to open</span>
-          </button>
-          <div class="chest-reveal" id="chest-reveal-1" role="region" aria-labelledby="chest-btn-1" hidden>
-            <div class="chest-punch-badge" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="38" height="38" focusable="false">
-                <path d="M24 5 L29.6 16.9 L42.8 18.6 L33.1 27.6 L35.6 40.6 L24 34.2 L12.4 40.6 L14.9 27.6 L5.2 18.6 L18.4 16.9 Z"
-                      fill="rgba(232,185,73,0.24)" stroke="#e8b949" stroke-width="2.2" stroke-linejoin="round"/>
+        <div class="trials-grid" data-reveal-group>
+          <button type="button" id="trial-btn-1" class="ticket-card" aria-pressed="false" data-reveal>
+            <span class="ticket-stamp" aria-hidden="true">PUNCHED</span>
+            <span class="ticket-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52">
+                <polygon points="32,6 39,24 58,25 43,38 48,57 32,46 16,57 21,38 6,25 25,24" fill="currentColor" stroke="#06060C" stroke-width="2.5"/>
               </svg>
-            </div>
-            <h3 class="chest-game-title">The Jester&rsquo;s Riddle</h3>
-            <p class="chest-how">Say the colour, not the word.</p>
-            <span class="chest-punch-tag">Punch shape: Star</span>
-          </div>
-        </article>
-
-        <!-- Chest 2: The Knight's Path (Shield) -->
-        <article class="chest-item" data-chest="2">
-          <button type="button" class="chest-trigger" id="chest-btn-2" aria-expanded="false" aria-controls="chest-reveal-2">
-            <span class="chest-glow" aria-hidden="true"></span>
-            <svg class="chest-svg" viewBox="0 0 200 158" aria-hidden="true" focusable="false">
-              <ellipse cx="100" cy="144" rx="91" ry="9" fill="#030512" opacity=".68"/>
-              <path d="M18 86L30 60H170L182 86Z" fill="#2c1015" stroke="url(#coffer-gold)" stroke-width="4"/>
-              <path fill="url(#coffer-gold)" stroke="#381b11" d="M31 42H41V65H31ZM159 42H169V65H159Z"/>
-              <g class="chest-lid">
-                <use href="#coffer-cover"/>
-                <path d="M81 47Q100 55 119 47L116 60 100 69 84 60ZM100 52V68" fill="none" stroke="#ffe094" stroke-width="1.8" stroke-linejoin="round"/>
-                <g clip-path="url(#coffer-mask)">
-                  <path class="chest-sheen" fill="url(#coffer-shine)" d="M-52 32H-15L-36 84H-73Z"/>
-                </g>
-                <path class="chest-lining" fill="#371223" stroke="url(#coffer-gold)" stroke-width="3" d="M21 79V62Q21 40 51 40H149Q179 40 179 62V79Z"/>
-              </g>
-              <g class="chest-light">
-                <path fill="url(#coffer-beam)" d="M40 88L1 11 75 81 50 0 97 78 115 0 120 82 178 6 155 78 198 35 164 88Z"/>
-                <ellipse cx="100" cy="83" rx="77" ry="7" fill="#ffed94"/>
-                <path fill="#fff3bc" d="M42 48L45 55 52 58 45 60 42 67 40 60 33 58 40 55ZM148 29L150 36 157 38 150 40 148 47 146 40 139 38 146 36Z"/>
-              </g>
-              <use href="#coffer-base"/>
-            </svg>
-            <span class="chest-label">Chest II</span>
-            <span class="chest-cue">Tap to open</span>
+            </span>
+            <span class="ticket-title">The Jester’s Riddle</span>
+            <span class="ticket-rule">Say the colour, not the word.</span>
+            <span class="ticket-punch">Star</span>
           </button>
-          <div class="chest-reveal" id="chest-reveal-2" role="region" aria-labelledby="chest-btn-2" hidden>
-            <div class="chest-punch-badge" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="38" height="38" focusable="false">
-                <path d="M24 5 L40 11 V23 C40 33.5 33 40.5 24 44 C15 40.5 8 33.5 8 23 V11 Z"
-                      fill="rgba(59,123,224,0.24)" stroke="#7db4ff" stroke-width="2.2" stroke-linejoin="round"/>
-                <path d="M24 14 V34 M16 23 H32" stroke="#f3e6c4" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
-              </svg>
-            </div>
-            <h3 class="chest-game-title">The Knight&rsquo;s Path</h3>
-            <p class="chest-how">Hop the course without touching a line.</p>
-            <span class="chest-punch-tag">Punch shape: Shield</span>
-          </div>
-        </article>
 
-        <!-- Chest 3: The Royal Roar (Lion) -->
-        <article class="chest-item" data-chest="3">
-          <button type="button" class="chest-trigger" id="chest-btn-3" aria-expanded="false" aria-controls="chest-reveal-3">
-            <span class="chest-glow" aria-hidden="true"></span>
-            <svg class="chest-svg" viewBox="0 0 200 158" aria-hidden="true" focusable="false">
-              <ellipse cx="100" cy="144" rx="91" ry="9" fill="#030512" opacity=".68"/>
-              <path d="M18 86L30 60H170L182 86Z" fill="#2c1015" stroke="url(#coffer-gold)" stroke-width="4"/>
-              <path fill="url(#coffer-gold)" stroke="#381b11" d="M31 42H41V65H31ZM159 42H169V65H159Z"/>
-              <g class="chest-lid">
-                <use href="#coffer-cover"/>
-                <path d="M74 48L85 52 92 46 100 51 108 46 115 52 126 48 118 61 106 63 100 69 94 63 82 61ZM85 52L95 58M115 52L105 58" fill="none" stroke="#ffe094" stroke-width="1.8" stroke-linejoin="round"/>
-                <g clip-path="url(#coffer-mask)">
-                  <path class="chest-sheen" fill="url(#coffer-shine)" d="M-52 32H-15L-36 84H-73Z"/>
-                </g>
-                <path class="chest-lining" fill="#371223" stroke="url(#coffer-gold)" stroke-width="3" d="M21 79V62Q21 40 51 40H149Q179 40 179 62V79Z"/>
-              </g>
-              <g class="chest-light">
-                <path fill="url(#coffer-beam)" d="M40 88L1 11 75 81 50 0 97 78 115 0 120 82 178 6 155 78 198 35 164 88Z"/>
-                <ellipse cx="100" cy="83" rx="77" ry="7" fill="#ffed94"/>
-                <path fill="#fff3bc" d="M42 48L45 55 52 58 45 60 42 67 40 60 33 58 40 55ZM148 29L150 36 157 38 150 40 148 47 146 40 139 38 146 36Z"/>
-              </g>
-              <use href="#coffer-base"/>
-            </svg>
-            <span class="chest-label">Chest III</span>
-            <span class="chest-cue">Tap to open</span>
-          </button>
-          <div class="chest-reveal" id="chest-reveal-3" role="region" aria-labelledby="chest-btn-3" hidden>
-            <div class="chest-punch-badge" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="38" height="38" focusable="false">
-                <path d="M24 6 L30 9 L36 8 L38 14 L42 19 L39 25 L40 31 L34 35 L30 41 L24 39 L18 41 L14 35 L8 31 L9 25 L6 19 L10 14 L12 8 L18 9 Z"
-                      fill="rgba(168,29,47,0.34)" stroke="#e8b949" stroke-width="2" stroke-linejoin="round"/>
-                <circle cx="24" cy="24" r="9.5" fill="#111842" stroke="#fae4a6" stroke-width="1.6"/>
-                <circle cx="20.5" cy="21.5" r="1.5" fill="#fae4a6"/>
-                <circle cx="27.5" cy="21.5" r="1.5" fill="#fae4a6"/>
-                <path d="M22 26 L24 28 L26 26 Z" fill="#e8b949"/>
-                <path d="M20 30 Q24 32.5 28 30" fill="none" stroke="#fae4a6" stroke-width="1.5" stroke-linecap="round"/>
+          <button type="button" id="trial-btn-2" class="ticket-card" aria-pressed="false" data-reveal>
+            <span class="ticket-stamp" aria-hidden="true">PUNCHED</span>
+            <span class="ticket-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52">
+                <path d="M32 6 L54 14 V31 C54 45 43 54 32 59 C21 54 10 45 10 31 V14 Z" fill="currentColor" stroke="#06060C" stroke-width="2.5"/>
+                <path d="M32 16 V48 M19 29 H45" stroke="#06060C" stroke-width="4"/>
               </svg>
-            </div>
-            <h3 class="chest-game-title">The Royal Roar</h3>
-            <p class="chest-how">A senior and a junior face off with their best royal roar.</p>
-            <span class="chest-punch-tag">Punch shape: Lion</span>
-          </div>
-        </article>
+            </span>
+            <span class="ticket-title">The Knight’s Path</span>
+            <span class="ticket-rule">Hop the course without touching a line.</span>
+            <span class="ticket-punch">Shield</span>
+          </button>
 
-        <!-- Chest 4: Crown the King (Crown) -->
-        <article class="chest-item" data-chest="4">
-          <button type="button" class="chest-trigger" id="chest-btn-4" aria-expanded="false" aria-controls="chest-reveal-4">
-            <span class="chest-glow" aria-hidden="true"></span>
-            <svg class="chest-svg" viewBox="0 0 200 158" aria-hidden="true" focusable="false">
-              <ellipse cx="100" cy="144" rx="91" ry="9" fill="#030512" opacity=".68"/>
-              <path d="M18 86L30 60H170L182 86Z" fill="#2c1015" stroke="url(#coffer-gold)" stroke-width="4"/>
-              <path fill="url(#coffer-gold)" stroke="#381b11" d="M31 42H41V65H31ZM159 42H169V65H159Z"/>
-              <g class="chest-lid">
-                <use href="#coffer-cover"/>
-                <path d="M79 47L90 57 100 44 110 57 121 47 116 65H84ZM86 60H114" fill="none" stroke="#ffe094" stroke-width="1.8" stroke-linejoin="round"/>
-                <g clip-path="url(#coffer-mask)">
-                  <path class="chest-sheen" fill="url(#coffer-shine)" d="M-52 32H-15L-36 84H-73Z"/>
-                </g>
-                <path class="chest-lining" fill="#371223" stroke="url(#coffer-gold)" stroke-width="3" d="M21 79V62Q21 40 51 40H149Q179 40 179 62V79Z"/>
-              </g>
-              <g class="chest-light">
-                <path fill="url(#coffer-beam)" d="M40 88L1 11 75 81 50 0 97 78 115 0 120 82 178 6 155 78 198 35 164 88Z"/>
-                <ellipse cx="100" cy="83" rx="77" ry="7" fill="#ffed94"/>
-                <path fill="#fff3bc" d="M42 48L45 55 52 58 45 60 42 67 40 60 33 58 40 55ZM148 29L150 36 157 38 150 40 148 47 146 40 139 38 146 36Z"/>
-              </g>
-              <use href="#coffer-base"/>
-            </svg>
-            <span class="chest-label">Chest IV</span>
-            <span class="chest-cue">Tap to open</span>
-          </button>
-          <div class="chest-reveal" id="chest-reveal-4" role="region" aria-labelledby="chest-btn-4" hidden>
-            <div class="chest-punch-badge" aria-hidden="true">
-              <svg viewBox="0 0 48 48" width="38" height="38" focusable="false">
-                <path d="M7 33 L5 14 L16 23 L24 9 L32 23 L43 14 L41 33 Z"
-                      fill="rgba(232,185,73,0.24)" stroke="#e8b949" stroke-width="2.2" stroke-linejoin="round"/>
-                <rect x="7" y="33" width="34" height="6" rx="2" fill="#e8b949"/>
-                <circle cx="24" cy="26" r="2.2" fill="#17b4e3"/>
+          <button type="button" id="trial-btn-3" class="ticket-card" aria-pressed="false" data-reveal>
+            <span class="ticket-stamp" aria-hidden="true">PUNCHED</span>
+            <span class="ticket-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52">
+                <polygon points="32,6 44,12 56,22 52,38 44,54 32,59 20,54 12,38 8,22 20,12" fill="currentColor" stroke="#06060C" stroke-width="2.5"/>
+                <polygon points="22,24 42,24 38,44 32,48 26,44" fill="#06060C"/>
+                <circle cx="27" cy="31" r="2.5" fill="#FFD028"/>
+                <circle cx="37" cy="31" r="2.5" fill="#FFD028"/>
               </svg>
-            </div>
-            <h3 class="chest-game-title">Crown the King</h3>
-            <p class="chest-how">Land 1 ring in 3 tries.</p>
-            <span class="chest-punch-tag">Punch shape: Crown</span>
+            </span>
+            <span class="ticket-title">The Royal Roar</span>
+            <span class="ticket-rule">A senior and a junior face off with their best royal roar.</span>
+            <span class="ticket-punch">Lion</span>
+          </button>
+
+          <button type="button" id="trial-btn-4" class="ticket-card" aria-pressed="false" data-reveal>
+            <span class="ticket-stamp" aria-hidden="true">PUNCHED</span>
+            <span class="ticket-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52">
+                <polygon points="8,48 4,18 20,30 32,10 44,30 60,18 56,48" fill="currentColor" stroke="#06060C" stroke-width="2.5"/>
+                <rect x="8" y="51" width="48" height="7" fill="currentColor" stroke="#06060C" stroke-width="2.5"/>
+              </svg>
+            </span>
+            <span class="ticket-title">Crown the King</span>
+            <span class="ticket-rule">Land 1 ring in 3 tries.</span>
+            <span class="ticket-punch">Crown</span>
+          </button>
+        </div>
+
+        <article class="oracle-bar" data-reveal>
+          <div class="oracle-icon" aria-hidden="true">
+            <svg viewBox="0 0 72 56" width="64" height="50">
+              <polygon points="36,4 68,50 4,50" fill="none" stroke="#06060C" stroke-width="4"/>
+              <ellipse cx="36" cy="33" rx="14" ry="8" fill="#06060C"/>
+              <circle cx="36" cy="33" r="4.5" fill="#00E5FF"/>
+            </svg>
           </div>
+          <div class="oracle-copy">
+            <h3>The Oracle</h3>
+            <p>2 minutes of AI help, once per participant, any time. It is not a game punch.</p>
+          </div>
+          <span class="oracle-stamp">Not a game punch</span>
         </article>
       </div>
-
-      <!-- Separate Oracle Crystal Orb (NOT a game punch) -->
-      <aside class="oracle-orb-panel" aria-labelledby="oracle-heading">
-        <div class="oracle-orb-wrap" aria-hidden="true">
-          <div class="oracle-orb-halo"></div>
-          <svg class="oracle-orb-svg" viewBox="0 0 110 124" width="134" height="151" focusable="false">
-            <defs>
-              <radialGradient id="orbGlass" cx="35%" cy="30%" r="68%">
-                <stop offset="0%" stop-color="#e3faff"/>
-                <stop offset="28%" stop-color="#53d2f7"/>
-                <stop offset="68%" stop-color="#0f5d8f"/>
-                <stop offset="100%" stop-color="#081a38"/>
-              </radialGradient>
-              <linearGradient id="orbBrass" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff0bd"/>
-                <stop offset="50%" stop-color="#e8b949"/>
-                <stop offset="100%" stop-color="#7c5310"/>
-              </linearGradient>
-            </defs>
-            <!-- Outer mystical glow ring -->
-            <circle cx="55" cy="48" r="40" fill="none" stroke="#6ad7f7" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
-            <!-- Crystal sphere -->
-            <circle cx="55" cy="48" r="32" fill="url(#orbGlass)" stroke="#a8eaff" stroke-width="1.5"/>
-            <g class="oracle-current" fill="#bbfaff">
-              <path d="M26 48C29 13 81 8 83 48C76 22 38 25 26 48ZM84 48C81 83 29 88 27 48C34 74 72 71 84 48Z" opacity=".75"/>
-              <path d="M33 43Q49 21 74 41Q52 30 33 43ZM77 53Q61 75 36 55Q58 66 77 53Z" fill="#e9cdff"/>
-              <circle cx="30" cy="42" r="2"/><circle cx="76" cy="61" r="1.5"/>
-            </g>
-            <path d="M39 48 Q55 34 71 48 Q55 62 39 48 Z" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.72"/>
-            <circle cx="55" cy="48" r="5.5" fill="#fae4a6"/>
-            <!-- Specular crescent reflection -->
-            <path d="M36 33 C41 25 50 22 58 24 C49 27 42 32 39 40 Z" fill="#ffffff" opacity="0.65"/>
-            <!-- Carved brass pedestal -->
-            <path d="M36 78 C42 84 68 84 74 78 L80 94 H30 Z" fill="url(#orbBrass)" stroke="#4c3208" stroke-width="1.4"/>
-            <rect x="24" y="94" width="62" height="9" rx="3.5" fill="url(#orbBrass)" stroke="#4c3208" stroke-width="1.4"/>
-          </svg>
-        </div>
-        <div class="oracle-orb-copy">
-          <div class="oracle-head">
-            <h3 class="oracle-title" id="oracle-heading">The Oracle</h3>
-            <span class="oracle-badge">Not a game punch</span>
-          </div>
-          <p class="oracle-text">2 minutes of AI help, once per participant, any time. It is not a game punch.</p>
-        </div>
-      </aside>
     </section>
 
-    <div class="story-beat story-beat--chests-to-laws" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">Before crossing the stone bridge, every challenger reads the royal oath.</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
-
-    <section class="section decree-section" id="decree" aria-labelledby="decree-heading">
-      <div class="section-header">
-        <p class="section-kicker">Royal Proclamations</p>
-        <h2 class="section-title" id="decree-heading">Laws</h2>
-        <p class="section-desc">Read the laws etched in stone before crossing the bridge.</p>
-      </div>
-
-      <div class="tablets-shell" id="law-tablets">
-        <nav class="tablet-links" aria-label="Jump to a law tablet">
-          <a href="#law-panel-games">Games</a>
-          <a href="#law-panel-laptop">Laptop</a>
-          <a href="#law-panel-honour">Honour and Scoring</a>
-        </nav>
-
-        <!-- Tablet 1: The Games -->
-        <article class="stone-tablet" id="law-panel-games" tabindex="-1">
-          <span class="tablet-bolt tablet-bolt--tl" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--tr" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--bl" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--br" aria-hidden="true"></span>
-          <h3 class="tablet-title">The Games</h3>
-          <ul class="tablet-rules">
-            <li>One new game punch per round. All four games must be different.</li>
-            <li>Lose a game and you rejoin the same game&rsquo;s waiting line.</li>
-            <li>No password without a new, verified punch.</li>
-            <li>The Oracle may be used only once. It may explain errors, syntax or logic, never write the solution.</li>
-            <li>Contest timers keep running while you queue and play.</li>
-          </ul>
-        </article>
-
-        <!-- Tablet 2: Your Laptop -->
-        <article class="stone-tablet" id="law-panel-laptop" tabindex="-1">
-          <span class="tablet-bolt tablet-bolt--tl" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--tr" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--bl" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--br" aria-hidden="true"></span>
-          <h3 class="tablet-title">Your Laptop</h3>
-          <ul class="tablet-rules">
-            <li>Bring your own laptop. Keep it plugged in, or set sleep and screen-off to Never.</li>
-            <li>Before opening Safe Exam Browser, make sure your HackerRank account uses email and password, not Google or other single sign-on.</li>
-            <li>Leave Safe Exam Browser open and your laptop at its seat while at game stations.</li>
-            <li>Copy and paste is disabled.</li>
-          </ul>
-        </article>
-
-        <!-- Tablet 3: Honour and Scoring -->
-        <article class="stone-tablet" id="law-panel-honour" tabindex="-1">
-          <span class="tablet-bolt tablet-bolt--tl" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--tr" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--bl" aria-hidden="true"></span>
-          <span class="tablet-bolt tablet-bolt--br" aria-hidden="true"></span>
-          <h3 class="tablet-title">Honour and Scoring</h3>
-          <ul class="tablet-rules">
-            <li>Sharing passwords disqualifies both sides.</li>
-            <li>A lost task sheet goes straight to the password table. Volunteer decisions are final.</li>
-            <li>No other tabs, chat apps or AI tools except the Oracle. Breaking this, or trying to quit Safe Exam Browser, means disqualification.</li>
-            <li>Partial marks are awarded per passed test case. No negative marking.</li>
-            <li>Ties: lowest total submission time, then fewest penalties, then task sheet check.</li>
-          </ul>
-        </article>
-      </div>
-
-      <!-- Optional organiser announcements from config.js render here when added -->
-      <div id="decree-container" class="decree-announcements-slot" hidden></div>
-    </section>
-
-    <div class="story-beat story-beat--laws-to-enlist" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">The quill is inked. Inscribe your name before the gates close.</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
-
-    <section class="section join-section" id="join" aria-labelledby="join-heading">
-      <div class="section-header">
-        <p class="section-kicker">Enlistment</p>
-        <h2 class="section-title" id="join-heading">Enlist</h2>
-        <p class="section-desc">Choose your year to raise your army&rsquo;s recruitment banner and claim your place in the battle.</p>
-      </div>
-
-      <div class="recruit-banner" id="recruit-banner" data-army="neutral">
-        <div class="recruit-crossbar" aria-hidden="true">
-          <span class="recruit-finial"></span>
-          <span class="recruit-rod"></span>
-          <span class="recruit-finial"></span>
+    <!-- 6. THE LAWS — 14 Rules Verbatim (5 + 4 + 5) -->
+    <section id="decree" class="band laws-band" aria-labelledby="laws-heading">
+      <div class="shell">
+        <div class="band-head" data-reveal>
+          <h2 id="laws-heading" class="section-title section-title--white">The Laws</h2>
         </div>
 
-        <div class="recruit-cloth">
-          <div class="recruit-header">
-            <span class="join-status-pill" id="join-status-tag">Checking Status</span>
-            <h3 class="recruit-title" id="join-status-title">Recruitment Banner</h3>
-            <p class="recruit-sub" id="recruit-sub">Select your year to reveal your army colours</p>
-          </div>
+        <div id="decree-container" class="decree-container" hidden></div>
 
-          <dl class="join-scroll-meta recruit-meta">
-            <div class="join-meta-chip">
-              <dt>Event Date</dt>
-              <dd id="join-date">To be announced</dd>
+        <div class="laws-grid" data-reveal-group>
+          <article class="law-col law-col--gold" data-reveal>
+            <div class="law-col-banner">
+              <h3>The Games</h3>
             </div>
-            <div class="join-meta-chip">
-              <dt>Registration Deadline</dt>
-              <dd id="join-deadline">To be announced</dd>
+            <ol class="law-list">
+              <li>One new game punch per round. All four games must be different.</li>
+              <li>Lose a game and you rejoin the same game’s waiting line.</li>
+              <li>No password without a new, verified punch.</li>
+              <li>The Oracle may be used only once. It may explain errors, syntax or logic, never write the solution.</li>
+              <li>Contest timers keep running while you queue and play.</li>
+            </ol>
+          </article>
+
+          <article class="law-col law-col--cyan" data-reveal>
+            <div class="law-col-banner">
+              <h3>Your Laptop</h3>
             </div>
-          </dl>
+            <ol class="law-list">
+              <li>Bring your own laptop. Keep it plugged in, or set sleep and screen-off to Never.</li>
+              <li>Before opening Safe Exam Browser, make sure your HackerRank account uses email and password, not Google or other single sign-on.</li>
+              <li>Leave Safe Exam Browser open and your laptop at its seat while at game stations.</li>
+              <li>Copy and paste is disabled.</li>
+            </ol>
+          </article>
 
-          <!-- Notice shown when API URL is empty or registration is closed -->
-          <div class="join-unavailable-notice" id="join-unavailable-notice" hidden role="status">
-            <p id="join-status-text">Registration is currently closed.</p>
-          </div>
+          <article class="law-col law-col--crimson" data-reveal>
+            <div class="law-col-banner">
+              <h3>Honour and Scoring</h3>
+            </div>
+            <ol class="law-list">
+              <li>Sharing passwords disqualifies both sides.</li>
+              <li>A lost task sheet goes straight to the password table. Volunteer decisions are final.</li>
+              <li>No other tabs, chat apps or AI tools except the Oracle. Breaking this, or trying to quit Safe Exam Browser, means disqualification.</li>
+              <li>Partial marks are awarded per passed test case. No negative marking.</li>
+              <li>Ties: lowest total submission time, then fewest penalties, then task sheet check.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <form class="enlist-form recruit-form" id="enlist-form" novalidate>
-            <div class="form-field">
-              <label for="reg-name">Full Name</label>
-              <input id="reg-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Enter your full name">
+    <!-- 7. ENLIST — Reactive House Chamber (Code.gs doPost Contract) -->
+    <section id="join" class="band join-band" aria-labelledby="join-heading">
+      <div class="shell">
+        <div class="band-head band-head--split" data-reveal>
+          <h2 id="join-heading" class="section-title section-title--gold">Enlist</h2>
+          <span id="join-status-tag" class="status-tag">Checking status</span>
+        </div>
+
+        <div id="recruit-banner" class="recruit-banner" data-army="neutral" data-reveal>
+          <canvas id="victory-confetti-canvas" class="victory-confetti-canvas" aria-hidden="true"></canvas>
+          <aside class="recruit-crest">
+            <div class="crest-frame" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="96" height="96">
+                <polygon points="60,8 108,30 100,82 60,112 20,82 12,30" fill="none" stroke="currentColor" stroke-width="5"/>
+                <path d="M30 74 L26 42 L48 56 L60 32 L72 56 L94 42 L90 74 Z" fill="currentColor"/>
+                <rect x="30" y="80" width="60" height="8" fill="currentColor"/>
+              </svg>
+            </div>
+            <p id="recruit-sub" class="recruit-sub">Select your year to reveal your house colours</p>
+
+            <dl class="join-dates">
+              <div>
+                <dt>Date</dt>
+                <dd id="join-date">To be announced</dd>
+              </div>
+              <div>
+                <dt>Deadline</dt>
+                <dd id="join-deadline">To be announced</dd>
+              </div>
+            </dl>
+          </aside>
+
+          <div class="recruit-form-wrap">
+            <div id="join-unavailable-notice" class="notice-box" hidden>
+              <p id="join-status-text"></p>
             </div>
 
-            <div class="form-row-two">
+            <div id="army-preview" class="army-preview" hidden>
+              <strong id="army-preview-badge"></strong>
+              <span id="army-preview-note"></span>
+            </div>
+
+            <form id="enlist-form" class="enlist-form" novalidate>
               <div class="form-field">
-                <label for="reg-usn">USN</label>
-                <input id="reg-usn" name="usn" type="text" required minlength="5" maxlength="20" autocomplete="off" placeholder="e.g. 1RVU24CSE001">
+                <label for="reg-name">Full Name</label>
+                <input id="reg-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required placeholder="Your full name">
               </div>
 
               <div class="form-field">
-                <label for="reg-year">Year</label>
-                <select id="reg-year" name="year" required>
-                  <option value="">Select year</option>
-                  <option value="1">1st Year</option>
-                  <option value="2">2nd Year</option>
-                  <option value="3">3rd Year</option>
-                  <option value="4">4th Year</option>
-                </select>
+                <label for="reg-usn">USN</label>
+                <input id="reg-usn" name="usn" type="text" minlength="5" maxlength="20" required placeholder="e.g. 1RVU24CSE000">
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="reg-year">Year</label>
+                  <select id="reg-year" name="year" required>
+                    <option value="">Choose year</option>
+                    <option value="1">1st Year (The Heirs)</option>
+                    <option value="2">2nd Year (The Heirs)</option>
+                    <option value="3">3rd Year (The Elders)</option>
+                    <option value="4">4th Year (The Elders)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="reg-category">Crown Category</label>
+                  <select id="reg-category" name="category" required>
+                    <option value="">Choose crown</option>
+                    <option value="King">King</option>
+                    <option value="Queen">Queen</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="reg-hr">HackerRank ID</label>
+                <input id="reg-hr" name="hackerrank_id" type="text" minlength="1" maxlength="50" required placeholder="Your HackerRank username">
+              </div>
+
+              <div id="enlist-feedback" class="enlist-feedback" role="alert" hidden></div>
+
+              <button id="enlist-submit" class="btn btn-gold btn-block" type="submit">
+                <span id="enlist-submit-label">Seal My Enlistment</span>
+              </button>
+            </form>
+
+            <div id="enlist-victory" class="enlist-victory" data-stage="idle" tabindex="-1" hidden>
+              <!-- 4-Act Royal Envelope & Slow Peeling Wax Seal Cutscene -->
+              <div id="envelope-stage" class="envelope-stage" data-army="elders">
+                <div class="envelope-aura" aria-hidden="true"></div>
+                <div id="envelope-scene" class="envelope-scene">
+                  <div class="envelope-back" aria-hidden="true"></div>
+
+                  <div id="envelope-letter" class="envelope-letter" aria-hidden="true">
+                    <div class="envelope-letter-inner">
+                      <svg class="envelope-letter-crest" viewBox="0 0 64 48" width="42" height="32">
+                        <polygon points="8,36 4,12 20,24 32,6 44,24 60,12 56,36" fill="currentColor" stroke="#06060C" stroke-width="2.5" stroke-linejoin="round"/>
+                        <rect x="8" y="39" width="48" height="6" fill="currentColor" stroke="#06060C" stroke-width="2"/>
+                      </svg>
+                      <span id="envelope-letter-house" class="envelope-letter-house">THE ELDERS</span>
+                      <strong id="envelope-letter-name" class="envelope-letter-name">Contender</strong>
+                      <span class="envelope-letter-sub">ENLISTMENT CONFIRMED</span>
+                    </div>
+                  </div>
+
+                  <div class="envelope-front" aria-hidden="true">
+                    <svg class="envelope-front-svg" viewBox="0 0 420 250" preserveAspectRatio="none">
+                      <polygon class="env-fold-left" points="0,0 214,132 0,250"/>
+                      <polygon class="env-fold-right" points="420,0 206,132 420,250"/>
+                      <polygon class="env-fold-bottom" points="0,250 210,116 420,250"/>
+                      <polyline class="env-crease" points="0,250 210,116 420,250" fill="none" stroke-width="2.5"/>
+                    </svg>
+                  </div>
+
+                  <div class="envelope-flap-wrap" aria-hidden="true">
+                    <div class="envelope-flap">
+                      <svg class="envelope-flap-svg" viewBox="0 0 420 132" preserveAspectRatio="none">
+                        <polygon class="env-flap-poly" points="0,0 420,0 210,130"/>
+                        <polyline class="env-crease" points="0,0 210,129 420,0" fill="none" stroke-width="3"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <button type="button" id="letter-seal" class="letter-seal" aria-label="Peel royal wax seal">
+                    <span class="letter-seal-glow" aria-hidden="true"></span>
+                    <svg viewBox="0 0 110 110" width="94" height="94" aria-hidden="true">
+                      <path class="seal-wax-outer" d="M55 6 C65 4, 73 10, 82 13 C90 16, 100 24, 101 35 C102 45, 107 54, 103 65 C100 76, 95 85, 86 92 C78 98, 67 105, 56 104 C46 103, 35 106, 26 99 C18 93, 10 85, 8 74 C6 63, 2 53, 7 43 C11 33, 15 22, 24 16 C33 11, 45 8, 55 6 Z" stroke="#06060C" stroke-width="4"/>
+                      <circle class="seal-wax-inner" cx="55" cy="55" r="36" stroke-width="3.5"/>
+                      <circle class="seal-wax-ring" cx="55" cy="55" r="28" fill="none" stroke-width="1.6" stroke-dasharray="4 4"/>
+                      <polygon class="seal-crown" points="35,66 32,43 46,53 55,35 64,53 78,43 75,66" stroke="#06060C" stroke-width="2.5" stroke-linejoin="round"/>
+                      <rect class="seal-crown" x="35" y="70" width="40" height="6.5" stroke="#06060C" stroke-width="2"/>
+                      <path d="M27 36 C33 25, 44 20, 56 20" fill="none" stroke="#FAF8F2" stroke-opacity="0.34" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Full Shareable Confirmation Letter (Act 4 Unfold) -->
+              <div id="victory-pass" class="victory-pass" data-army="elders">
+                <div class="victory-pass-top">
+                  <span class="victory-stamp">CODECROWN 2026</span>
+                  <span class="victory-org">CLUB RUDRA / RVU</span>
+                </div>
+                <div class="victory-crest-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 96 96" width="68" height="68">
+                    <polygon points="48,6 86,24 80,68 48,90 16,68 10,24" fill="none" stroke="currentColor" stroke-width="4.5"/>
+                    <path d="M24 58 L20 34 L38 46 L48 26 L58 46 L76 34 L72 58 Z" fill="currentColor"/>
+                    <rect x="24" y="64" width="48" height="7" fill="currentColor"/>
+                  </svg>
+                </div>
+                <h3 id="victory-heading" class="victory-heading">You have joined the House</h3>
+                <p id="victory-player-name" class="victory-player-name"></p>
+                <p id="victory-player-role" class="victory-player-role"></p>
+                <p id="victory-message" class="victory-message">Registration confirmed!</p>
+              </div>
+              <div class="victory-actions">
+                <button type="button" id="victory-save-btn" class="btn btn-gold">Save Pass PNG</button>
+                <button type="button" id="victory-replay-btn" class="btn btn-cyan">Replay</button>
+                <button type="button" id="victory-reset-btn" class="btn btn-cyan">Register Another</button>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- Live Army Indicator -->
-            <div class="army-preview" id="army-preview" hidden aria-live="polite">
-              <span class="army-preview-label">Your Army:</span>
-              <span class="army-preview-badge" id="army-preview-badge"></span>
-              <span class="army-preview-note" id="army-preview-note"></span>
-            </div>
-
-            <fieldset class="form-field category-fieldset">
-              <legend>Crown you fight for</legend>
-              <div class="crown-choice-grid">
-                <label class="crown-choice">
-                  <input type="radio" name="category" value="King" required>
-                  <span class="crown-choice-card">King</span>
-                </label>
-                <label class="crown-choice">
-                  <input type="radio" name="category" value="Queen" required>
-                  <span class="crown-choice-card">Queen</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <div class="form-field">
-              <label for="reg-hr">HackerRank ID</label>
-              <input id="reg-hr" name="hackerrank_id" type="text" required minlength="1" maxlength="50" autocomplete="off" placeholder="Your HackerRank username">
-            </div>
-
-            <p class="enlist-privacy-note">Your name, division and scores may appear on the public leaderboard.</p>
-
-            <div class="enlist-feedback" id="enlist-feedback" role="status" aria-live="polite" hidden></div>
-
-            <button type="submit" class="btn-gold enlist-submit" id="enlist-submit">
-              <span class="wax-seal" aria-hidden="true">
-                <svg viewBox="0 0 44 44" width="42" height="42">
-                  <path fill="#871226" stroke="#cb4937" d="M22 1L28 4 35 5 39 11 43 18 41 26 39 34 32 39 25 41 19 43 13 40 6 37 4 30 1 24 3 16 6 9 14 6Z"/>
-                  <circle cx="22" cy="22" r="15" fill="#a91b2b" stroke="#f27050" stroke-width="1.6"/>
-                  <path d="M12 16L18 20 22 13 26 20 32 16 29 27H15ZM15 29H29" fill="#f7be64" stroke="#59201b"/>
-                </svg>
-              </span>
-              <span id="enlist-submit-label" aria-live="polite">Seal My Enlistment</span>
+    <!-- 8. STANDINGS — Live Scoreboard & Battle Meter (Code.gs doGet Contract) -->
+    <section id="hall-of-honour" class="band standings-band" aria-labelledby="standings-heading">
+      <div class="shell">
+        <div class="band-head band-head--split" data-reveal>
+          <h2 id="standings-heading" class="section-title section-title--cyan">Standings</h2>
+          <div class="standings-controls">
+            <span id="hall-updated" class="hall-updated"></span>
+            <button type="button" id="hall-refresh-btn" class="btn btn-cyan btn-sm">
+              <span id="hall-refresh-label">Refresh</span>
             </button>
-          </form>
-
-          <!-- Victory Card — shown ONLY when server returns ok: true -->
-          <div class="enlist-victory" id="enlist-victory" tabindex="-1" hidden role="status" aria-live="polite">
-            <div class="victory-sparks" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <svg class="victory-crown" viewBox="0 0 88 54" width="84" height="52" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="victoryGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fff4cc"/>
-                  <stop offset="50%" stop-color="#e8b949"/>
-                  <stop offset="100%" stop-color="#9e6d16"/>
-                </linearGradient>
-              </defs>
-              <path d="M10 40 L4 14 L25 27 L44 6 L63 27 L84 14 L78 40 Z" fill="url(#victoryGold)" stroke="#fff4cc" stroke-width="1.4" stroke-linejoin="round"/>
-              <rect x="10" y="38" width="68" height="9" rx="2.5" fill="url(#victoryGold)" stroke="#62420a" stroke-width="1"/>
-              <circle cx="44" cy="30" r="3.4" fill="#17b4e3"/>
-            </svg>
-            <h3 class="victory-heading" id="victory-heading">You have joined the Elders</h3>
-            <p class="victory-message" id="victory-message"></p>
-            <button type="button" class="btn-gold-outline victory-reset-btn" id="victory-reset-btn">Enlist another challenger</button>
           </div>
         </div>
 
-        <div class="recruit-tail" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <div class="story-beat story-beat--enlist-to-glory" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">Across the chasm, the chroniclers keep watch as the battle unfolds.</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
-
-    <section class="section hall-section" id="hall-of-honour" aria-labelledby="hall-heading">
-      <div class="section-header">
-        <p class="section-kicker">Chronicles of Valor</p>
-        <h2 class="section-title" id="hall-heading">Hall of Glory</h2>
-        <p class="section-desc">Live standings across the four royal crowns and the tug of war between The Elders and The Heirs.</p>
-      </div>
-
-      <div class="hall-shell">
-        <div class="hall-toolbar">
-          <p class="hall-updated" id="hall-updated" aria-live="polite">Awaiting chronicle&hellip;</p>
-          <button type="button" class="hall-refresh-btn" id="hall-refresh-btn">
-            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" focusable="false">
-              <path d="M16 10 a6 6 0 1 1 -1.8 -4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M16 4 v4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <div id="hall-state-card" class="hall-state-card" data-reveal>
+          <button type="button" id="wax-seal-btn" class="wax-seal" aria-label="Royal wax seal — leaderboard is currently sealed">
+            <svg viewBox="0 0 120 140" width="112" height="130" aria-hidden="true">
+              <!-- Ribbons -->
+              <polygon points="38,76 24,132 42,118 52,134 58,82" fill="#A90F2D" stroke="#06060C" stroke-width="3"/>
+              <polygon points="82,76 96,132 78,118 68,134 62,82" fill="#8E0B24" stroke="#06060C" stroke-width="3"/>
+              <!-- Scalloped wax body -->
+              <path d="M60 12 C69 10, 77 16, 85 19 C93 22, 102 29, 103 39 C104 49, 109 56, 106 66 C103 76, 99 84, 91 90 C83 96, 74 103, 64 102 C54 101, 44 104, 36 98 C28 92, 19 85, 17 75 C15 65, 11 56, 15 47 C19 38, 22 28, 30 23 C38 18, 51 14, 60 12 Z" fill="#FF234B" stroke="#06060C" stroke-width="4"/>
+              <circle cx="60" cy="58" r="35" fill="#B91234" stroke="#FFD028" stroke-width="3.5"/>
+              <circle cx="60" cy="58" r="28" fill="none" stroke="#FFD028" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <!-- Embossed gold crown -->
+              <polygon points="41,69 38,47 51,56 60,40 69,56 82,47 79,69" fill="#FFD028" stroke="#06060C" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="41" y="72" width="38" height="6" fill="#FFD028" stroke="#06060C" stroke-width="2"/>
             </svg>
-            <span id="hall-refresh-label">Refresh</span>
           </button>
+          <span id="hall-state-tag" class="status-tag">Sealed</span>
+          <h3 id="hall-state-title">The scrolls are sealed</h3>
+          <p id="hall-state-text">Scores remain hidden until the organisers unseal the leaderboard.</p>
         </div>
 
-        <!-- Status state: Sealed / Loading / Error -->
-        <div class="hall-state-card" id="hall-state-card" aria-live="polite">
-          <div class="empty-icon" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="52" height="52" focusable="false">
-              <circle cx="32" cy="30" r="17" fill="#7c1322" stroke="#e8b949" stroke-width="2.2"/>
-              <circle cx="32" cy="30" r="11.5" fill="none" stroke="#e8b949" stroke-width="1.3" stroke-dasharray="3 2.5"/>
-              <path d="M24 35 L22 24 L28 29 L32 21 L36 29 L42 24 L40 35 Z" fill="#e8b949"/>
-              <path d="M24 45 L19 57 L28 52 M40 45 L45 57 L36 52" fill="none" stroke="#c92a3e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span class="status-tag" id="hall-state-tag">Sealed</span>
-          <h3 class="empty-title" id="hall-state-title">The scrolls are sealed</h3>
-          <p class="empty-text" id="hall-state-text">Standings will be revealed here once the organisers unseal the leaderboard.</p>
-        </div>
+        <div id="hall-live-content" class="hall-live-content" hidden>
+          <p id="hall-warning" class="hall-warning" role="status" hidden></p>
 
-        <!-- Live Battle Meter + Tabs + Table (shown only when visible === true) -->
-        <div id="hall-live-content" hidden>
-          <!-- Battle Meter: Tug of war -->
-          <div class="battle-meter" id="battle-meter" aria-labelledby="battle-meter-heading">
-            <div class="battle-meter-head">
-              <h3 class="battle-meter-title" id="battle-meter-heading">Army Battle Meter</h3>
-              <p class="battle-meter-sub" id="battle-meter-sub">Comparing average total of top N players from each army</p>
-            </div>
-
-            <div class="battle-meter-scores">
-              <div class="battle-side battle-side--elders">
-                <span class="battle-side-name">The Elders</span>
-                <span class="battle-side-avg" id="elders-avg">0.0 avg</span>
+          <!-- House Tug-of-War Battle Meter -->
+          <div class="battle-meter">
+            <div class="meter-heads">
+              <div class="meter-side meter-side--elders">
+                <span class="meter-name">The Elders</span>
+                <strong id="elders-avg">-</strong>
               </div>
-              <div class="battle-side battle-side--heirs">
-                <span class="battle-side-name">The Heirs</span>
-                <span class="battle-side-avg" id="heirs-avg">0.0 avg</span>
+              <div class="meter-side meter-side--heirs">
+                <span class="meter-name">The Heirs</span>
+                <strong id="heirs-avg">-</strong>
               </div>
             </div>
-
-            <div class="tug-track" role="img" aria-label="Tug of war bar comparing The Elders and The Heirs" id="tug-track">
-              <div class="tug-fill tug-fill--elders" id="tug-elders"></div>
-              <div class="tug-fill tug-fill--heirs" id="tug-heirs"></div>
-              <div class="tug-marker" id="tug-marker" aria-hidden="true">
-                <span class="tug-knot"></span>
-              </div>
+            <div id="tug-track" class="tug-track" role="img" aria-label="House average comparison">
+              <div id="tug-elders" class="tug-fill tug-fill--elders"></div>
+              <div id="tug-heirs" class="tug-fill tug-fill--heirs"></div>
+              <div id="tug-marker" class="tug-marker"></div>
             </div>
-
-            <p class="battle-meter-note" id="battle-meter-note">Awaiting players from both armies.</p>
+            <div class="meter-notes">
+              <span id="battle-meter-sub">Average total of the top N players from each house (max 10)</span>
+              <strong id="battle-meter-note">Awaiting players from both houses to begin the tug of war.</strong>
+            </div>
           </div>
 
-          <!-- Category Tabs -->
-          <div class="honour-tabs" role="tablist" aria-label="Leaderboard categories">
-            <button type="button" class="honour-tab is-active" role="tab" id="tab-senior-king" aria-selected="true" aria-controls="honour-panel" data-division="Senior" data-category="King">Senior King</button>
-            <button type="button" class="honour-tab" role="tab" id="tab-senior-queen" aria-selected="false" aria-controls="honour-panel" tabindex="-1" data-division="Senior" data-category="Queen">Senior Queen</button>
-            <button type="button" class="honour-tab" role="tab" id="tab-junior-king" aria-selected="false" aria-controls="honour-panel" tabindex="-1" data-division="Junior" data-category="King">Junior King</button>
-            <button type="button" class="honour-tab" role="tab" id="tab-junior-queen" aria-selected="false" aria-controls="honour-panel" tabindex="-1" data-division="Junior" data-category="Queen">Junior Queen</button>
+          <!-- Four Crown Category Tabs -->
+          <div class="honour-tabs" role="tablist" aria-label="Crown leaderboards">
+            <button type="button" id="tab-sk" class="honour-tab is-active" role="tab" aria-selected="true" tabindex="0" data-division="Senior" data-category="King">Senior King</button>
+            <button type="button" id="tab-sq" class="honour-tab" role="tab" aria-selected="false" tabindex="-1" data-division="Senior" data-category="Queen">Senior Queen</button>
+            <button type="button" id="tab-jk" class="honour-tab" role="tab" aria-selected="false" tabindex="-1" data-division="Junior" data-category="King">Junior King</button>
+            <button type="button" id="tab-jq" class="honour-tab" role="tab" aria-selected="false" tabindex="-1" data-division="Junior" data-category="Queen">Junior Queen</button>
           </div>
 
-          <!-- Active Category Panel -->
-          <div class="honour-panel" id="honour-panel" role="tabpanel" aria-labelledby="tab-senior-king" tabindex="0">
-            <p class="hall-warning" id="hall-warning" hidden aria-live="polite"></p>
-            <div class="honour-table-wrap" id="honour-table-wrap">
+          <div id="honour-panel" class="honour-panel" role="tabpanel" aria-labelledby="tab-sk" data-faction="elders">
+            <div id="honour-table-wrap" class="honour-table-wrap">
               <table class="honour-table">
-                <caption class="sr-only" id="honour-caption">Senior King leaderboard</caption>
+                <caption id="honour-caption" class="sr-only">Senior King leaderboard</caption>
                 <thead>
                   <tr>
-                    <th scope="col" class="col-rank">Rank</th>
-                    <th scope="col" class="col-name">Name</th>
-                    <th scope="col">R1</th>
-                    <th scope="col">R2</th>
-                    <th scope="col">R3</th>
-                    <th scope="col">R4</th>
-                    <th scope="col" class="col-total">Total</th>
+                    <th class="col-rank" scope="col">Rank</th>
+                    <th class="col-name" scope="col">Contender</th>
+                    <th class="col-r" scope="col">R1</th>
+                    <th class="col-r" scope="col">R2</th>
+                    <th class="col-r" scope="col">R3</th>
+                    <th class="col-r" scope="col">R4</th>
+                    <th class="col-total" scope="col">Total</th>
                   </tr>
                 </thead>
-                <tbody id="honour-tbody">
-                  <!-- Populated strictly with textContent by app.js -->
-                </tbody>
+                <tbody id="honour-tbody"></tbody>
               </table>
             </div>
-            <p class="honour-empty-tab" id="honour-empty-tab" hidden>No champions recorded in this category yet.</p>
+            <p id="honour-empty-tab" class="honour-empty-tab" hidden>No scores posted for this crown yet.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="story-beat story-beat--glory-to-coronation" role="note">
-      <span class="story-beat-line" aria-hidden="true"></span>
-      <p class="story-beat-text">When dusk settles over the keep, four champions claim their seats.</p>
-      <span class="story-beat-line" aria-hidden="true"></span>
-    </div>
+    <!-- 9. FOUR THRONES — Vertical Royal Banners (config.js winners) -->
+    <section id="thrones" class="band thrones-band" aria-labelledby="thrones-heading">
+      <div class="shell">
+        <div class="band-head" data-reveal>
+          <h2 id="thrones-heading" class="section-title section-title--crimson">Four Thrones</h2>
+        </div>
 
-    <section class="section thrones-section" id="thrones" aria-labelledby="thrones-heading">
-      <div class="section-header">
-        <p class="section-kicker">The Final Scene</p>
-        <h2 class="section-title" id="thrones-heading">Coronation</h2>
-        <p class="section-desc">Four tall frames await under the castle spotlights — Senior King, Senior Queen, Junior King, and Junior Queen.</p>
-      </div>
+        <div id="thrones-grid" class="thrones-grid" data-reveal-group></div>
 
-      <div class="thrones-grid coronation-gallery" id="thrones-grid" role="list">
-        <!-- Populated securely from config.js by app.js -->
-      </div>
-
-      <div class="coronation-finale">
-        <p class="coronation-question">Which throne will be yours?</p>
-        <a class="btn-gold coronation-join-btn" href="#join">
-          <span>Join</span>
-          <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false">
-            <path d="M4 10 H15 M11 5.5 L15.5 10 L11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <div class="closing-poster" data-reveal>
+          <p class="closing-line">Four thrones stand empty.</p>
+          <a class="btn btn-gold btn-lg" href="#join">Enlist</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-shell">
-      <div class="footer-logos">
-        <div class="logo-rudra-wrap logo-rudra-sm">
-          <img loading="lazy" src="assets/rudra-logo.webp" alt="Club RUDRA logo" class="logo-rudra" width="52" height="52">
-        </div>
-        <div class="logo-rvu-plate logo-rvu-sm">
-          <img loading="lazy" src="assets/rvu-logo.webp" alt="RV University logo" class="logo-rvu" width="112" height="56">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <span class="rudra-disc">
+          <img src="assets/rudra-logo.webp" alt="Club RUDRA logo" width="42" height="42">
+        </span>
+        <span class="rvu-plate">
+          <img src="assets/rvu-logo.webp" alt="RV University logo" width="84" height="24">
+        </span>
+        <div>
+          <strong id="footer-title" class="footer-title">CodeCrown: Battle for the Crown 2026</strong>
+          <p class="footer-org">Club RUDRA — RV University</p>
         </div>
       </div>
 
-      <div class="footer-info">
-        <p class="footer-title" id="footer-title">CodeCrown: Battle for the Crown</p>
-        <p class="footer-sub">Organised by Club RUDRA (Resourceful Unit for Data Research and Analytics), RV University.</p>
-        <p class="footer-credit">Artwork: AI-generated</p>
-      </div>
-
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#home">Kingdom</a>
-        <a href="#armies">Armies</a>
-        <a href="#quest">Trophy Road</a>
-        <a href="#chests">Chests</a>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#armies">Houses</a>
+        <a href="#quest">Arenas</a>
+        <a href="#chests">Trials</a>
         <a href="#decree">Laws</a>
-        <a href="#join">Enlist</a>
-        <a href="#hall-of-honour">Hall of Glory</a>
-        <a href="#thrones">Coronation</a>
+        <a href="#hall-of-honour">Standings</a>
+        <a href="#thrones">Thrones</a>
       </nav>
     </div>
   </footer>
 
-  <!-- =================================================================
-       TEMPLATES for Thrones (cloned cleanly in app.js — no innerHTML!)
-       ================================================================= -->
+  <!-- Safe Templates for Thrones -->
   <template id="throne-empty-template">
-    <article class="throne-card throne-empty portrait-slot" role="listitem">
-      <div class="spotlight-beam" aria-hidden="true"></div>
-      <div class="portrait-frame-outer">
-        <div class="portrait-frame-inner">
-          <div class="portrait-bg-glow" aria-hidden="true"></div>
-          <!-- Tall dignified mystery silhouette (no cartoon throne) -->
-          <svg class="portrait-silhouette" viewBox="0 0 180 250" aria-hidden="true" focusable="false">
-            <!-- Subtle royal halo arc -->
-            <circle cx="90" cy="84" r="46" fill="none" class="portrait-halo-ring" stroke-width="1.2" opacity="0.45"/>
-            <!-- Small floating crown silhouette above head -->
-            <path d="M68 56 L64 38 L79 47 L90 31 L101 47 L116 38 L112 56 Z" class="throne-accent-fill" opacity="0.88"/>
-            <path d="M11 241V88Q11 36 90 8Q169 36 169 88V241M20 224V91Q20 41 90 14Q160 41 160 91V224" fill="none" class="throne-accent-stroke" opacity=".26"/>
-            <path d="M53 128L71 120V103H109V120L127 128 90 167Z" fill="#050816"/>
-            <!-- Shoulders, cloak & tall royal stature -->
-            <path d="M22 250 C24 188 42 138 70 124 L90 118 L110 124 C138 138 156 188 158 250 Z" fill="#060918"/>
-            <path d="M36 250 C42 194 56 150 90 144 C124 150 138 194 144 250" fill="none" class="throne-accent-stroke" stroke-width="1.3" opacity="0.32"/>
-            <path d="M45 136L67 121 90 166 113 121 135 136 158 250H22Z" fill="#0c1022"/>
-            <path d="M44 137Q90 212 136 137M49 134Q90 193 131 134M67 121L90 166 113 121" class="throne-accent-stroke" fill="none" opacity=".55"/>
-            <path d="M90 163L97 175 90 188 83 175Z" class="throne-accent-fill"/>
-            <!-- Head / regal silhouette -->
-            <ellipse cx="90" cy="92" rx="23" ry="27" fill="#050816"/>
-            <path d="M66 98 Q68 62 90 61 Q112 62 114 98 Q106 118 90 120 Q74 118 66 98 Z" fill="#040713"/>
-            <!-- Subtle rim-light outline from overhead spotlight -->
-            <path d="M68 88 Q70 62 90 61 Q110 62 112 88" fill="none" class="throne-accent-stroke" stroke-width="1.6" opacity="0.55"/>
-            <path d="M40 166 Q62 132 90 128 Q118 132 140 166" fill="none" class="throne-accent-stroke" stroke-width="1.2" opacity="0.36"/>
-          </svg>
-          <span class="portrait-veil" aria-hidden="true"></span>
-        </div>
+    <article class="throne-card throne-card--empty" data-faction="elders" data-reveal>
+      <div class="throne-arch" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="88" height="88">
+          <polygon points="20,76 14,34 42,54 60,18 78,54 106,34 100,76" fill="none" stroke="currentColor" stroke-width="4"/>
+          <rect x="20" y="84" width="80" height="10" fill="currentColor"/>
+          <circle cx="60" cy="14" r="5" fill="currentColor"/>
+        </svg>
       </div>
-      <div class="throne-plaque">
-        <span class="throne-status">Awaiting Champion</span>
+      <div class="throne-info">
         <h3 class="throne-title"></h3>
         <p class="throne-division"></p>
+        <span class="throne-status">Vacant</span>
       </div>
     </article>
   </template>
 
   <template id="throne-crowned-template">
-    <article class="throne-card throne-crowned portrait-slot" role="listitem">
-      <div class="spotlight-beam spotlight-beam--gold" aria-hidden="true"></div>
-      <div class="coronation-confetti" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="portrait-frame-outer portrait-frame-outer--crowned">
-        <svg class="coronation-crown" viewBox="0 0 88 52" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="winnerCrownGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fff0c0"/>
-              <stop offset="50%" stop-color="#e8b949"/>
-              <stop offset="100%" stop-color="#9e7118"/>
-            </linearGradient>
-          </defs>
-          <path d="M10 40 L4 14 L25 27 L44 6 L63 27 L84 14 L78 40 Z" fill="url(#winnerCrownGold)" stroke="#fff0c0" stroke-width="1.4" stroke-linejoin="round"/>
-          <rect x="10" y="38" width="68" height="9" rx="2.5" fill="url(#winnerCrownGold)" stroke="#6c4b0e" stroke-width="1"/>
-          <circle cx="44" cy="30" r="3.2" fill="#17b4e3"/>
-        </svg>
-        <div class="portrait-frame-inner portrait-frame-inner--crowned">
-          <img class="winner-photo" alt="" loading="lazy">
-          <div class="winner-fallback" aria-hidden="true" hidden>
-            <span class="winner-monogram"></span>
-          </div>
+    <article class="throne-card throne-card--crowned" data-faction="elders" data-reveal>
+      <div class="throne-portrait">
+        <img class="winner-photo" alt="" loading="lazy">
+        <div class="winner-fallback" hidden>
+          <span class="winner-monogram"></span>
         </div>
       </div>
-      <div class="throne-plaque">
-        <span class="throne-status throne-status-crowned">Crowned Champion</span>
+      <div class="throne-info">
         <h3 class="throne-title"></h3>
-        <p class="throne-winner-name"></p>
+        <strong class="throne-winner-name"></strong>
         <p class="throne-division"></p>
       </div>
     </article>
   </template>
 
+  <script src="lib/pretext.global.js"></script>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
