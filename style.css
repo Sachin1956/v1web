@@ -25,6 +25,10 @@
 
   --header-h: 62px;
   --ruler-w: 62px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 *, *::before, *::after {
@@ -38,6 +42,35 @@
 html {
   scroll-behavior: smooth;
   background: var(--ground);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--gold) var(--ground);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+::selection {
+  background: var(--gold);
+  color: #06060C;
+}
+
+input, textarea, select {
+  caret-color: var(--cyan);
+}
+
+button, a, [role="button"], select {
+  touch-action: manipulation;
+}
+
+button, [role="button"], .nav-link, .laws-tab, .honour-tab, .mobile-chapter, .mobile-chapter-item, .trials-meter-slot {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 body {
@@ -189,10 +222,12 @@ main section#home {
   border-color: #06060C;
   box-shadow: 5px 5px 0 var(--crimson);
 }
-.btn-gold:hover:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 3px 3px 0 var(--crimson);
-  background: #FFE066;
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--crimson);
+    background: #FFE066;
+  }
 }
 .btn-gold:active:not(:disabled) {
   transform: translate(5px, 5px);
@@ -205,11 +240,13 @@ main section#home {
   border-color: var(--cyan);
   box-shadow: 5px 5px 0 var(--cyan);
 }
-.btn-cyan:hover:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 3px 3px 0 var(--cyan);
-  background: var(--cyan);
-  color: #06060C;
+@media (hover: hover) and (pointer: fine) {
+  .btn-cyan:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--cyan);
+    background: var(--cyan);
+    color: #06060C;
+  }
 }
 .btn-cyan:active:not(:disabled) {
   transform: translate(5px, 5px);
@@ -320,11 +357,17 @@ main section#home {
   transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
   white-space: nowrap;
 }
-.nav-link:hover,
 .nav-link.is-active {
   color: #06060C;
   background: var(--gold);
   border-color: #06060C;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: #06060C;
+    background: var(--gold);
+    border-color: #06060C;
+  }
 }
 
 .nav-cta-mobile { display: none; }
@@ -347,11 +390,16 @@ main section#home {
   box-shadow: 3px 3px 0 #06060C;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), box-shadow 140ms var(--ease-out), transform 110ms var(--ease-out);
 }
-.sound-toggle:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  .sound-toggle:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+.sound-toggle:active {
+  transform: scale(0.95);
 }
 .sound-toggle[aria-pressed="true"] {
   background: var(--cyan);
@@ -375,11 +423,17 @@ main section#home {
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  transition: transform 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
 }
-.header-cta:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--crimson);
+@media (hover: hover) and (pointer: fine) {
+  .header-cta:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--crimson);
+  }
+}
+.header-cta:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--crimson);
 }
 
 .scroll-progress {
@@ -580,11 +634,17 @@ body.is-scrolled .ruler-frost {
   pointer-events: auto;
 }
 
-.ruler-flag:hover,
 .ruler-flag.is-active {
   background: var(--gold);
   color: #06060C;
   border-color: #06060C;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ruler-flag:hover {
+    background: var(--gold);
+    color: #06060C;
+    border-color: #06060C;
+  }
 }
 
 .ruler-needle {
@@ -740,6 +800,7 @@ body.is-scrolled .ruler-frost {
   font-family: var(--font-pixel);
   font-size: 10px;
   color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 .mobile-chapter-bar {
   position: absolute;
@@ -779,6 +840,7 @@ body.is-scrolled .ruler-frost {
   border-right: 3px solid var(--gold);
   padding: 18px 16px calc(24px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
+  overscroll-behavior: contain;
 }
 .mobile-chapter-sheet-head {
   display: flex;
@@ -800,7 +862,9 @@ body.is-scrolled .ruler-frost {
   font-family: var(--font-pixel);
   font-size: 10px;
   cursor: pointer;
+  transition: transform 110ms var(--ease-out);
 }
+.mobile-chapter-close:active { transform: scale(0.95); }
 .mobile-chapter-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -816,7 +880,9 @@ body.is-scrolled .ruler-frost {
   text-transform: uppercase;
   cursor: pointer;
   text-align: center;
+  transition: transform 110ms var(--ease-out);
 }
+.mobile-chapter-item:active { transform: scale(0.96); }
 .mobile-chapter-item.is-active {
   background: var(--gold);
   color: #06060C;
@@ -1071,7 +1137,7 @@ body.is-scrolled .ruler-frost {
   display: block;
   z-index: 1;
   cursor: crosshair;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .hero-content {
@@ -1104,6 +1170,7 @@ body.is-scrolled .ruler-frost {
   color: var(--ink);
   text-shadow: 4px 4px 0 var(--crimson), 8px 8px 0 var(--cobalt);
   overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .hero-subtitle {
@@ -1149,12 +1216,14 @@ body.is-scrolled .ruler-frost {
   font-family: var(--font-pixel);
   font-size: 12px;
   color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-countdown {
   font-family: var(--font-pixel);
   font-size: 11px;
   color: var(--cyan);
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-actions {
@@ -1247,6 +1316,7 @@ body.is-scrolled .ruler-frost {
   line-height: 0.98;
   letter-spacing: -0.015em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .section-title--gold { color: var(--gold); text-shadow: 4px 4px 0 var(--crimson); }
@@ -1268,6 +1338,7 @@ body.is-scrolled .ruler-frost {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--ground);
 }
@@ -1350,7 +1421,7 @@ body.is-scrolled .ruler-frost {
   width: 100%;
   height: auto;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 .monument-canvas:active { cursor: grabbing; }
 
@@ -1365,7 +1436,7 @@ body.is-scrolled .ruler-frost {
   border-bottom: 4px solid var(--cyan);
   overflow: hidden;
   cursor: ew-resize;
-  touch-action: none;
+  touch-action: pan-y;
 }
 
 .fluid-split-canvas {
@@ -1445,6 +1516,7 @@ body.is-scrolled .ruler-frost {
   line-height: 0.94;
   color: var(--ink);
   text-shadow: 4px 4px 0 #06060C;
+  text-wrap: balance;
 }
 
 .house-desc {
@@ -1528,6 +1600,7 @@ body.is-scrolled .ruler-frost {
   font-size: 9px;
   font-weight: 700;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 .road-arena.is-lit .road-node {
   background: var(--gold);
@@ -1549,9 +1622,11 @@ body.is-scrolled .ruler-frost {
   border: 3px solid var(--border-strong);
   box-shadow: 7px 7px 0 var(--cyan);
   overflow: hidden;
-  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
-.arena-card:hover { transform: rotate(0deg) translate(-4px, -4px); }
+@media (hover: hover) and (pointer: fine) {
+  .arena-card:hover { transform: rotate(0deg) translate(-4px, -4px); }
+}
 
 @media (min-width: 960px) {
   .road-arena:nth-child(1) { --base-tilt: -1.1deg; }
@@ -1563,6 +1638,8 @@ body.is-scrolled .ruler-frost {
   .road-arena .arena-card {
     transform: rotate(calc(var(--base-tilt, 0deg) * var(--card-flow, 0.5))) translate3d(0, calc(var(--card-flow, 0) * 6px), 0);
   }
+}
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
   .road-arena:hover .arena-card { transform: rotate(0deg) translate(-4px, -4px); }
 }
 
@@ -1622,6 +1699,7 @@ body.is-scrolled .ruler-frost {
   flex-direction: column;
   justify-content: center;
   gap: 10px;
+  min-width: 0;
 }
 
 .arena-top {
@@ -1638,6 +1716,7 @@ body.is-scrolled .ruler-frost {
   font-size: clamp(1.9rem, 3vw, 2.55rem);
   line-height: 1.02;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .arena-pts {
@@ -1645,6 +1724,7 @@ body.is-scrolled .ruler-frost {
   font-size: 1rem;
   color: var(--gold);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .arena-pts small {
   color: var(--ink-soft);
@@ -1788,7 +1868,10 @@ body.is-scrolled .ruler-frost {
 }
 
 .trials-meter-slot svg { width: 100%; height: 100%; display: block; }
-.trials-meter-slot:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .trials-meter-slot:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); }
+}
+.trials-meter-slot:active { transform: scale(0.94); }
 
 .trials-meter-slot.is-stamped {
   color: #06060C;
@@ -1836,6 +1919,7 @@ body.is-scrolled .ruler-frost {
   color: var(--cyan);
   letter-spacing: 0.04em;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .trials-count.is-full { color: var(--gold); }
@@ -1920,6 +2004,7 @@ body.is-scrolled .ruler-frost {
   color: var(--ink);
   text-shadow: 3px 3px 0 #06060C;
   padding-right: 12px;
+  text-wrap: balance;
 }
 
 .trials-flag p {
@@ -2067,6 +2152,7 @@ body.is-scrolled .ruler-frost {
   line-height: 0.92;
   color: var(--cyan);
   text-shadow: 4px 4px 0 var(--crimson), 7px 7px 0 #06060C;
+  text-wrap: balance;
 }
 
 .trials-oracle-copy {
@@ -2286,6 +2372,7 @@ body.is-scrolled .ruler-frost {
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -2318,12 +2405,15 @@ body.is-scrolled .ruler-frost {
   color: var(--ink-soft);
   cursor: pointer;
   text-transform: uppercase;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms ease;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 110ms var(--ease-out);
 }
-.laws-tab:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .laws-tab:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
 }
+.laws-tab:active { transform: scale(0.96); }
 .laws-tab[data-law-idx="0"].is-active {
   background: var(--gold);
   color: #06060C;
@@ -2347,6 +2437,7 @@ body.is-scrolled .ruler-frost {
   position: relative;
   width: 100%;
   height: min(490px, calc(100vh - 205px));
+  height: min(490px, calc(100dvh - 205px));
   min-height: 360px;
   display: grid;
   place-items: center;
@@ -2357,6 +2448,7 @@ body.is-scrolled .ruler-frost {
   width: min(680px, 64vw);
   max-height: 100%;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -2376,8 +2468,10 @@ body.is-scrolled .ruler-frost {
 .law-sheet.is-parked {
   cursor: pointer;
 }
-.law-sheet.is-parked:hover {
-  filter: brightness(1.12);
+@media (hover: hover) and (pointer: fine) {
+  .law-sheet.is-parked:hover {
+    filter: brightness(1.12);
+  }
 }
 
 .law-col-banner {
@@ -2543,6 +2637,7 @@ body.is-scrolled .ruler-frost {
 
 .recruit-form-wrap {
   padding: clamp(26px, 3.6vw, 42px);
+  min-width: 0;
 }
 
 .notice-box {
@@ -2593,6 +2688,7 @@ body.is-scrolled .ruler-frost {
 .form-field input,
 .form-field select {
   width: 100%;
+  min-height: 44px;
   padding: 12px 14px;
   background: #06060C;
   color: var(--ink);
@@ -2603,7 +2699,12 @@ body.is-scrolled .ruler-frost {
 .form-field input:focus,
 .form-field select:focus {
   border-color: var(--gold);
-  outline: none;
+}
+.form-field input:focus-visible,
+.form-field select:focus-visible {
+  border-color: var(--gold);
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 .field-error {
@@ -3015,6 +3116,7 @@ body.is-scrolled .ruler-frost {
   line-height: 1.02;
   color: var(--gold);
   text-shadow: 3px 3px 0 #06060C;
+  overflow-wrap: anywhere;
 }
 .victory-pass[data-army="heirs"] .victory-player-name { color: var(--cyan); }
 .victory-player-role {
@@ -3135,7 +3237,7 @@ body.is-scrolled .ruler-frost {
   gap: 16px;
   margin-bottom: 12px;
 }
-.meter-side { display: flex; flex-direction: column; gap: 2px; }
+.meter-side { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .meter-side--heirs { text-align: right; }
 .meter-name {
   font-family: var(--font-royal);
@@ -3147,6 +3249,7 @@ body.is-scrolled .ruler-frost {
   font-family: var(--font-pixel);
   font-size: 13px;
   color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .tug-track {
@@ -3205,9 +3308,12 @@ body.is-scrolled .ruler-frost {
   font-size: 11px;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 110ms var(--ease-out);
 }
-.honour-tab:hover { color: var(--ink); border-color: var(--gold); }
+@media (hover: hover) and (pointer: fine) {
+  .honour-tab:hover { color: var(--ink); border-color: var(--gold); }
+}
+.honour-tab:active { transform: scale(0.96); }
 .honour-tab.is-active {
   background: var(--gold);
   color: #06060C;
@@ -3282,12 +3388,16 @@ body.is-scrolled .ruler-frost {
   border-bottom: 8px solid var(--gold);
   box-shadow: 6px 6px 0 var(--crimson);
   overflow: hidden;
-  transition: transform 180ms ease;
+  transition: transform 180ms var(--ease-out);
 }
-.throne-card:hover { transform: translateY(-6px); }
+@media (hover: hover) and (pointer: fine) {
+  .throne-card:hover { transform: translateY(-6px); }
+}
 @media (min-width: 1081px) {
   .throne-card:nth-child(2),
   .throne-card:nth-child(3) { margin-top: -12px; margin-bottom: 12px; }
+}
+@media (min-width: 1081px) and (hover: hover) and (pointer: fine) {
   .throne-card:nth-child(2):hover,
   .throne-card:nth-child(3):hover { transform: translateY(-6px); }
 }
@@ -3349,6 +3459,7 @@ body.is-scrolled .ruler-frost {
   font-family: var(--font-display);
   font-size: 1rem;
   color: var(--gold);
+  overflow-wrap: anywhere;
 }
 .throne-division {
   margin: 0;
@@ -3486,11 +3597,16 @@ body.is-scrolled .ruler-frost {
   box-shadow: 3px 3px 0 #06060C;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out), box-shadow 140ms var(--ease-out), transform 110ms var(--ease-out);
 }
-.sound-toggle:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+@media (hover: hover) and (pointer: fine) {
+  .sound-toggle:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+.sound-toggle:active {
+  transform: scale(0.95);
 }
 .sound-toggle[aria-pressed="true"] {
   background: var(--cyan);
@@ -3727,4 +3843,16 @@ body.is-scrolled .ruler-frost {
   .stage-svg { transform: none; }
   .rivalry-clash-badge { transform: translate(-50%, -50%) !important; }
   .road-arena:nth-child(n) .arena-card { transform: none; margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-header,
+  .ruler-frost,
+  .mobile-chapter,
+  .hero-date-row {
+    background: #06060C;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--ink);
+  }
 }
