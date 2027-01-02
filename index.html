@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>CodeCrown: Battle for the Crown 2026 | Club RUDRA / RV University</title>
   <meta name="description" content="CodeCrown: Battle for the Crown 2026 - an individual coding competition by Club RUDRA, RV University">
   <meta name="theme-color" content="#06060C">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -804,12 +805,12 @@
             <form id="enlist-form" class="enlist-form" novalidate>
               <div class="form-field">
                 <label for="reg-name">Full Name</label>
-                <input id="reg-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required placeholder="Your full name">
+                <input id="reg-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" enterkeyhint="next" required placeholder="Your full name">
               </div>
 
               <div class="form-field">
                 <label for="reg-usn">USN</label>
-                <input id="reg-usn" name="usn" type="text" minlength="5" maxlength="20" required placeholder="e.g. 1RVU24CSE000">
+                <input id="reg-usn" name="usn" type="text" minlength="5" maxlength="20" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off" enterkeyhint="next" required placeholder="e.g. 1RVU24CSE000">
               </div>
 
               <div class="form-row">
@@ -836,7 +837,7 @@
 
               <div class="form-field">
                 <label for="reg-hr">HackerRank ID</label>
-                <input id="reg-hr" name="hackerrank_id" type="text" minlength="1" maxlength="50" required placeholder="Your HackerRank username">
+                <input id="reg-hr" name="hackerrank_id" type="text" minlength="1" maxlength="50" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" enterkeyhint="send" required placeholder="Your HackerRank username">
               </div>
 
               <div id="enlist-feedback" class="enlist-feedback" role="alert" hidden></div>
@@ -978,14 +979,14 @@
                 <strong id="heirs-avg">-</strong>
               </div>
             </div>
-            <div id="tug-track" class="tug-track" role="img" aria-label="House average comparison">
+            <div id="tug-track" class="tug-track" role="img" aria-label="Empire average comparison">
               <div id="tug-elders" class="tug-fill tug-fill--elders"></div>
               <div id="tug-heirs" class="tug-fill tug-fill--heirs"></div>
               <div id="tug-marker" class="tug-marker"></div>
             </div>
             <div class="meter-notes">
-              <span id="battle-meter-sub">Average total of the top N players from each house (max 10)</span>
-              <strong id="battle-meter-note">Awaiting players from both houses to begin the tug of war.</strong>
+              <span id="battle-meter-sub">Average total of the top N players from each empire (max 10)</span>
+              <strong id="battle-meter-note">Awaiting players from both empires to begin the tug of war.</strong>
             </div>
           </div>
 
@@ -1054,7 +1055,7 @@
       </div>
 
       <nav class="footer-links" aria-label="Footer navigation">
-        <a href="#armies">Houses</a>
+        <a href="#armies">Empires</a>
         <a href="#quest">Arenas</a>
         <a href="#chests">Trials</a>
         <a href="#decree">Laws</a>

@@ -27,10 +27,14 @@
   }
 
   function getInitials(name) {
-    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
-    if (!parts.length) return "C";
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    const raw = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!raw.length) return "C";
+    const suffixes = new Set(["jr", "jr.", "sr", "sr.", "ii", "iii", "iv"]);
+    const parts = raw.length > 1 && suffixes.has(raw[raw.length - 1].toLowerCase()) ? raw.slice(0, -1) : raw;
+    const first = Array.from(parts[0] || "C");
+    if (parts.length === 1) return first.slice(0, 2).join("").toUpperCase();
+    const last = Array.from(parts[parts.length - 1] || "");
+    return ((first[0] || "") + (last[0] || "")).toUpperCase();
   }
 
   function toNum(val) {
@@ -1365,7 +1369,7 @@
       "Four crowns sit open while every coder races the same clock at RV University. " +
       "CodeCrown cuts the boring stuff and puts pure pressure on the screen. " +
       "The Elders bring third and fourth years in crimson and gold. The Rising bring first and second years in cobalt and cyan. " +
-      "House colors light up the room, yet every score belongs to one solo player alone. " +
+      "Empire colors light up the room, yet every score belongs to one solo player alone. " +
       "The Outer Gate opens with Code Crunch: ten MCQs on output prediction, loops, Big-O, stacks and queues for ten points. " +
       "The Training Grounds follow with Warm-Up Sprint on arrays and strings for fifteen points.";
 
@@ -3440,7 +3444,7 @@
       payload.year = Number(payload.year);
       controls.forEach((c) => { c.disabled = true; });
       submitBtn.setAttribute("aria-busy", "true");
-      if (submitLabel) submitLabel.textContent = "Dispatching to the Empire...";
+      if (submitLabel) submitLabel.textContent = "Dispatching to the Empire…";
 
       fetch(apiUrl, {
         method: "POST",
@@ -3572,8 +3576,8 @@
         if (eldersAvgEl) eldersAvgEl.textContent = elders.length ? "0.0 avg" : "-";
         if (heirsAvgEl) heirsAvgEl.textContent = heirs.length ? "0.0 avg" : "-";
         setBalance(50);
-        if (meterSubEl) meterSubEl.textContent = "Average total of the top N players from each house (max 10)";
-        if (meterNoteEl) meterNoteEl.textContent = "Awaiting players from both houses to begin the tug of war.";
+        if (meterSubEl) meterSubEl.textContent = "Average total of the top N players from each empire (max 10)";
+        if (meterNoteEl) meterNoteEl.textContent = "Awaiting players from both empires to begin the tug of war.";
         return;
       }
 
@@ -3590,7 +3594,7 @@
       if (eldersAvgEl) eldersAvgEl.textContent = eldersAvg.toFixed(1) + " avg";
       if (heirsAvgEl) heirsAvgEl.textContent = heirsAvg.toFixed(1) + " avg";
       setBalance(pct);
-      if (meterSubEl) meterSubEl.textContent = "Comparing the average total of the top " + n + " player" + (n === 1 ? "" : "s") + " per house";
+      if (meterSubEl) meterSubEl.textContent = "Comparing the average total of the top " + n + " player" + (n === 1 ? "" : "s") + " per empire";
 
       let note = "Dead heat between The Elders and The Rising.";
       if (eldersAvg > heirsAvg) note = "The Elders lead by " + (eldersAvg - heirsAvg).toFixed(1) + " average points.";
@@ -3661,7 +3665,9 @@
 
         const tdName = document.createElement("td");
         tdName.className = "col-name";
-        tdName.textContent = typeof player.name === "string" && player.name.trim() ? player.name.trim() : "Unnamed";
+        const playerName = typeof player.name === "string" && player.name.trim() ? player.name.trim() : "Unnamed";
+        tdName.textContent = playerName;
+        tdName.title = playerName;
         tr.appendChild(tdName);
 
         ["r1", "r2", "r3", "r4"].forEach((k) => {
@@ -3756,9 +3762,9 @@
       }
       isFetching = true;
       if (refreshBtn) refreshBtn.disabled = true;
-      if (refreshLabel) refreshLabel.textContent = "Refreshing...";
+      if (refreshLabel) refreshLabel.textContent = "Refreshing…";
       if (!hasLoadedVisible) {
-        showState("Loading", "Unrolling the chronicle...", "Fetching the latest standings from the ledger.");
+        showState("Loading", "Unrolling the chronicle…", "Fetching the latest standings from the ledger.");
       }
 
       const sep = apiUrl.indexOf("?") === -1 ? "?" : "&";
